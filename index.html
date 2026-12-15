@@ -776,15 +776,13 @@
 <body>
   <div class="ambient-layer" aria-hidden="true">
     <div class="ambient-gradient"></div>
+    <div class="ambient-lines"></div>
+    <div class="moving-line line-a"></div>
+    <div class="moving-line line-b"></div>
+    <div class="moving-line line-c"></div>
     <div class="ambient-ring ring-1"></div>
     <div class="ambient-ring ring-2"></div>
-    <span class="particle" style="--left: 8%; --size: 6px; --duration: 15s; --delay: -2s; --drift: 22px; --opacity: 0.35;"></span>
-    <span class="particle" style="--left: 19%; --size: 4px; --duration: 19s; --delay: -7s; --drift: -18px; --opacity: 0.28;"></span>
-    <span class="particle" style="--left: 33%; --size: 7px; --duration: 17s; --delay: -4s; --drift: 28px; --opacity: 0.3;"></span>
-    <span class="particle" style="--left: 52%; --size: 5px; --duration: 21s; --delay: -11s; --drift: -20px; --opacity: 0.35;"></span>
-    <span class="particle" style="--left: 69%; --size: 6px; --duration: 16s; --delay: -6s; --drift: 16px; --opacity: 0.28;"></span>
-    <span class="particle" style="--left: 84%; --size: 8px; --duration: 22s; --delay: -9s; --drift: -26px; --opacity: 0.32;"></span>
-    <span class="particle" style="--left: 93%; --size: 5px; --duration: 18s; --delay: -3s; --drift: 14px; --opacity: 0.25;"></span>
+    <div id="particlesLayer"></div>
   </div>
 
   <main class="container">
@@ -835,10 +833,11 @@
 
       <div class="portrait-wrap">
         <div class="portrait-frame">
+          <!-- Coloque aqui o caminho da imagem do retrato no repositório, ex: src="./retrato.jpg" -->
           <img
             id="portraitImg"
             data-asset="retrato-carrie-mota"
-            src="https://github.com/jennimotaa/jennimotaa.github.io/blob/main/carrie-perfil.jpg.jpeg"
+            src=""
             alt="Retrato de Carrie Mota"
           />
         </div>
@@ -878,9 +877,10 @@
               <div class="subcarrie-grid">
                 <article class="subcarrie-card">
                   <div class="subcarrie-media">
+                    <!-- Coloque aqui o caminho da imagem no repositório, ex: src="./subcarrie-teclado.png" -->
                     <img
                       data-asset="subcarrie-teclado"
-                      src="https://github.com/jennimotaa/jennimotaa.github.io/blob/main/subcarrie-teclado.png.png"
+                      src=""
                       alt="SubCarrie no teclado em rotina de desenvolvimento"
                     />
                   </div>
@@ -892,9 +892,10 @@
 
                 <article class="subcarrie-card">
                   <div class="subcarrie-media">
+                    <!-- Coloque aqui o caminho da imagem no repositório, ex: src="./subcarrie-sql-cafe.png" -->
                     <img
                       data-asset="subcarrie-sql-cafe"
-                      src="https://github.com/jennimotaa/jennimotaa.github.io/blob/main/sucarrie-cafe.jpg.png"
+                      src=""
                       alt="SubCarrie com SQL e café"
                     />
                   </div>
@@ -906,9 +907,10 @@
 
                 <article class="subcarrie-card">
                   <div class="subcarrie-media">
+                    <!-- Coloque aqui o caminho da imagem no repositório, ex: src="./stage-01-data-cleaning.png" -->
                     <img
                       data-asset="stage-01-data-cleaning"
-                      src="https://github.com/jennimotaa/jennimotaa.github.io/blob/main/carrie-data-cleaning.jpg.gif"
+                      src=""
                       alt="Stage 01 Data Cleaning"
                     />
                   </div>
@@ -1000,18 +1002,18 @@
   </main>
 
   <script>
-    // 1. Fallback visual automático para imagens ainda sem src embutido
+    // 1. Fallback visual automático para imagens ainda sem src
     function applyImageFallbacks() {
       const labels = {
-        'retrato-carrie-mota': { title: 'Carrie Mota', sub: 'Retrato embutido (adicione o src Base64)' },
-        'subcarrie-teclado': { title: 'SubCarrie Teclado', sub: 'Arte embutida (adicione o src Base64)' },
-        'subcarrie-sql-cafe': { title: 'SubCarrie SQL & Café', sub: 'Arte embutida (adicione o src Base64)' },
-        'stage-01-data-cleaning': { title: 'Stage 01 Data Cleaning', sub: 'Arte embutida (adicione o src Base64)' }
+        'retrato-carrie-mota': { title: 'Carrie Mota', sub: 'Insira o caminho da imagem no src' },
+        'subcarrie-teclado': { title: 'SubCarrie Teclado', sub: 'Insira o caminho da imagem no src' },
+        'subcarrie-sql-cafe': { title: 'SubCarrie SQL & Café', sub: 'Insira o caminho da imagem no src' },
+        'stage-01-data-cleaning': { title: 'Stage 01 Data Cleaning', sub: 'Insira o caminho da imagem no src' }
       };
 
       document.querySelectorAll('img[data-asset]').forEach((img) => {
         const key = img.getAttribute('data-asset');
-        const info = labels[key] || { title: 'Imagem', sub: 'Adicione o src da imagem' };
+        const info = labels[key] || { title: 'Imagem', sub: 'Insira o caminho da imagem no src' };
 
         const showFallback = () => {
           if (img.dataset.fallbackApplied) return;
@@ -1150,18 +1152,21 @@
       renderProjectsUI();
     }
 
-    // 4. Playlist ambiente com síntese suave (Web Audio API) + tentativa automática + gesto no primeiro clique/toque
+    // 4. Playlist com arquivos de áudio reais (MP3 / OGG / WAV)
+    // Substitua os caminhos em "url" pelos seus arquivos/links de áudio
     const tracks = [
-      { name: 'Brisa Calma', freqs: [174.61, 220.0, 261.63, 329.63], tempoMs: 2400 },
-      { name: 'Entardecer Vinho', freqs: [146.83, 220.0, 277.18, 329.63], tempoMs: 2700 },
-      { name: 'Foco Suave', freqs: [196.0, 246.94, 293.66, 392.0], tempoMs: 2200 }
+      { name: 'Brisa Calma', url: '' },
+      { name: 'Entardecer Vinho', url: '' },
+      { name: 'Foco Suave', url: '' }
     ];
 
     let trackIndex = 0;
     let isPlaying = false;
     let userPaused = false;
-    let audioCtx = null;
-    let loopTimer = null;
+
+    const audioPlayer = new Audio();
+    audioPlayer.loop = true;
+    audioPlayer.preload = 'auto';
 
     const audioBar = document.getElementById('audioBar');
     const trackTitleEl = document.getElementById('trackTitle');
@@ -1169,7 +1174,7 @@
     const togglePlayBtn = document.getElementById('togglePlayBtn');
     const nextTrackBtn = document.getElementById('nextTrackBtn');
 
-    function updateTrackButtons() {
+    function updateTrackUI() {
       document.querySelectorAll('.track-btn').forEach((btn) => {
         btn.classList.toggle('active', Number(btn.dataset.index) === trackIndex);
       });
@@ -1178,110 +1183,77 @@
       audioBar.classList.toggle('playing', isPlaying);
     }
 
-    function playSoftChord() {
-      if (!audioCtx || !isPlaying) return;
-      const now = audioCtx.currentTime;
-      const chord = tracks[trackIndex].freqs;
+    async function loadAndPlayTrack(index, shouldPlay = true) {
+      trackIndex = (index + tracks.length) % tracks.length;
+      const trackUrl = (tracks[trackIndex].url || '').trim();
+      updateTrackUI();
 
-      chord.forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const gain = audioCtx.createGain();
+      if (!trackUrl) {
+        isPlaying = false;
+        trackStatusEl.textContent = 'Adicione o link/caminho do áudio no código';
+        updateTrackUI();
+        return;
+      }
 
-        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
+      audioPlayer.src = trackUrl;
+      audioPlayer.load();
 
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(680, now);
+      if (!shouldPlay) return;
 
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.028, now + 0.65);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc.start(now);
-        osc.stop(now + 2.4);
-      });
-    }
-
-    async function startAudio() {
       try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === 'suspended') {
-          await audioCtx.resume();
-        }
-
+        await audioPlayer.play();
         isPlaying = true;
         userPaused = false;
-        clearInterval(loopTimer);
-        playSoftChord();
-        loopTimer = setInterval(playSoftChord, tracks[trackIndex].tempoMs);
         trackStatusEl.textContent = 'Tocando agora';
-        updateTrackButtons();
       } catch (err) {
         isPlaying = false;
         trackStatusEl.textContent = 'Toque ou clique na página para iniciar o som';
-        updateTrackButtons();
       }
+      updateTrackUI();
     }
 
-    function pauseAudio(byUser = true) {
+    function pauseTrack(byUser = true) {
+      audioPlayer.pause();
       isPlaying = false;
       if (byUser) userPaused = true;
-      clearInterval(loopTimer);
       trackStatusEl.textContent = byUser ? 'Pausado' : 'Toque ou clique na página para iniciar o som';
-      updateTrackButtons();
-    }
-
-    function selectTrack(idx) {
-      trackIndex = (idx + tracks.length) % tracks.length;
-      updateTrackButtons();
-      if (!userPaused) {
-        startAudio();
-      }
+      updateTrackUI();
     }
 
     function initAudioPlayer() {
-      updateTrackButtons();
-
       togglePlayBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (isPlaying) {
-          pauseAudio(true);
+          pauseTrack(true);
         } else {
-          startAudio();
+          userPaused = false;
+          loadAndPlayTrack(trackIndex, true);
         }
       });
 
       nextTrackBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        selectTrack(trackIndex + 1);
+        loadAndPlayTrack(trackIndex + 1, !userPaused);
       });
 
       document.querySelectorAll('.track-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          selectTrack(Number(btn.dataset.index));
+          loadAndPlayTrack(Number(btn.dataset.index), true);
         });
       });
 
-      // Tenta iniciar ao carregar
-      startAudio().then(() => {
-        if (audioCtx && audioCtx.state !== 'running') {
-          pauseAudio(false);
-        }
+      audioPlayer.addEventListener('error', () => {
+        isPlaying = false;
+        trackStatusEl.textContent = 'Erro ao carregar áudio — confira o link/caminho da faixa';
+        updateTrackUI();
       });
 
-      // Se o navegador bloquear antes do primeiro gesto, dispara no primeiro clique ou toque
+      loadAndPlayTrack(0, true);
+
       const onFirstGesture = () => {
         if (!isPlaying && !userPaused) {
-          startAudio();
+          loadAndPlayTrack(trackIndex, true);
         }
       };
 
@@ -1289,10 +1261,39 @@
       document.addEventListener('keydown', onFirstGesture, { once: true });
     }
 
+    // 5. Bolhas maiores, mais destacadas e em maior quantidade
+    function initBubbles(count = 22) {
+      const layer = document.getElementById('particlesLayer');
+      if (!layer) return;
+      layer.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const bubble = document.createElement('span');
+        bubble.className = 'particle';
+
+        const size = Math.round(14 + Math.random() * 24);
+        const left = (2 + Math.random() * 96).toFixed(1);
+        const duration = (7.5 + Math.random() * 6.5).toFixed(1);
+        const delay = (-Math.random() * 14).toFixed(1);
+        const drift = Math.round((Math.random() - 0.5) * 90);
+        const opacity = (0.36 + Math.random() * 0.28).toFixed(2);
+
+        bubble.style.setProperty('--size', `${size}px`);
+        bubble.style.setProperty('--left', `${left}%`);
+        bubble.style.setProperty('--duration', `${duration}s`);
+        bubble.style.setProperty('--delay', `${delay}s`);
+        bubble.style.setProperty('--drift', `${drift}px`);
+        bubble.style.setProperty('--opacity', opacity);
+
+        layer.appendChild(bubble);
+      }
+    }
+
     applyImageFallbacks();
     initAccordions();
     initProjects();
     initAudioPlayer();
+    initBubbles(22);
   </script>
 </body>
 </html>
