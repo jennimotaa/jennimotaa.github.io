@@ -16,12 +16,22 @@
       --rose: #d9829b;
       --cream: #fbf4f6;
       --muted: #d6bec6;
-      --surface: rgba(36, 11, 21, 0.74);
+      --surface: rgba(36, 11, 21, 0.76);
       --surface-strong: rgba(52, 16, 30, 0.92);
       --border: rgba(244, 194, 210, 0.18);
       --radius-lg: 22px;
       --radius-md: 15px;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+
+      /* Paleta diferenciada por seção para facilitar a leitura */
+      --sec-tools-accent: #e58ca8;
+      --sec-tools-bg: rgba(46, 14, 28, 0.78);
+      --sec-sky-accent: #f2a679;
+      --sec-sky-bg: rgba(54, 18, 24, 0.78);
+      --sec-play-accent: #d896ff;
+      --sec-play-bg: rgba(42, 14, 38, 0.78);
+      --sec-vol-accent: #8fd3c8;
+      --sec-vol-bg: rgba(24, 28, 34, 0.78);
     }
 
     * {
@@ -250,9 +260,61 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 24px 20px 84px;
+      padding: 20px 20px 84px;
+    }
+
+    /* Menu de navegação rápido no topo */
+    .quick-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(25, 8, 15, 0.88);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-tag {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cream);
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 194, 210, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(217, 130, 155, 0.2);
+      border-color: rgba(244, 194, 210, 0.45);
+      transform: translateY(-1px);
     }
 
     /* Playlist */
@@ -448,6 +510,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
@@ -478,52 +541,125 @@
       text-align: center;
     }
 
-    /* Seções */
+    /* Seções com identidade por cor + Accordion */
     .section-stack {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
 
-    .card-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .themed-section {
+      --accent: var(--rose);
+      background: var(--sec-bg, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      border-top: 4px solid var(--accent);
       backdrop-filter: blur(14px);
       border-radius: var(--radius-lg);
-      padding: 26px;
       box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 84px;
     }
 
-    .section-head {
-      margin-bottom: 18px;
+    .themed-section.theme-tools {
+      --accent: var(--sec-tools-accent);
+      --sec-bg: var(--sec-tools-bg);
     }
 
-    .section-kicker {
+    .themed-section.theme-skycargo {
+      --accent: var(--sec-sky-accent);
+      --sec-bg: var(--sec-sky-bg);
+    }
+
+    .themed-section.theme-play {
+      --accent: var(--sec-play-accent);
+      --sec-bg: var(--sec-play-bg);
+    }
+
+    .themed-section.theme-volunteer {
+      --accent: var(--sec-vol-accent);
+      --sec-bg: var(--sec-vol-bg);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      transform: none !important;
+    }
+
+    .accordion-trigger:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .accordion-kicker {
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--rose);
-      font-weight: 600;
+      color: var(--accent);
+      font-weight: 700;
       display: block;
       margin-bottom: 4px;
     }
 
-    .section-title {
+    .accordion-heading {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
       font-weight: 700;
       line-height: 1.15;
       color: #fff;
     }
 
-    .section-subtitle {
-      font-size: 0.93rem;
+    .accordion-sub {
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-top: 6px;
-      max-width: 72ch;
+      margin-top: 4px;
     }
 
-    /* Ferramentas com ícones suaves em movimento */
+    .accordion-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 1.25rem;
+      color: var(--accent);
+      transition: transform 0.28s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s ease;
+    }
+
+    .themed-section.open .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-content-wrap {
+      overflow: hidden;
+    }
+
+    .accordion-content {
+      padding: 20px 26px 26px;
+      border-top: 1px solid rgba(244, 194, 210, 0.12);
+    }
+
+    /* Ferramentas com ícones em movimento suave */
     .tools-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -531,21 +667,21 @@
     }
 
     .tool-column {
-      background: rgba(20, 7, 12, 0.58);
-      border: 1px solid rgba(244, 194, 210, 0.16);
+      background: rgba(16, 6, 11, 0.6);
+      border: 1px solid rgba(244, 194, 210, 0.15);
       border-radius: var(--radius-md);
       padding: 18px;
     }
 
     .tool-col-num {
       font-size: 0.74rem;
-      color: var(--rose);
+      color: var(--accent);
       font-weight: 700;
       letter-spacing: 0.08em;
     }
 
     .tool-column h3 {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       color: #fff;
       margin: 2px 0 6px;
     }
@@ -581,11 +717,11 @@
       border-radius: 11px;
       display: grid;
       place-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #fff;
-      background: linear-gradient(145deg, rgba(168, 52, 92, 0.45), rgba(52, 16, 30, 0.9));
-      border: 1px solid rgba(244, 194, 210, 0.3);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 45%, transparent), rgba(36, 11, 21, 0.92));
+      border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
     }
 
     .tool-badge span {
@@ -594,11 +730,10 @@
       line-height: 1.2;
     }
 
-    /* Certificação DL-900 na trajetória */
     .cert-banner {
       margin-top: 16px;
-      background: linear-gradient(135deg, rgba(120, 34, 61, 0.34), rgba(20, 7, 12, 0.76));
-      border: 1px solid rgba(244, 194, 210, 0.28);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), rgba(16, 6, 11, 0.78));
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
       border-radius: var(--radius-md);
       padding: 18px 20px;
       display: flex;
@@ -623,7 +758,7 @@
 
     /* Slide SkyCargo - First / Santander */
     .skycargo-carousel {
-      background: rgba(20, 7, 12, 0.64);
+      background: rgba(16, 6, 11, 0.64);
       border: 1px solid rgba(244, 194, 210, 0.18);
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -632,22 +767,22 @@
     .skycargo-slide-layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 0;
       align-items: stretch;
     }
 
     .skycargo-photo-box {
-      min-height: 290px;
+      aspect-ratio: 16 / 10;
+      min-height: 240px;
       max-height: 360px;
       background: #1d0911;
       overflow: hidden;
-      position: relative;
     }
 
     .skycargo-photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
@@ -680,10 +815,10 @@
       padding-top: 8px;
     }
 
-    /* SubCarrie + Subquery + Xícara de Café */
+    /* Interagir Comigo • Criatividade */
     .students-tribute {
-      background: linear-gradient(135deg, rgba(120, 34, 61, 0.28), rgba(20, 7, 12, 0.74));
-      border: 1px solid rgba(244, 194, 210, 0.26);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), rgba(16, 6, 11, 0.76));
+      border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
       border-radius: var(--radius-md);
       padding: 18px 20px;
       margin-bottom: 18px;
@@ -709,7 +844,7 @@
     }
 
     .subcarrie-card {
-      background: rgba(20, 7, 12, 0.6);
+      background: rgba(16, 6, 11, 0.62);
       border: 1px solid rgba(244, 194, 210, 0.16);
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -727,6 +862,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
       animation: subcarriePan 14s ease-in-out infinite;
     }
@@ -753,47 +889,38 @@
       align-items: stretch;
     }
 
-    .subquery-box {
-      background: rgba(20, 7, 12, 0.65);
+    .subquery-box,
+    .coffee-playground {
+      background: rgba(16, 6, 11, 0.66);
       border: 1px solid rgba(244, 194, 210, 0.18);
       border-radius: var(--radius-md);
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .sql-snippet {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
       line-height: 1.5;
-      background: rgba(10, 3, 7, 0.85);
+      background: rgba(10, 3, 7, 0.88);
       border: 1px solid rgba(244, 194, 210, 0.16);
       border-radius: 12px;
       padding: 12px;
       color: #f8d4e0;
-      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .subquery-joke {
       font-size: 0.88rem;
       color: var(--cream);
-      background: rgba(120, 34, 61, 0.24);
-      border-left: 3px solid var(--rose);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border-left: 3px solid var(--accent);
       padding: 10px 12px;
       border-radius: 0 10px 10px 0;
-    }
-
-    .coffee-playground {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      background: rgba(20, 7, 12, 0.65);
-      border: 1px solid rgba(244, 194, 210, 0.18);
-      border-radius: var(--radius-md);
-      padding: 20px;
     }
 
     .coffee-top-row {
@@ -811,7 +938,7 @@
 
     .steam-path {
       fill: none;
-      stroke: rgba(251, 244, 246, 0.62);
+      stroke: rgba(251, 244, 246, 0.65);
       stroke-width: 2.2;
       stroke-linecap: round;
       animation: steamRise 2.8s ease-in-out infinite;
@@ -822,8 +949,8 @@
 
     .coffee-meter-label {
       font-size: 0.84rem;
-      color: var(--rose);
-      font-weight: 600;
+      color: var(--accent);
+      font-weight: 700;
       margin-bottom: 4px;
     }
 
@@ -842,7 +969,7 @@
     }
 
     .info-card {
-      background: rgba(20, 7, 12, 0.58);
+      background: rgba(16, 6, 11, 0.6);
       border: 1px solid rgba(244, 194, 210, 0.15);
       border-radius: var(--radius-md);
       padding: 18px 20px;
@@ -866,7 +993,7 @@
     }
 
     .soft-card {
-      background: rgba(20, 7, 12, 0.62);
+      background: rgba(16, 6, 11, 0.64);
       border: 1px solid rgba(244, 194, 210, 0.16);
       border-radius: var(--radius-md);
       padding: 16px;
@@ -913,6 +1040,51 @@
       }
     }
 
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px 14px 72px;
+      }
+      .quick-nav {
+        position: static;
+      }
+      .accordion-trigger,
+      .accordion-content,
+      .hero {
+        padding: 20px 16px;
+      }
+      .audio-bar {
+        padding: 12px;
+      }
+      .audio-controls,
+      .track-pills,
+      .coffee-buttons,
+      .skycargo-nav {
+        width: 100%;
+      }
+      .track-pills button,
+      .coffee-buttons button {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .portrait-frame {
+        width: 190px;
+        height: 220px;
+      }
+      .tool-icons-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .coffee-top-row {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .container {
+        max-width: 1120px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -938,6 +1110,17 @@
   </div>
 
   <main class="container">
+    <!-- Menu de navegação rápido no topo -->
+    <nav class="quick-nav" aria-label="Navegação principal">
+      <a href="#" class="brand-tag">Carrie Mota</a>
+      <div class="nav-links">
+        <a href="#ferramentas" class="nav-link" data-open-target="#ferramentas">Ferramentas &amp; DL-900</a>
+        <a href="#skycargo-slide" class="nav-link" data-open-target="#skycargo-slide">SkyCargo</a>
+        <a href="#interagir-criatividade" class="nav-link" data-open-target="#interagir-criatividade">Interagir &amp; Criatividade</a>
+        <a href="#voluntariado" class="nav-link" data-open-target="#voluntariado">Voluntariado &amp; Soft Skills</a>
+      </div>
+    </nav>
+
     <!-- Playlist -->
     <section class="audio-bar" id="audioBar" aria-label="Playlist ambiente">
       <div class="track-meta">
@@ -971,7 +1154,7 @@
           Trajetória unindo análise de dados, SQL, Python, modelagem, dashboards e instrução — transformando bases complexas em decisões claras e pessoas em profissionais confiantes.
         </p>
         <p class="hero-sub">
-          Em destaque: apresentação do <strong>SkyCargo</strong> na <strong>First / Santander</strong>, preparação para a certificação <strong>Microsoft DL-900</strong>, criação da turma com a <strong>SubCarrie</strong> e o impacto do <strong>trabalho voluntário</strong> nas minhas soft skills.
+          Use o menu acima para ir direto a cada área: <strong>Ferramentas &amp; DL-900</strong>, o slide do <strong>SkyCargo na First / Santander</strong>, a área <strong>Interagir &amp; Criatividade</strong> (com café, subquery e SubCarrie) e <strong>Voluntariado &amp; Soft Skills</strong>.
         </p>
         <div class="skill-chips">
           <span class="chip">SQL &amp; Subqueries</span>
@@ -997,160 +1180,172 @@
 
     <div class="section-stack">
       <!-- 1. Ferramentas com ícones em movimento suave + Certificação DL-900 -->
-      <section class="card-section" id="ferramentas">
-        <div class="section-head">
-          <span class="section-kicker">Ferramentas &amp; Evolução Contínua</span>
-          <h2 class="section-title">Ferramentas Usadas &amp; Jornada DL-900</h2>
-          <p class="section-subtitle">
-            Ferramentas do dia a dia com movimento suave na tela (ajuste qualquer item conforme o seu currículo).
-          </p>
-        </div>
-
-        <div class="tools-grid">
-          <div class="tool-column">
-            <span class="tool-col-num">01</span>
-            <h3>Dados &amp; Business Intelligence</h3>
-            <p>Preparação, modelagem, consultas SQL e indicadores para decisão.</p>
-            <div class="tool-icons-grid">
-              <div class="tool-badge" style="--float-dur: 4.8s; --float-delay: 0s;">
-                <div class="tool-icon-circle">BI</div>
-                <span>Power BI</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.4s; --float-delay: 0.4s;">
-                <div class="tool-icon-circle">fx</div>
-                <span>DAX</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.0s; --float-delay: 0.8s;">
-                <div class="tool-icon-circle">PQ</div>
-                <span>Power Query</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.6s; --float-delay: 0.2s;">
-                <div class="tool-icon-circle">SQL</div>
-                <span>SQL / Bancos</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 4.9s; --float-delay: 0.6s;">
-                <div class="tool-icon-circle">MD</div>
-                <span>Modelagem</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.3s; --float-delay: 1.0s;">
-                <div class="tool-icon-circle">XL</div>
-                <span>Excel</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="tool-column">
-            <span class="tool-col-num">02</span>
-            <h3>Código, Dados &amp; Versionamento</h3>
-            <p>Scripts, limpeza de bases, organização e colaboração em código.</p>
-            <div class="tool-icons-grid">
-              <div class="tool-badge" style="--float-dur: 5.1s; --float-delay: 0.3s;">
-                <div class="tool-icon-circle">PY</div>
-                <span>Python</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 4.7s; --float-delay: 0.7s;">
-                <div class="tool-icon-circle">GIT</div>
-                <span>Git / GitHub</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.5s; --float-delay: 0.1s;">
-                <div class="tool-icon-circle">ETL</div>
-                <span>Data Cleaning</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.2s; --float-delay: 0.5s;">
-                <div class="tool-icon-circle">CSV</div>
-                <span>CSV / JSON</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 4.9s; --float-delay: 0.9s;">
-                <div class="tool-icon-circle">DB</div>
-                <span>Consultas</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.4s; --float-delay: 0.4s;">
-                <div class="tool-icon-circle">AUT</div>
-                <span>Automação</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="tool-column">
-            <span class="tool-col-num">03</span>
-            <h3>Didática, Gestão &amp; Produtividade</h3>
-            <p>Comunicação visual, apresentações e acompanhamento de equipes/alunos.</p>
-            <div class="tool-icons-grid">
-              <div class="tool-badge" style="--float-dur: 5.0s; --float-delay: 0.2s;">
-                <div class="tool-icon-circle">ENS</div>
-                <span>Instrução</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.6s; --float-delay: 0.6s;">
-                <div class="tool-icon-circle">SLD</div>
-                <span>Apresentações</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 4.8s; --float-delay: 1.0s;">
-                <div class="tool-icon-circle">DOC</div>
-                <span>Documentação</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.3s; --float-delay: 0.3s;">
-                <div class="tool-icon-circle">KPI</div>
-                <span>Métricas</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 5.1s; --float-delay: 0.7s;">
-                <div class="tool-icon-circle">EQP</div>
-                <span>Squads &amp; Sala</span>
-              </div>
-              <div class="tool-badge" style="--float-dur: 4.9s; --float-delay: 0.5s;">
-                <div class="tool-icon-circle">DL</div>
-                <span>Microsoft DL-900</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cert-banner">
+      <section class="themed-section theme-tools open" id="ferramentas" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
           <div>
-            <span class="section-kicker">Próxima Conquista em Foco</span>
-            <h3>Em Preparação para a Certificação Microsoft DL-900</h3>
-            <p>
-              Aprofundando os fundamentos de soluções e arquiteturas de dados no ecossistema Microsoft para consolidar ainda mais minha base técnica e levar conteúdos atualizados para quem aprende comigo.
-            </p>
+            <span class="accordion-kicker">01 • Stack &amp; Evolução Contínua</span>
+            <h2 class="accordion-heading">Ferramentas Usadas &amp; Jornada DL-900</h2>
+            <p class="accordion-sub">Ícones com movimento suave e destaque para a certificação Microsoft DL-900.</p>
           </div>
-          <span class="chip">Foco: Certificação DL-900</span>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="tools-grid">
+                <div class="tool-column">
+                  <span class="tool-col-num">01</span>
+                  <h3>Dados &amp; Business Intelligence</h3>
+                  <p>Preparação, modelagem, consultas SQL e indicadores para decisão.</p>
+                  <div class="tool-icons-grid">
+                    <div class="tool-badge" style="--float-dur: 4.8s; --float-delay: 0s;">
+                      <div class="tool-icon-circle">BI</div>
+                      <span>Power BI</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.4s; --float-delay: 0.4s;">
+                      <div class="tool-icon-circle">fx</div>
+                      <span>DAX</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.0s; --float-delay: 0.8s;">
+                      <div class="tool-icon-circle">PQ</div>
+                      <span>Power Query</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.6s; --float-delay: 0.2s;">
+                      <div class="tool-icon-circle">SQL</div>
+                      <span>SQL / Bancos</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 4.9s; --float-delay: 0.6s;">
+                      <div class="tool-icon-circle">MD</div>
+                      <span>Modelagem</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.3s; --float-delay: 1.0s;">
+                      <div class="tool-icon-circle">XL</div>
+                      <span>Excel</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tool-column">
+                  <span class="tool-col-num">02</span>
+                  <h3>Código, Dados &amp; Versionamento</h3>
+                  <p>Scripts, limpeza de bases, organização e colaboração em código.</p>
+                  <div class="tool-icons-grid">
+                    <div class="tool-badge" style="--float-dur: 5.1s; --float-delay: 0.3s;">
+                      <div class="tool-icon-circle">PY</div>
+                      <span>Python</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 4.7s; --float-delay: 0.7s;">
+                      <div class="tool-icon-circle">GIT</div>
+                      <span>Git / GitHub</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.5s; --float-delay: 0.1s;">
+                      <div class="tool-icon-circle">ETL</div>
+                      <span>Data Cleaning</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.2s; --float-delay: 0.5s;">
+                      <div class="tool-icon-circle">CSV</div>
+                      <span>CSV / JSON</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 4.9s; --float-delay: 0.9s;">
+                      <div class="tool-icon-circle">DB</div>
+                      <span>Consultas</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.4s; --float-delay: 0.4s;">
+                      <div class="tool-icon-circle">AUT</div>
+                      <span>Automação</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tool-column">
+                  <span class="tool-col-num">03</span>
+                  <h3>Didática, Gestão &amp; Produtividade</h3>
+                  <p>Comunicação visual, apresentações e acompanhamento de equipes/alunos.</p>
+                  <div class="tool-icons-grid">
+                    <div class="tool-badge" style="--float-dur: 5.0s; --float-delay: 0.2s;">
+                      <div class="tool-icon-circle">ENS</div>
+                      <span>Instrução</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.6s; --float-delay: 0.6s;">
+                      <div class="tool-icon-circle">SLD</div>
+                      <span>Apresentações</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 4.8s; --float-delay: 1.0s;">
+                      <div class="tool-icon-circle">DOC</div>
+                      <span>Documentação</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.3s; --float-delay: 0.3s;">
+                      <div class="tool-icon-circle">KPI</div>
+                      <span>Métricas</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 5.1s; --float-delay: 0.7s;">
+                      <div class="tool-icon-circle">EQP</div>
+                      <span>Squads &amp; Sala</span>
+                    </div>
+                    <div class="tool-badge" style="--float-dur: 4.9s; --float-delay: 0.5s;">
+                      <div class="tool-icon-circle">DL</div>
+                      <span>Microsoft DL-900</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cert-banner">
+                <div>
+                  <span class="accordion-kicker">Próxima Conquista em Foco</span>
+                  <h3>Em Preparação para a Certificação Microsoft DL-900</h3>
+                  <p>
+                    Aprofundando os fundamentos de soluções e arquiteturas de dados no ecossistema Microsoft para consolidar ainda mais minha base técnica e levar conteúdos atualizados para quem aprende comigo.
+                  </p>
+                </div>
+                <span class="chip">Foco: Certificação DL-900</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- 2. Slide do Projeto SkyCargo na First / Santander -->
-      <section class="card-section" id="skycargo-slide">
-        <div class="section-head">
-          <span class="section-kicker">Apresentação &amp; Bastidores</span>
-          <h2 class="section-title">SkyCargo na First / Santander — Como Foi o Dia</h2>
-          <p class="section-subtitle">
-            Passe pelos slides para acompanhar o clima da apresentação, a exibição do dashboard SkyCargo e a importância desse momento na minha trajetória.
-          </p>
-        </div>
+      <section class="themed-section theme-skycargo open" id="skycargo-slide" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
+          <div>
+            <span class="accordion-kicker">02 • Apresentação &amp; Bastidores</span>
+            <h2 class="accordion-heading">SkyCargo na First / Santander — Como Foi o Dia</h2>
+            <p class="accordion-sub">Slide interativo mostrando os momentos da apresentação e por que ela foi marcante.</p>
+          </div>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
 
-        <div class="skycargo-carousel" aria-live="polite">
-          <div class="skycargo-slide-layout">
-            <div class="skycargo-photo-box">
-              <img
-                id="skycargoSlideImg"
-                data-asset="skycargo-slide"
-                src="./1776132815036.jpg"
-                alt="Apresentação do projeto SkyCargo na First / Santander"
-              />
-            </div>
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="skycargo-carousel" aria-live="polite">
+                <div class="skycargo-slide-layout">
+                  <div class="skycargo-photo-box">
+                    <img
+                      id="skycargoSlideImg"
+                      data-asset="skycargo-slide"
+                      src="./1776132815036.jpg"
+                      alt="Apresentação do projeto SkyCargo na First / Santander"
+                    />
+                  </div>
 
-            <div class="skycargo-slide-info">
-              <div>
-                <span class="section-kicker" id="skycargoTag">Slide 1 de 4 • Sorriso e Energia</span>
-                <h3 id="skycargoTitle">Chegando para Apresentar o SkyCargo na First / Santander</h3>
-                <p id="skycargoDesc">
-                  Um dia marcante de troca, nervosismo bom e muita realização ao levar o projeto SkyCargo para a First / Santander — unindo dados, prática e presença.
-                </p>
-              </div>
+                  <div class="skycargo-slide-info">
+                    <div>
+                      <span class="accordion-kicker" id="skycargoTag">Slide 1 de 4 • Energia &amp; Realização</span>
+                      <h3 id="skycargoTitle">Apresentando o SkyCargo na First / Santander</h3>
+                      <p id="skycargoDesc">
+                        Um dia marcante de presença, troca e orgulho em apresentar o SkyCargo na First / Santander — unindo visão de dados, clareza e conexão com o público.
+                      </p>
+                    </div>
 
-              <div>
-                <div class="skycargo-nav">
-                  <button type="button" id="prevSkycargoBtn">← Anterior</button>
-                  <span class="track-status" id="skycargoCounter">1 / 4</span>
-                  <button type="button" class="primary" id="nextSkycargoBtn">Próximo →</button>
+                    <div class="skycargo-nav">
+                      <button type="button" id="prevSkycargoBtn">← Anterior</button>
+                      <span class="track-status" id="skycargoCounter">1 / 4</span>
+                      <button type="button" class="primary" id="nextSkycargoBtn">Próximo →</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1158,224 +1353,237 @@
         </div>
       </section>
 
-      <!-- 3. SubCarrie + Brincadeira da Subquery + Xícara de Café -->
-      <section class="card-section" id="subcarrie-e-cafe">
-        <div class="section-head">
-          <span class="section-kicker">Universo da Sala de Aula</span>
-          <h2 class="section-title">SubCarrie, Brincadeira da Subquery &amp; Xícara de Café</h2>
-          <p class="section-subtitle">
-            O lado leve e criativo da nossa dinâmica: bonequinhas feitas pelos alunos, piada interna de subquery e o café que acompanha tudo.
-          </p>
-        </div>
+      <!-- 3. Interagir Comigo • Criatividade (SubCarrie + Subquery + Xícara de Café) -->
+      <section class="themed-section theme-play open" id="interagir-criatividade" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
+          <div>
+            <span class="accordion-kicker">03 • Interagir Comigo • Criatividade</span>
+            <h2 class="accordion-heading">SubCarrie, Brincadeira da Subquery &amp; Xícara de Café</h2>
+            <p class="accordion-sub">Espaço interativo para brincar com a xícara de café, sortear subqueries e ver as artes feitas pelos alunos.</p>
+          </div>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
 
-        <div class="students-tribute">
-          <span class="section-kicker">Feito Pelos Meus Alunos</span>
-          <h3>Bonequinhas da SubCarrie: criatividade e sintonia na sala de aula</h3>
-          <p>
-            Essas artes da <strong>SubCarrie</strong> foram criadas pelos meus próprios alunos, capturando nossa dinâmica de sala com humor, carinho e identidade. Ensinar fica ainda mais especial quando a turma cria junto e transforma conceitos em história.
-          </p>
-        </div>
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="students-tribute">
+                <span class="accordion-kicker">Feito Pelos Meus Alunos</span>
+                <h3>Bonequinhas da SubCarrie: criatividade e sintonia na sala de aula</h3>
+                <p>
+                  Essas artes da <strong>SubCarrie</strong> foram criadas pelos meus próprios alunos, capturando nossa dinâmica de sala com humor, carinho e identidade. Ensinar fica ainda mais especial quando a turma cria junto e transforma conceitos em história.
+                </p>
+              </div>
 
-        <div class="subcarrie-grid">
-          <article class="subcarrie-card">
-            <div class="subcarrie-media">
-              <img
-                data-asset="subcarrie-teclado"
-                src="./subcarrie-teclado.png.png"
-                alt="Bonequinha SubCarrie no teclado criada pelos alunos"
-              />
-            </div>
-            <div class="subcarrie-body">
-              <h4>SubCarrie • Teclado &amp; Código</h4>
-              <p>Criada pelos alunos — ritmo constante de construção e troca em sala.</p>
-            </div>
-          </article>
+              <div class="subcarrie-grid">
+                <article class="subcarrie-card">
+                  <div class="subcarrie-media">
+                    <img
+                      data-asset="subcarrie-teclado"
+                      src="./subcarrie-teclado.png.png"
+                      alt="Bonequinha SubCarrie no teclado criada pelos alunos"
+                    />
+                  </div>
+                  <div class="subcarrie-body">
+                    <h4>SubCarrie • Teclado &amp; Código</h4>
+                    <p>Criada pelos alunos — ritmo constante de construção e troca em sala.</p>
+                  </div>
+                </article>
 
-          <article class="subcarrie-card">
-            <div class="subcarrie-media">
-              <img
-                data-asset="subcarrie-sql-cafe"
-                src="./sucarrie-cafe.jpg.png"
-                alt="Bonequinha SubCarrie com SQL e café criada pelos alunos"
-              />
-            </div>
-            <div class="subcarrie-body">
-              <h4>SubCarrie • SQL &amp; Café</h4>
-              <p>Arte dos alunos — queries afiadas, bom humor e café quentinho.</p>
-            </div>
-          </article>
+                <article class="subcarrie-card">
+                  <div class="subcarrie-media">
+                    <img
+                      data-asset="subcarrie-sql-cafe"
+                      src="./sucarrie-cafe.jpg.png"
+                      alt="Bonequinha SubCarrie com SQL e café criada pelos alunos"
+                    />
+                  </div>
+                  <div class="subcarrie-body">
+                    <h4>SubCarrie • SQL &amp; Café</h4>
+                    <p>Arte dos alunos — queries afiadas, bom humor e café quentinho.</p>
+                  </div>
+                </article>
 
-          <article class="subcarrie-card">
-            <div class="subcarrie-media">
-              <img
-                data-asset="stage-01-data-cleaning"
-                src="./carrie-data-cleaning.jpg.gif"
-                alt="Bonequinha SubCarrie no Stage 01 Data Cleaning criada pelos alunos"
-              />
-            </div>
-            <div class="subcarrie-body">
-              <h4>Stage 01 • Data Cleaning</h4>
-              <p>Ideia criativa da turma — limpeza e organização com leveza.</p>
-            </div>
-          </article>
-        </div>
+                <article class="subcarrie-card">
+                  <div class="subcarrie-media">
+                    <img
+                      data-asset="stage-01-data-cleaning"
+                      src="./carrie-data-cleaning.jpg.gif"
+                      alt="Bonequinha SubCarrie no Stage 01 Data Cleaning criada pelos alunos"
+                    />
+                  </div>
+                  <div class="subcarrie-body">
+                    <h4>Stage 01 • Data Cleaning</h4>
+                    <p>Ideia criativa da turma — limpeza e organização com leveza.</p>
+                  </div>
+                </article>
+              </div>
 
-        <div class="fun-split">
-          <!-- Brincadeira da Subquery -->
-          <div class="subquery-box">
-            <div>
-              <span class="section-kicker">Piada Interna de SQL</span>
-              <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #fff; margin-bottom: 6px;">A Brincadeira da Subquery</h3>
-              <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 10px;">
-                Clique para sortear uma situação clássica de quem vive entre consultas aninhadas e a vida real:
-              </p>
-              <pre class="sql-snippet" id="subqueryCode">SELECT *
-FROM foco_da_professora
+              <div class="fun-split">
+                <!-- Brincadeira da Subquery -->
+                <div class="subquery-box">
+                  <div>
+                    <span class="accordion-kicker">Piada Interna de SQL</span>
+                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #fff; margin-bottom: 6px;">A Brincadeira da Subquery</h3>
+                    <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 10px;">
+                      Clique para sortear uma situação clássica de quem vive entre consultas aninhadas e a vida real:
+                    </p>
+                    <pre class="sql-snippet" id="subqueryCode">SELECT * FROM foco_da_professora
 WHERE humor IN (
   SELECT humor FROM sala_de_aula WHERE subquery_funcionou = TRUE
 );</pre>
-            </div>
-            <div class="subquery-joke" id="subqueryJokeText">
-              Quando a subquery roda de primeira: "Calma, não assusta o banco, finge que foi planejado!"
-            </div>
-            <div>
-              <button type="button" id="nextSubqueryBtn">Sortear outra brincadeira de Subquery ↻</button>
-            </div>
-          </div>
+                  </div>
+                  <div class="subquery-joke" id="subqueryJokeText">
+                    Quando a subquery roda de primeira: "Calma, não assusta o banco, finge que foi planejado!"
+                  </div>
+                  <div>
+                    <button type="button" id="nextSubqueryBtn">Sortear outra brincadeira de Subquery ↻</button>
+                  </div>
+                </div>
 
-          <!-- Xícara de Café Interativa -->
-          <div class="coffee-playground">
-            <div>
-              <span class="section-kicker">Brincadeira do Café</span>
-              <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #fff; margin-bottom: 4px;">Encher ou Dar um Gole</h3>
-              <p style="font-size: 0.86rem; color: var(--muted);" id="coffeeMoodDesc">
-                Café no ponto certo para revisar dados, montar slides e dar aula com energia.
-              </p>
-            </div>
+                <!-- Xícara de Café Interativa -->
+                <div class="coffee-playground">
+                  <div>
+                    <span class="accordion-kicker">Brincadeira do Café</span>
+                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #fff; margin-bottom: 4px;">Encher ou Dar um Gole</h3>
+                    <p style="font-size: 0.86rem; color: var(--muted);" id="coffeeMoodDesc">
+                      Café no ponto certo para revisar dados, montar slides e dar aula com energia.
+                    </p>
+                  </div>
 
-            <div class="coffee-top-row">
-              <svg class="coffee-svg" viewBox="0 0 160 160" role="img" aria-label="Xícara enchendo de café">
-                <defs>
-                  <clipPath id="mugClip">
-                    <path d="M 32 58 L 114 58 L 107 120 Q 105 131 92 131 L 54 131 Q 41 131 39 120 Z" />
-                  </clipPath>
-                </defs>
+                  <div class="coffee-top-row">
+                    <svg class="coffee-svg" viewBox="0 0 160 160" role="img" aria-label="Xícara enchendo de café">
+                      <defs>
+                        <clipPath id="mugClip">
+                          <path d="M 32 58 L 114 58 L 107 120 Q 105 131 92 131 L 54 131 Q 41 131 39 120 Z" />
+                        </clipPath>
+                      </defs>
 
-                <path class="steam-path s1" d="M 52 46 Q 46 35 54 24" />
-                <path class="steam-path s2" d="M 73 44 Q 79 32 71 20" />
-                <path class="steam-path s3" d="M 92 46 Q 86 35 94 24" />
+                      <path class="steam-path s1" d="M 52 46 Q 46 35 54 24" />
+                      <path class="steam-path s2" d="M 73 44 Q 79 32 71 20" />
+                      <path class="steam-path s3" d="M 92 46 Q 86 35 94 24" />
 
-                <path
-                  d="M 114 69 Q 138 69 138 92 Q 138 112 111 112"
-                  fill="none"
-                  stroke="#f4c2d2"
-                  stroke-width="7"
-                  stroke-linecap="round"
-                />
+                      <path
+                        d="M 114 69 Q 138 69 138 92 Q 138 112 111 112"
+                        fill="none"
+                        stroke="#f4c2d2"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                      />
 
-                <path
-                  d="M 32 58 L 114 58 L 107 120 Q 105 131 92 131 L 54 131 Q 41 131 39 120 Z"
-                  fill="#260c16"
-                />
+                      <path
+                        d="M 32 58 L 114 58 L 107 120 Q 105 131 92 131 L 54 131 Q 41 131 39 120 Z"
+                        fill="#260c16"
+                      />
 
-                <g clip-path="url(#mugClip)">
-                  <rect
-                    id="coffeeLiquidRect"
-                    x="28"
-                    y="76"
-                    width="90"
-                    height="70"
-                    fill="#782e1c"
-                    style="transition: y 0.45s ease;"
-                  />
-                  <ellipse
-                    id="coffeeSurfaceEllipse"
-                    cx="73"
-                    cy="76"
-                    rx="43"
-                    ry="4.5"
-                    fill="#a85038"
-                    style="transition: cy 0.45s ease;"
-                  />
-                </g>
+                      <g clip-path="url(#mugClip)">
+                        <rect
+                          id="coffeeLiquidRect"
+                          x="28"
+                          y="79"
+                          width="90"
+                          height="70"
+                          fill="#782e1c"
+                          style="transition: y 0.45s ease;"
+                        />
+                        <ellipse
+                          id="coffeeSurfaceEllipse"
+                          cx="73"
+                          cy="79"
+                          rx="43"
+                          ry="4.5"
+                          fill="#a85038"
+                          style="transition: cy 0.45s ease;"
+                        />
+                      </g>
 
-                <path
-                  d="M 32 58 L 114 58 L 107 120 Q 105 131 92 131 L 54 131 Q 41 131 39 120 Z"
-                  fill="none"
-                  stroke="#f4c2d2"
-                  stroke-width="3"
-                  stroke-linejoin="round"
-                />
+                      <path
+                        d="M 32 58 L 114 58 L 107 120 Q 105 131 92 131 L 54 131 Q 41 131 39 120 Z"
+                        fill="none"
+                        stroke="#f4c2d2"
+                        stroke-width="3"
+                        stroke-linejoin="round"
+                      />
 
-                <ellipse
-                  cx="73"
-                  cy="138"
-                  rx="55"
-                  ry="7"
-                  fill="rgba(244, 194, 210, 0.14)"
-                  stroke="#f4c2d2"
-                  stroke-width="2.2"
-                />
-              </svg>
+                      <ellipse
+                        cx="73"
+                        cy="138"
+                        rx="55"
+                        ry="7"
+                        fill="rgba(244, 194, 210, 0.14)"
+                        stroke="#f4c2d2"
+                        stroke-width="2.2"
+                      />
+                    </svg>
 
-              <div>
-                <div class="coffee-meter-label" id="coffeeLevelText">Nível do café: 75%</div>
-                <div style="font-size: 0.96rem; font-weight: 600; color: #fff;" id="coffeeMoodTitle">
-                  Modo Produtividade Quentinha
+                    <div>
+                      <div class="coffee-meter-label" id="coffeeLevelText">Nível do café: 75%</div>
+                      <div style="font-size: 0.96rem; font-weight: 600; color: #fff;" id="coffeeMoodTitle">
+                        Modo Produtividade Quentinha
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="coffee-buttons">
+                    <button type="button" class="primary" id="fillCoffeeBtn">Encher (+25%)</button>
+                    <button type="button" id="sipCoffeeBtn">Dar um gole (-25%)</button>
+                    <button type="button" id="autoFillBtn">Encher 100%</button>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            <div class="coffee-buttons">
-              <button type="button" class="primary" id="fillCoffeeBtn">Encher (+25%)</button>
-              <button type="button" id="sipCoffeeBtn">Dar um gole (-25%)</button>
-              <button type="button" id="autoFillBtn">Encher 100%</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- 4. Trabalho Voluntário & Soft Skills -->
-      <section class="card-section" id="voluntariado">
-        <div class="section-head">
-          <span class="section-kicker">Propósito &amp; Formação Humana</span>
-          <h2 class="section-title">Trabalho Voluntário &amp; Soft Skills</h2>
-          <p class="section-subtitle">
-            Como o trabalho voluntário me ajuda a lapidar escuta, empatia e clareza — soft skills que acompanham minha atuação em tecnologia e ensino.
-          </p>
-        </div>
-
-        <div class="volunteer-grid">
-          <div class="info-card">
-            <h3>O Voluntariado na Minha Trajetória</h3>
-            <p>
-              Atuar de forma voluntária me ensina todos os dias a lidar com pessoas reais, ouvir com atenção e construir soluções simples onde há urgência ou dúvida. É uma vivência que mantém os pés no chão e o olhar humano ativo.
-            </p>
+      <section class="themed-section theme-volunteer" id="voluntariado" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="false">
+          <div>
+            <span class="accordion-kicker">04 • Propósito &amp; Formação Humana</span>
+            <h2 class="accordion-heading">Trabalho Voluntário &amp; Soft Skills</h2>
+            <p class="accordion-sub">Como o voluntariado molda minha escuta, empatia, didática e colaboração.</p>
           </div>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
 
-          <div class="info-card">
-            <h3>Conexão com Dados, Liderança &amp; Sala de Aula</h3>
-            <p>
-              Dados e código só fazem sentido quando servem a pessoas. O voluntariado reforça minha paciência para explicar sem complicar, acolher quem está começando e colaborar com empatia em qualquer equipe.
-            </p>
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="volunteer-grid">
+                <div class="info-card">
+                  <h3>O Voluntariado na Minha Trajetória</h3>
+                  <p>
+                    Atuar de forma voluntária me ensina todos os dias a lidar com pessoas reais, ouvir com atenção e construir soluções simples onde há urgência ou dúvida. É uma vivência que mantém os pés no chão e o olhar humano ativo.
+                  </p>
+                </div>
+
+                <div class="info-card">
+                  <h3>Conexão com Dados, Liderança &amp; Sala de Aula</h3>
+                  <p>
+                    Dados e código só fazem sentido quando servem a pessoas. O voluntariado reforça minha paciência para explicar sem complicar, acolher quem está começando e colaborar com empatia em qualquer equipe.
+                  </p>
+                </div>
+              </div>
+
+              <div class="soft-skills-grid">
+                <article class="soft-card">
+                  <h4>Escuta Ativa &amp; Empatia</h4>
+                  <p>Compreender o contexto real de quem fala antes de responder — na sala de aula, no voluntariado ou em projetos.</p>
+                </article>
+
+                <article class="soft-card">
+                  <h4>Didática &amp; Clareza</h4>
+                  <p>Traduzir conceitos técnicos em passos claros e acessíveis, respeitando o ritmo de cada pessoa.</p>
+                </article>
+
+                <article class="soft-card">
+                  <h4>Colaboração &amp; Resiliência</h4>
+                  <p>Manter o equilíbrio nos desafios, apoiar o coletivo e seguir construindo com leveza.</p>
+                </article>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <div class="soft-skills-grid">
-          <article class="soft-card">
-            <h4>Escuta Ativa &amp; Empatia</h4>
-            <p>Compreender o contexto real de quem fala antes de responder — na sala de aula, no voluntariado ou em projetos.</p>
-          </article>
-
-          <article class="soft-card">
-            <h4>Didática &amp; Clareza</h4>
-            <p>Traduzir conceitos técnicos em passos claros e acessíveis, respeitando o ritmo de cada pessoa.</p>
-          </article>
-
-          <article class="soft-card">
-            <h4>Colaboração &amp; Resiliência</h4>
-            <p>Manter o equilíbrio nos desafios, apoiar o coletivo e seguir construindo com leveza.</p>
-          </article>
         </div>
       </section>
     </div>
@@ -1414,7 +1622,34 @@ WHERE humor IN (
       });
     }
 
-    // 2. Slide do SkyCargo na First / Santander
+    // 2. Accordions + abertura automática ao clicar no menu superior
+    function initAccordions() {
+      document.querySelectorAll('[data-accordion]').forEach((acc) => {
+        const trigger = acc.querySelector('.accordion-trigger');
+        const isOpen = acc.classList.contains('open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          acc.classList.toggle('open', !expanded);
+        });
+      });
+
+      document.querySelectorAll('[data-open-target]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetSelector = link.getAttribute('data-open-target');
+          const sec = document.querySelector(targetSelector);
+          if (sec && sec.hasAttribute('data-accordion')) {
+            sec.classList.add('open');
+            const trigger = sec.querySelector('.accordion-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    // 3. Slide do SkyCargo na First / Santander
     const skycargoSlides = [
       {
         src: './1776132815036.jpg',
@@ -1451,7 +1686,7 @@ WHERE humor IN (
     function renderSkycargoSlide() {
       const s = skycargoSlides[skycargoIdx];
       const imgEl = document.getElementById('skycargoSlideImg');
-      if (imgEl) {
+      if (imgEl && imgEl.tagName === 'IMG') {
         imgEl.src = s.src;
         imgEl.alt = s.alt;
       }
@@ -1473,7 +1708,7 @@ WHERE humor IN (
 
     renderSkycargoSlide();
 
-    // 3. Brincadeira da Subquery
+    // 4. Brincadeira da Subquery
     const subqueryJokes = [
       {
         sql: `SELECT * FROM foco_da_professora\nWHERE humor IN (\n  SELECT humor FROM sala_de_aula WHERE subquery_funcionou = TRUE\n);`,
@@ -1496,7 +1731,7 @@ WHERE humor IN (
       document.getElementById('subqueryJokeText').textContent = subqueryJokes[jokeIdx].joke;
     });
 
-    // 4. Brincadeira da Xícara de Café (encher e dar um gole)
+    // 5. Brincadeira da Xícara de Café (encher e dar um gole)
     let coffeeLevel = 75;
     const liquidRect = document.getElementById('coffeeLiquidRect');
     const surfaceEllipse = document.getElementById('coffeeSurfaceEllipse');
@@ -1544,7 +1779,7 @@ WHERE humor IN (
 
     updateCoffeeCup();
 
-    // 5. Playlist
+    // 6. Playlist
     const tracks = [
       { name: 'Brisa Calma', url: './innovation-mountaineer-main-version-40937-02-13.mp3' },
       { name: 'Entardecer Vinho', url: './godspeed-sega-williams-main-version-20496-01-56.mp3' },
@@ -1626,7 +1861,7 @@ WHERE humor IN (
 
     selectTrack(0, false);
 
-    // 6. Bolhas maiores, mais destacadas e em maior quantidade
+    // 7. Bolhas maiores, mais destacadas e em maior quantidade
     function initBubbles(count = 22) {
       const layer = document.getElementById('particlesLayer');
       if (!layer) return;
@@ -1655,6 +1890,7 @@ WHERE humor IN (
     }
 
     applyImageFallbacks();
+    initAccordions();
     initBubbles(22);
   </script>
 </body>
