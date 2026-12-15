@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carrie Mota — Dados, BI, Tecnologia, Ensino &amp; Impacto</title>
+  <title>Carrie Mota — Analista de Dados, BI, Dev &amp; Ensino</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -19,22 +19,27 @@
       --white: #ffffff;
       --body-text: #eef2f4;
       --muted: #c2ced3;
-      --surface: rgba(20, 26, 30, 0.84);
+      --surface: rgba(20, 26, 30, 0.85);
       --surface-strong: rgba(25, 32, 37, 0.94);
       --border: rgba(94, 234, 212, 0.22);
       --radius-lg: 20px;
       --radius-md: 14px;
       --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
 
-      /* Variações sutis por seção */
+      --sec-cases-accent: #38d9c0;
+      --sec-cases-bg: rgba(19, 25, 29, 0.87);
+      --sec-traj-accent: #38d9c0;
+      --sec-traj-bg: rgba(20, 26, 30, 0.87);
+      --sec-dev-accent: #4be3cb;
+      --sec-dev-bg: rgba(21, 27, 31, 0.87);
+      --sec-ai-accent: #38d9c0;
+      --sec-ai-bg: rgba(19, 25, 29, 0.88);
       --sec-tools-accent: #38d9c0;
       --sec-tools-bg: rgba(19, 25, 29, 0.86);
-      --sec-sky-accent: #4be3cb;
-      --sec-sky-bg: rgba(22, 28, 32, 0.86);
-      --sec-play-accent: #6cebd7;
-      --sec-play-bg: rgba(18, 24, 28, 0.86);
       --sec-vol-accent: #2ec4ad;
       --sec-vol-bg: rgba(20, 26, 30, 0.86);
+      --sec-play-accent: #6cebd7;
+      --sec-play-bg: rgba(18, 24, 28, 0.86);
     }
 
     * {
@@ -65,7 +70,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* Tópicos em verde-água para destaque imediato */
     .topic-label,
     .eyebrow,
     .track-label,
@@ -78,11 +82,13 @@
     .cert-banner h3,
     .students-tribute h3,
     .skycargo-slide-info h3,
-    .topic-heading {
+    .topic-heading,
+    .case-card h3,
+    .case-meta-label,
+    .dev-card h3 {
       color: var(--topic-color);
     }
 
-    /* Conteúdos em branco / cinza-claro */
     .content-text,
     .hero-lead,
     .info-card p,
@@ -92,7 +98,10 @@
     .students-tribute p,
     .skycargo-slide-info p,
     .tool-column p,
-    .accordion-sub {
+    .accordion-sub,
+    .case-card p,
+    .case-list li,
+    .dev-card p {
       color: var(--body-text);
     }
 
@@ -309,7 +318,7 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 20px 20px 84px;
     }
@@ -346,23 +355,35 @@
       gap: 6px;
     }
 
-    .nav-link {
+    .nav-link,
+    .cta-link {
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--body-text);
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(94, 234, 212, 0.24);
+      border: 1px solid rgba(94, 234, 212, 0.28);
       background: rgba(255, 255, 255, 0.04);
       transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .nav-link:hover {
+    .nav-link:hover,
+    .cta-link:hover {
       background: rgba(56, 217, 192, 0.16);
       border-color: var(--aqua);
       color: var(--topic-color);
       transform: translateY(-1px);
+    }
+
+    .cta-link.primary-link {
+      background: linear-gradient(135deg, var(--aqua-bright), #137a6b);
+      border-color: var(--aqua-soft);
+      color: var(--white);
+      font-weight: 700;
     }
 
     /* Playlist */
@@ -471,10 +492,10 @@
       font-weight: 700;
     }
 
-    /* Hero */
+    /* Hero Executivo */
     .hero {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1.38fr 0.62fr;
       gap: 28px;
       align-items: center;
       background: var(--surface);
@@ -496,7 +517,7 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
       line-height: 1.14;
       font-weight: 700;
       margin-bottom: 14px;
@@ -506,13 +527,20 @@
     .hero-lead {
       font-size: 1rem;
       margin-bottom: 12px;
-      max-width: 62ch;
+      max-width: 64ch;
     }
 
     .hero-sub {
-      font-size: 0.94rem;
-      margin-bottom: 20px;
-      max-width: 64ch;
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+      max-width: 65ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .skill-chips {
@@ -522,11 +550,11 @@
     }
 
     .chip {
-      font-size: 0.82rem;
-      padding: 6px 13px;
+      font-size: 0.8rem;
+      padding: 6px 12px;
       border-radius: 999px;
       background: rgba(56, 217, 192, 0.11);
-      border: 1px solid rgba(94, 234, 212, 0.36);
+      border: 1px solid rgba(94, 234, 212, 0.34);
       color: var(--topic-color);
       font-weight: 600;
     }
@@ -583,7 +611,7 @@
       text-align: center;
     }
 
-    /* Seções fechadas por padrão com expansão via + */
+    /* Seções */
     .section-stack {
       display: flex;
       flex-direction: column;
@@ -602,24 +630,39 @@
       scroll-margin-top: 84px;
     }
 
+    .themed-section.theme-cases {
+      --accent: var(--sec-cases-accent);
+      --sec-bg: var(--sec-cases-bg);
+    }
+
+    .themed-section.theme-trajectory {
+      --accent: var(--sec-traj-accent);
+      --sec-bg: var(--sec-traj-bg);
+    }
+
+    .themed-section.theme-dev {
+      --accent: var(--sec-dev-accent);
+      --sec-bg: var(--sec-dev-bg);
+    }
+
+    .themed-section.theme-ai {
+      --accent: var(--sec-ai-accent);
+      --sec-bg: var(--sec-ai-bg);
+    }
+
     .themed-section.theme-tools {
       --accent: var(--sec-tools-accent);
       --sec-bg: var(--sec-tools-bg);
     }
 
-    .themed-section.theme-skycargo {
-      --accent: var(--sec-sky-accent);
-      --sec-bg: var(--sec-sky-bg);
+    .themed-section.theme-volunteer {
+      --accent: var(--sec-vol-accent);
+      --sec-bg: var(--sec-vol-bg);
     }
 
     .themed-section.theme-play {
       --accent: var(--sec-play-accent);
       --sec-bg: var(--sec-play-bg);
-    }
-
-    .themed-section.theme-volunteer {
-      --accent: var(--sec-vol-accent);
-      --sec-bg: var(--sec-vol-bg);
     }
 
     .accordion-trigger {
@@ -650,7 +693,7 @@
     }
 
     .accordion-heading {
-      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-size: clamp(1.35rem, 2.5vw, 1.82rem);
       font-weight: 700;
       line-height: 1.2;
       color: var(--white);
@@ -697,6 +740,328 @@
     .accordion-content {
       padding: 22px 26px 26px;
       border-top: 1px solid rgba(94, 234, 212, 0.16);
+    }
+
+    /* Copiloto de Dados & IA com Modo Raio-X */
+    .copilot-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(12, 16, 19, 0.76);
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .copilot-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--topic-color);
+    }
+
+    .copilot-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--aqua);
+      box-shadow: 0 0 10px var(--aqua);
+    }
+
+    .copilot-prompts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .copilot-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+
+    .copilot-stage.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .copilot-answer-box,
+    .copilot-xray-box {
+      background: rgba(12, 16, 19, 0.74);
+      border: 1px solid rgba(94, 234, 212, 0.2);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copilot-xray-box {
+      border-color: rgba(94, 234, 212, 0.42);
+      background: linear-gradient(155deg, rgba(56, 217, 192, 0.09), rgba(10, 14, 17, 0.9));
+    }
+
+    .copilot-answer-box h3,
+    .copilot-xray-box h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--topic-color);
+    }
+
+    .xray-item {
+      background: rgba(8, 11, 13, 0.72);
+      border: 1px solid rgba(94, 234, 212, 0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    .xray-item strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--topic-color);
+      margin-bottom: 3px;
+    }
+
+    .copilot-ask-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .copilot-input {
+      flex: 1 1 260px;
+      background: rgba(10, 14, 17, 0.92);
+      border: 1px solid rgba(94, 234, 212, 0.34);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .copilot-input:focus {
+      border-color: var(--aqua);
+      box-shadow: 0 0 0 3px rgba(56, 217, 192, 0.16);
+    }
+
+    .copilot-input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Trajetória Profissional */
+    .trajectory-summary {
+      background: linear-gradient(135deg, rgba(56, 217, 192, 0.13), rgba(12, 16, 19, 0.84));
+      border: 1px solid rgba(94, 234, 212, 0.32);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .trajectory-summary h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--topic-color);
+      margin-bottom: 6px;
+    }
+
+    .trajectory-summary p {
+      font-size: 0.93rem;
+    }
+
+    .trajectory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* Estudos de Caso + SkyCargo */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .case-card {
+      background: rgba(12, 16, 19, 0.72);
+      border: 1px solid rgba(94, 234, 212, 0.18);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .case-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .case-meta-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    .case-list {
+      padding-left: 18px;
+      font-size: 0.89rem;
+    }
+
+    .case-list li {
+      margin-bottom: 4px;
+    }
+
+    .case-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(94, 234, 212, 0.12);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Slide SkyCargo - First / Santander */
+    .skycargo-carousel {
+      background: rgba(12, 16, 19, 0.72);
+      border: 1px solid rgba(94, 234, 212, 0.18);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .skycargo-slide-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+    }
+
+    .skycargo-photo-box {
+      aspect-ratio: 16 / 10;
+      min-height: 240px;
+      max-height: 350px;
+      background: #101518;
+      overflow: hidden;
+    }
+
+    .skycargo-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+    .skycargo-slide-info {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .skycargo-slide-info h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 4px 0 8px;
+    }
+
+    .skycargo-slide-info p {
+      font-size: 0.92rem;
+    }
+
+    .skycargo-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    /* Dev, SQL/Python & Criatividade Aplicada */
+    .instructor-edge-banner {
+      background: linear-gradient(135deg, rgba(56, 217, 192, 0.14), rgba(12, 16, 19, 0.84));
+      border: 1px solid rgba(94, 234, 212, 0.34);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .instructor-edge-banner h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--topic-color);
+      margin-bottom: 6px;
+    }
+
+    .instructor-edge-banner p {
+      font-size: 0.92rem;
+    }
+
+    .dev-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .dev-card {
+      background: rgba(12, 16, 19, 0.72);
+      border: 1px solid rgba(94, 234, 212, 0.18);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dev-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .dev-card p {
+      font-size: 0.9rem;
+    }
+
+    .sql-snippet {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      background: rgba(8, 11, 13, 0.92);
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--white);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .creative-applied-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
 
     /* Ferramentas com ícones SVG em movimento suave */
@@ -791,7 +1156,7 @@
     }
 
     .cert-banner h3 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       margin-bottom: 4px;
     }
@@ -801,64 +1166,55 @@
       max-width: 68ch;
     }
 
-    /* Slide SkyCargo - First / Santander */
-    .skycargo-carousel {
+    /* Voluntariado & Soft Skills */
+    .volunteer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .info-card {
       background: rgba(12, 16, 19, 0.68);
       border: 1px solid rgba(94, 234, 212, 0.18);
       border-radius: var(--radius-md);
-      overflow: hidden;
+      padding: 18px 20px;
     }
 
-    .skycargo-slide-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: stretch;
-    }
-
-    .skycargo-photo-box {
-      aspect-ratio: 16 / 10;
-      min-height: 240px;
-      max-height: 360px;
-      background: #101518;
-      overflow: hidden;
-    }
-
-    .skycargo-photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .skycargo-slide-info {
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .skycargo-slide-info h3 {
-      font-size: 1.35rem;
+    .info-card h3 {
+      font-size: 1.05rem;
       font-weight: 700;
-      line-height: 1.25;
-      margin: 4px 0 8px;
+      margin-bottom: 6px;
     }
 
-    .skycargo-slide-info p {
+    .info-card p {
       font-size: 0.92rem;
     }
 
-    .skycargo-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 8px;
+    .soft-skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
 
-    /* Interagir Comigo • Criatividade */
+    .soft-card {
+      background: rgba(12, 16, 19, 0.7);
+      border: 1px solid rgba(94, 234, 212, 0.18);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .soft-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .soft-card p {
+      font-size: 0.88rem;
+    }
+
+    /* Canto Lúdico & SubCarrie */
     .students-tribute {
       background: linear-gradient(135deg, rgba(56, 217, 192, 0.14), rgba(12, 16, 19, 0.82));
       border: 1px solid rgba(94, 234, 212, 0.34);
@@ -868,7 +1224,7 @@
     }
 
     .students-tribute h3 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -942,22 +1298,9 @@
     }
 
     .topic-heading {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       margin-bottom: 6px;
-    }
-
-    .sql-snippet {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84rem;
-      line-height: 1.55;
-      background: rgba(8, 11, 13, 0.92);
-      border: 1px solid rgba(94, 234, 212, 0.28);
-      border-radius: 12px;
-      padding: 12px;
-      color: var(--white);
-      white-space: pre-wrap;
-      word-break: break-word;
     }
 
     .subquery-joke {
@@ -1005,55 +1348,34 @@
       gap: 8px;
     }
 
-    /* Voluntariado & Soft Skills */
-    .volunteer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .info-card {
-      background: rgba(12, 16, 19, 0.68);
-      border: 1px solid rgba(94, 234, 212, 0.18);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-    }
-
-    .info-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .info-card p {
-      font-size: 0.92rem;
-    }
-
-    .soft-skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    /* Rodapé de Contato */
+    .contact-footer {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 14px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
     }
 
-    .soft-card {
-      background: rgba(12, 16, 19, 0.7);
-      border: 1px solid rgba(94, 234, 212, 0.18);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .soft-card h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .soft-card p {
-      font-size: 0.88rem;
+    .contact-footer h2 {
+      font-size: 1.35rem;
+      color: var(--topic-color);
+      margin-bottom: 4px;
     }
 
     @media (max-width: 900px) {
+      .copilot-stage,
+      .trajectory-grid,
+      .cases-grid,
+      .dev-grid,
+      .creative-applied-grid,
       .tools-grid,
       .skycargo-slide-layout,
       .subcarrie-grid,
@@ -1078,6 +1400,7 @@
         margin-left: auto;
         margin-right: auto;
       }
+      .hero-actions,
       .skill-chips {
         justify-content: center;
       }
@@ -1092,7 +1415,8 @@
       }
       .accordion-trigger,
       .accordion-content,
-      .hero {
+      .hero,
+      .contact-footer {
         padding: 20px 16px;
       }
       .audio-bar {
@@ -1124,7 +1448,7 @@
 
     @media (min-width: 1200px) {
       .container {
-        max-width: 1120px;
+        max-width: 1140px;
       }
     }
 
@@ -1157,10 +1481,14 @@
     <nav class="quick-nav" aria-label="Navegação principal">
       <a href="#" class="brand-tag">Carrie Mota</a>
       <div class="nav-links">
+        <a href="#estudos-de-caso" class="nav-link" data-open-target="#estudos-de-caso">Projetos &amp; SkyCargo</a>
         <a href="#ferramentas" class="nav-link" data-open-target="#ferramentas">Ferramentas &amp; DL-900</a>
-        <a href="#skycargo-slide" class="nav-link" data-open-target="#skycargo-slide">SkyCargo</a>
-        <a href="#interagir-criatividade" class="nav-link" data-open-target="#interagir-criatividade">Interagir &amp; Criatividade</a>
-        <a href="#voluntariado" class="nav-link" data-open-target="#voluntariado">Voluntariado &amp; Soft Skills</a>
+        <a href="#trajetoria-profissional" class="nav-link" data-open-target="#trajetoria-profissional">Trajetória</a>
+        <a href="#dev-criatividade" class="nav-link" data-open-target="#dev-criatividade">SQL, Python &amp; Dev</a>
+        <a href="#copiloto-ia" class="nav-link" data-open-target="#copiloto-ia">Copiloto &amp; IA</a>
+        <a href="#voluntariado" class="nav-link" data-open-target="#voluntariado">Voluntariado</a>
+        <a href="#canto-criativo" class="nav-link" data-open-target="#canto-criativo">SubCarrie &amp; Café</a>
+        <a href="#contato" class="nav-link">LinkedIn &amp; GitHub</a>
       </div>
     </nav>
 
@@ -1188,23 +1516,30 @@
       </div>
     </section>
 
-    <!-- Hero -->
+    <!-- Destaque no Topo -->
     <header class="hero">
       <div>
-        <span class="eyebrow">Carrie Mota • Dados, BI, Tecnologia &amp; Ensino</span>
-        <h1>Estratégia em Dados, Ferramentas Práticas &amp; Escuta Humana</h1>
+        <span class="eyebrow">Analista de Dados • BI, SQL &amp; Python • Instrutora &amp; IA Aplicada</span>
+        <h1>Dados Estruturados, Código Prático &amp; Comunicação Que Destrava</h1>
         <p class="hero-lead content-text">
-          Trajetória unindo análise de dados, SQL, Python, modelagem, dashboards e instrução — transformando bases complexas em decisões claras e pessoas em profissionais confiantes.
+          Tenho <strong>32 anos</strong> e uma trajetória construída na prática: comecei criando sites e <strong>e-commerces</strong> quando a internet ainda estava se consolidando para muitas pessoas e o varejo físico concentrava grande parte das compras, e fui evoluindo para <strong>Análise de Dados</strong>, <strong>BI</strong>, <strong>IA/automação</strong> e <strong>instrução</strong>.
         </p>
         <p class="hero-sub muted-text">
-          Clique no <strong class="topic-label">+</strong> de qualquer seção ou use o menu acima para expandir o conteúdo que você quiser ver.
+          Atuar como instrutora de dados na Generation me ajudou a aprofundar fundamentos, antecipar dúvidas comuns de lógica e explicar análises com clareza — algo que uso tanto na formação de pessoas quanto no trabalho em equipe e no desenvolvimento de soluções com IA.
         </p>
+
+        <div class="hero-actions">
+          <a href="#estudos-de-caso" class="cta-link primary-link" data-open-target="#estudos-de-caso">Ver Projetos &amp; SkyCargo</a>
+          <a href="https://www.linkedin.com/in/jenniffermota" target="_blank" rel="noopener noreferrer" class="cta-link">LinkedIn ↗</a>
+          <a href="https://github.com/jennimotaa" target="_blank" rel="noopener noreferrer" class="cta-link">GitHub (@jennimotaa) ↗</a>
+        </div>
+
         <div class="skill-chips">
-          <span class="chip">SQL &amp; Subqueries</span>
-          <span class="chip">Python &amp; Dados</span>
-          <span class="chip">Power BI &amp; Dashboards</span>
-          <span class="chip">Certificação DL-900 (Em estudo)</span>
-          <span class="chip">SkyCargo • First / Santander</span>
+          <span class="chip">32 Anos • Vivência Prática</span>
+          <span class="chip">Análise de Dados &amp; BI</span>
+          <span class="chip">IA, Agentes &amp; Prompts</span>
+          <span class="chip">Aluna → Instrutora (Generation)</span>
+          <span class="chip">Microsoft DL-900 (Em preparação)</span>
         </div>
       </div>
 
@@ -1217,18 +1552,105 @@
             alt="Retrato de Carrie Mota"
           />
         </div>
-        <span class="portrait-caption muted-text">Carrie Mota • Dados, BI &amp; Ensino</span>
+        <span class="portrait-caption muted-text">Carrie Mota • Dados, BI, Dev &amp; Ensino</span>
       </div>
     </header>
 
     <div class="section-stack">
-      <!-- 1. Ferramentas com ícones SVG em movimento suave + Certificação DL-900 (começa fechada) -->
-      <section class="themed-section theme-tools" id="ferramentas" data-accordion>
-        <button class="accordion-trigger" type="button" aria-expanded="false">
+      <!-- 1. Estudos de Caso & SkyCargo -->
+      <section class="themed-section theme-cases open" id="estudos-de-caso" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
           <div>
-            <span class="accordion-kicker">01 • Stack &amp; Evolução Contínua</span>
+            <span class="accordion-kicker">01 • Projetos &amp; Vivência Prática</span>
+            <h2 class="accordion-heading">Estudos de Caso: SkyCargo (First / Santander) &amp; Projetos</h2>
+            <p class="accordion-sub content-text">Contexto, construção técnica, meu papel e registros do projeto.</p>
+          </div>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="skycargo-carousel" id="skycargoCarousel" aria-live="polite">
+                <div class="skycargo-slide-layout">
+                  <div class="skycargo-photo-box">
+                    <img
+                      id="skycargoSlideImg"
+                      data-asset="skycargo-slide"
+                      src="./foto1_skycargo.jpg"
+                      alt="Apresentação do projeto SkyCargo na First / Santander"
+                    />
+                  </div>
+
+                  <div class="skycargo-slide-info">
+                    <div>
+                      <span class="accordion-kicker" id="skycargoTag">Slide 1 de 4 • SkyCargo (First / Santander)</span>
+                      <h3 id="skycargoTitle">SkyCargo na First / Santander: Dados, Estrutura &amp; Defesa</h3>
+                      <p class="content-text" id="skycargoDesc">
+                        Contexto &amp; Construção: projeto focado em organização e leitura de informações logísticas/operacionais com clareza visual. Meu papel: estruturar a lógica analítica, apoiar a narrativa dos indicadores e defender a solução em apresentação presencial na First / Santander.
+                      </p>
+                    </div>
+
+                    <div class="skycargo-nav">
+                      <button type="button" id="prevSkycargoBtn">← Anterior</button>
+                      <span class="track-status muted-text" id="skycargoCounter">1 / 4</span>
+                      <button type="button" class="primary" id="nextSkycargoBtn">Próximo →</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cases-grid">
+                <article class="case-card">
+                  <div>
+                    <span class="accordion-kicker">Estudo de Caso • Operação &amp; BI</span>
+                    <h3>Projeto SkyCargo — Visão Analítica &amp; Apresentação</h3>
+                    <span class="case-meta-label">Problema &amp; Contexto</span>
+                    <p>Organizar dados operacionais e métricas de acompanhamento para facilitar a leitura e a tomada de decisão em apresentação.</p>
+                    <span class="case-meta-label">Construção &amp; Meu Papel</span>
+                    <ul class="case-list">
+                      <li>Padronização e limpeza de dados para evitar inconsistências na análise.</li>
+                      <li>Estruturação de indicadores e narrativa visual de apoio.</li>
+                      <li>Apresentação e defesa do projeto na First / Santander.</li>
+                    </ul>
+                  </div>
+                  <div class="case-footer">
+                    <span>Stack: Dados • BI • Storytelling Analítico</span>
+                    <a href="https://github.com/jennimotaa" target="_blank" rel="noopener noreferrer" class="nav-link">Ver repositórios ↗</a>
+                  </div>
+                </article>
+
+                <article class="case-card">
+                  <div>
+                    <span class="accordion-kicker">Estudo de Caso • Dados, Dev &amp; Ensino</span>
+                    <h3>Formação de Analistas, SQL &amp; Aplicações Web</h3>
+                    <span class="case-meta-label">Problema &amp; Contexto</span>
+                    <p>Apoiar pessoas em formação na transição dos conceitos iniciais para bases de dados reais, com nulos, filtros e regras de negócio.</p>
+                    <span class="case-meta-label">Construção &amp; Meu Papel</span>
+                    <ul class="case-list">
+                      <li>Acompanhamento prático de alunos na construção de consultas e análises.</li>
+                      <li>Desenvolvimento e manutenção deste portfólio web no GitHub Pages.</li>
+                      <li>Organização de exemplos e explicações acessíveis para o dia a dia em equipe.</li>
+                    </ul>
+                  </div>
+                  <div class="case-footer">
+                    <span>Stack: SQL • Python • HTML/CSS/JS • Git</span>
+                    <a href="https://github.com/jennimotaa" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub @jennimotaa ↗</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Ferramentas com ícones SVG em movimento suave + Certificação DL-900 -->
+      <section class="themed-section theme-tools open" id="ferramentas" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
+          <div>
+            <span class="accordion-kicker">02 • Stack &amp; Estudos Atuais</span>
             <h2 class="accordion-heading">Ferramentas Usadas &amp; Jornada DL-900</h2>
-            <p class="accordion-sub content-text">Ícones vetoriais com movimento suave e destaque para a certificação Microsoft DL-900.</p>
+            <p class="accordion-sub content-text">Ferramentas do dia a dia em dados, código e ensino, além da preparação para a Microsoft DL-900.</p>
           </div>
           <span class="accordion-icon" aria-hidden="true">+</span>
         </button>
@@ -1450,10 +1872,10 @@
 
               <div class="cert-banner">
                 <div>
-                  <span class="accordion-kicker">Próxima Conquista em Foco</span>
+                  <span class="accordion-kicker">Estudos em Andamento</span>
                   <h3>Em Preparação para a Certificação Microsoft DL-900</h3>
                   <p class="content-text">
-                    Aprofundando os fundamentos de soluções e arquiteturas de dados no ecossistema Microsoft para consolidar ainda mais minha base técnica e levar conteúdos atualizados para quem aprende comigo.
+                    Estudando os fundamentos de soluções e arquiteturas de dados no ecossistema Microsoft para ampliar minha base técnica e atualizar os materiais que compartilho em sala e em projetos.
                   </p>
                 </div>
                 <span class="chip">Foco: Certificação DL-900</span>
@@ -1463,13 +1885,13 @@
         </div>
       </section>
 
-      <!-- 2. Slide do Projeto SkyCargo na First / Santander (começa fechada) -->
-      <section class="themed-section theme-skycargo" id="skycargo-slide" data-accordion>
-        <button class="accordion-trigger" type="button" aria-expanded="false">
+      <!-- 3. Trajetória Profissional -->
+      <section class="themed-section theme-trajectory open" id="trajetoria-profissional" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
           <div>
-            <span class="accordion-kicker">02 • Apresentação &amp; Bastidores</span>
-            <h2 class="accordion-heading">SkyCargo na First / Santander — Como Foi o Dia</h2>
-            <p class="accordion-sub content-text">Slide interativo mostrando os momentos da apresentação e por que ela foi marcante.</p>
+            <span class="accordion-kicker">03 • Percurso</span>
+            <h2 class="accordion-heading">Trajetória Profissional</h2>
+            <p class="accordion-sub content-text">Dos primeiros projetos web e e-commerce até dados, BI e atuação como instrutora na Generation.</p>
           </div>
           <span class="accordion-icon" aria-hidden="true">+</span>
         </button>
@@ -1477,46 +1899,258 @@
         <div class="accordion-panel">
           <div class="accordion-content-wrap">
             <div class="accordion-content">
-              <div class="skycargo-carousel" aria-live="polite">
-                <div class="skycargo-slide-layout">
-                  <div class="skycargo-photo-box">
-                    <img
-                      id="skycargoSlideImg"
-                      data-asset="skycargo-slide"
-                      src="./1776132815036.jpg.jpg"
-                      alt="Apresentação do projeto SkyCargo na First / Santander"
-                    />
-                  </div>
+              <div class="trajectory-summary">
+                <h3>Do Início na Web ao Ecossistema de Dados</h3>
+                <p class="content-text">
+                  Aos <strong>32 anos</strong>, trago um percurso que começou na criação de sites e projetos de <strong>e-commerce</strong> — quando muitas pessoas ainda estavam se familiarizando com a internet e o varejo físico concentrava a maior parte das compras — e seguiu para <strong>Análise de Dados</strong>, <strong>BI</strong> e <strong>ensino</strong>.
+                </p>
+              </div>
 
-                  <div class="skycargo-slide-info">
-                    <div>
-                      <span class="accordion-kicker" id="skycargoTag">Slide 1 de 4 • Energia &amp; Realização</span>
-                      <h3 id="skycargoTitle">Apresentando o SkyCargo na First / Santander</h3>
-                      <p class="content-text" id="skycargoDesc">
-                        Um dia marcante de presença, troca e orgulho em apresentar o SkyCargo na First / Santander — unindo visão de dados, clareza e conexão com o público.
-                      </p>
-                    </div>
+              <div class="trajectory-grid">
+                <article class="info-card">
+                  <h3>01 • Web &amp; E-Commerce</h3>
+                  <p class="content-text">
+                    Primeiros passos construindo sites e experiências de comércio eletrônico em um momento de transição digital, aprendendo na prática sobre fluxos, páginas e jornada do usuário.
+                  </p>
+                </article>
 
-                    <div class="skycargo-nav">
-                      <button type="button" id="prevSkycargoBtn">← Anterior</button>
-                      <span class="track-status muted-text" id="skycargoCounter">1 / 4</span>
-                      <button type="button" class="primary" id="nextSkycargoBtn">Próximo →</button>
-                    </div>
-                  </div>
-                </div>
+                <article class="info-card">
+                  <h3>02 • Dados, BI &amp; Código</h3>
+                  <p class="content-text">
+                    Aprofundamento em SQL, Python, limpeza e modelagem de dados e visualização de indicadores, com vivência prática como no projeto SkyCargo na First / Santander.
+                  </p>
+                </article>
+
+                <article class="info-card">
+                  <h3>03 • Aluna → Instrutora na Generation</h3>
+                  <p class="content-text">
+                    Etapa marcante em que passei de aluna na área de dados para <strong>instrutora de dados</strong> na <strong>Generation</strong>, consolidando conceitos fundamentais e apoiando novas pessoas na área.
+                  </p>
+                </article>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. Interagir Comigo • Criatividade (começa fechada) -->
-      <section class="themed-section theme-play" id="interagir-criatividade" data-accordion>
+      <!-- 4. Dev, SQL/Python & Criatividade Aplicada -->
+      <section class="themed-section theme-dev open" id="dev-criatividade" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
+          <div>
+            <span class="accordion-kicker">04 • SQL, Python &amp; Base de Código</span>
+            <h2 class="accordion-heading">Dev, Lógica SQL/Python &amp; Criatividade no Trabalho</h2>
+            <p class="accordion-sub content-text">Exemplos de raciocínio em consultas, scripts e organização visual no dia a dia.</p>
+          </div>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="instructor-edge-banner">
+                <h3>O Que a Instrução Me Ensinou Sobre Dados e Trabalho em Equipe</h3>
+                <p class="content-text">
+                  Explicar conceitos de dados para outras pessoas pede atenção aos detalhes e paciência com as dúvidas de cada etapa. No trabalho em equipe e no desenvolvimento, isso ajuda a documentar melhor, revisar premissas com calma e alinhar conversas técnicas e de negócio.
+                </p>
+              </div>
+
+              <div class="dev-grid">
+                <div class="dev-card">
+                  <span class="accordion-kicker">Lógica SQL em Dados Reais</span>
+                  <h3>Consultas Estruturadas &amp; Cuidado com NULLs</h3>
+                  <p>
+                    Ao trabalhar com bases reais, revisar filtros, duplicidades e valores nulos antes de somar ou comparar indicadores evita interpretações equivocadas.
+                  </p>
+                  <pre class="sql-snippet">WITH base_valida AS (
+  SELECT
+    regiao,
+    canal,
+    COALESCE(receita, 0) AS receita_tratada
+  FROM vendas_brutas
+  WHERE status_pedido = 'CONCLUIDO'
+)
+SELECT
+  regiao,
+  COUNT(*) AS total_pedidos,
+  ROUND(SUM(receita_tratada), 2) AS receita_total
+FROM base_valida
+GROUP BY regiao
+ORDER BY receita_total DESC;</pre>
+                </div>
+
+                <div class="dev-card">
+                  <span class="accordion-kicker">Base Dev &amp; Automação em Python</span>
+                  <h3>Tratamento Repetível &amp; Pensamento de Código</h3>
+                  <p>
+                    Estruturar funções simples e versionar mudanças no Git ajuda a manter a limpeza de dados organizada e reproduzível ao longo do tempo.
+                  </p>
+                  <pre class="sql-snippet">import pandas as pd
+
+def limpar_base(caminho_csv: str) -> pd.DataFrame:
+    df = pd.read_csv(caminho_csv)
+    df.columns = [col.strip().lower().replace(" ", "_") for col in df.columns]
+    df = df.drop_duplicates().dropna(subset=["id_registro"])
+    return df</pre>
+                </div>
+              </div>
+
+              <div class="creative-applied-grid">
+                <article class="soft-card">
+                  <h4>Narrativa Visual em Dashboards</h4>
+                  <p>Organização de hierarquia, cores e indicadores para que a leitura seja direta e responda ao que a equipe precisa ver.</p>
+                </article>
+
+                <article class="soft-card">
+                  <h4>Comunicação &amp; Apoio ao Time</h4>
+                  <p>Tradução de etapas técnicas em explicações claras, favorecendo a troca entre pessoas de diferentes níveis e áreas.</p>
+                </article>
+
+                <article class="soft-card">
+                  <h4>Front-End &amp; Prototipagem</h4>
+                  <p>Criação de páginas e interações simples para testar ideias, estruturar conteúdos e apresentar projetos na web.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Copiloto de Dados & IA com Modo Raio-X -->
+      <section class="themed-section theme-ai open" id="copiloto-ia" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
+          <div>
+            <span class="accordion-kicker">05 • Simulador Interativo de Raciocínio &amp; Prompts</span>
+            <h2 class="accordion-heading">Copiloto de Dados &amp; IA (Com Modo Raio-X)</h2>
+            <p class="accordion-sub content-text">Simulador interativo com respostas preparadas sobre meu jeito de trabalhar com IA, prompts e dados — com Raio-X da lógica.</p>
+          </div>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="copilot-topbar">
+                <div class="copilot-status-pill">
+                  <span class="copilot-dot" aria-hidden="true"></span>
+                  <span>Simulador Interativo • IA usada como apoio, com conferência humana nos dados</span>
+                </div>
+                <button type="button" class="primary" id="toggleXrayBtn" aria-pressed="true">
+                  Modo Raio-X: Ligado
+                </button>
+              </div>
+
+              <div class="copilot-prompts-row" role="group" aria-label="Perguntas rápidas para o copiloto">
+                <button type="button" class="copilot-topic-btn active" data-topic="ia">Como usa IA, agentes &amp; prompts?</button>
+                <button type="button" class="copilot-topic-btn" data-topic="dados">Como trata bases, SQL &amp; nulos?</button>
+                <button type="button" class="copilot-topic-btn" data-topic="instrutora">Como a instrução ajuda o time?</button>
+                <button type="button" class="copilot-topic-btn" data-topic="trajetoria">E-commerce, dados &amp; Generation</button>
+              </div>
+
+              <div class="copilot-stage" id="copilotStage">
+                <div class="copilot-answer-box">
+                  <span class="accordion-kicker" id="copilotBadge">Tópico • IA, Agentes &amp; Engenharia de Prompts</span>
+                  <h3 id="copilotQuestionTitle">Como ela usa IA, agentes e prompts no dia a dia?</h3>
+                  <p class="content-text" id="copilotAnswerText">
+                    Costumo usar IA para rascunhar estruturas, refinar prompts, explorar ideias e automatizar tarefas repetitivas, mantendo sempre a conferência humana sobre os dados. Ao montar um prompt ou fluxo com agente, procuro definir contexto, regras claras, formato de saída e verificação dos resultados antes de usá-los.
+                  </p>
+                </div>
+
+                <aside class="copilot-xray-box" id="copilotXrayPanel" aria-label="Modo Raio-X por trás da resposta">
+                  <span class="accordion-kicker">Modo Raio-X • Bastidores da Resposta</span>
+                  <h3>Estrutura do Raciocínio</h3>
+
+                  <div class="xray-item">
+                    <strong>Ponto de Atenção</strong>
+                    <span id="xrayCritique">IA ajuda a ganhar tempo na estrutura e no código, mas não substitui a validação da base e da regra de negócio.</span>
+                  </div>
+
+                  <div class="xray-item">
+                    <strong>Modelo de Prompt Estruturado</strong>
+                    <pre class="sql-snippet" id="xrayPromptSnippet" style="margin-top: 4px; font-size: 0.78rem;">PAPEL: Apoio em Análise de Dados &amp; Automação
+TAREFA: Organizar passos e checar pontos de atenção
+RESTRIÇÃO: Explicitar premissas e não assumir dados ausentes</pre>
+                  </div>
+
+                  <div class="xray-item">
+                    <strong>Conferência Humana</strong>
+                    <span id="xrayGuardrail">Validar filtros, nulos e números diretamente na fonte antes de concluir a análise.</span>
+                  </div>
+                </aside>
+              </div>
+
+              <form class="copilot-ask-form" id="copilotForm">
+                <input
+                  type="text"
+                  class="copilot-input"
+                  id="copilotInput"
+                  placeholder="Digite uma palavra ou pergunta sobre IA, prompts, SQL, BI, SkyCargo, Generation ou time..."
+                  aria-label="Digite uma pergunta para o copiloto"
+                />
+                <button type="submit" class="primary">Consultar Simulador</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Trabalho Voluntário & Soft Skills -->
+      <section class="themed-section theme-volunteer" id="voluntariado" data-accordion>
         <button class="accordion-trigger" type="button" aria-expanded="false">
           <div>
-            <span class="accordion-kicker">03 • Interagir Comigo • Criatividade</span>
+            <span class="accordion-kicker">06 • Vivência Comunitária &amp; Relacionamento</span>
+            <h2 class="accordion-heading">Trabalho Voluntário &amp; Soft Skills</h2>
+            <p class="accordion-sub content-text">Como a atuação voluntária reforça escuta, empatia e colaboração.</p>
+          </div>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="volunteer-grid">
+                <div class="info-card">
+                  <h3>O Voluntariado na Minha Trajetória</h3>
+                  <p class="content-text">
+                    Participar de ações voluntárias me coloca em contato com situações práticas e diferentes realidades, reforçando a importância de ouvir com atenção e buscar soluções simples.
+                  </p>
+                </div>
+
+                <div class="info-card">
+                  <h3>Conexão com Dados &amp; Trabalho em Equipe</h3>
+                  <p class="content-text">
+                    Essa vivência também se reflete no trabalho em equipe: escutar antes de responder, comunicar com respeito e ajudar a destravar desafios em conjunto.
+                  </p>
+                </div>
+              </div>
+
+              <div class="soft-skills-grid">
+                <article class="soft-card">
+                  <h4>Escuta Ativa &amp; Empatia</h4>
+                  <p class="content-text">Buscar entender a necessidade real das pessoas antes de propor caminhos ou soluções.</p>
+                </article>
+
+                <article class="soft-card">
+                  <h4>Didática &amp; Clareza</h4>
+                  <p class="content-text">Organizar ideias complexas em passos simples, respeitando o tempo de quem está aprendendo ou colaborando.</p>
+                </article>
+
+                <article class="soft-card">
+                  <h4>Colaboração &amp; Resiliência</h4>
+                  <p class="content-text">Manter constância nos processos, apoiar o grupo e lidar com imprevistos com tranquilidade.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Canto Lúdico & SubCarrie (no final, recolhido por padrão) -->
+      <section class="themed-section theme-play" id="canto-criativo" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="false">
+          <div>
+            <span class="accordion-kicker">07 • Bastidores da Turma &amp; Interação</span>
             <h2 class="accordion-heading">SubCarrie, Brincadeira da Subquery &amp; Xícara de Café</h2>
-            <p class="accordion-sub content-text">Espaço interativo para brincar com a xícara de café, sortear subqueries e ver as artes feitas pelos alunos.</p>
+            <p class="accordion-sub content-text">Artes feitas pelos alunos, brincadeira da subquery e xícara de café interativa.</p>
           </div>
           <span class="accordion-icon" aria-hidden="true">+</span>
         </button>
@@ -1526,9 +2160,9 @@
             <div class="accordion-content">
               <div class="students-tribute">
                 <span class="accordion-kicker">Feito Pelos Meus Alunos</span>
-                <h3>Bonequinhas da SubCarrie: criatividade e sintonia na sala de aula</h3>
+                <h3>Bonequinhas da SubCarrie: lembranças da sala de aula</h3>
                 <p class="content-text">
-                  Essas artes da <strong>SubCarrie</strong> foram criadas pelos meus próprios alunos, capturando nossa dinâmica de sala com humor, carinho e identidade. Ensinar fica ainda mais especial quando a turma cria junto e transforma conceitos em história.
+                  Essas ilustrações da <strong>SubCarrie</strong> foram criadas pelos alunos a partir das nossas aulas e trocas do dia a dia. Guardar esses registros é uma forma de celebrar a convivência e o humor leve da turma.
                 </p>
               </div>
 
@@ -1543,7 +2177,7 @@
                   </div>
                   <div class="subcarrie-body">
                     <h4>SubCarrie • Teclado &amp; Código</h4>
-                    <p class="content-text">Criada pelos alunos — ritmo constante de construção e troca em sala.</p>
+                    <p class="content-text">Criada pelos alunos — momentos de prática e troca em sala.</p>
                   </div>
                 </article>
 
@@ -1557,7 +2191,7 @@
                   </div>
                   <div class="subcarrie-body">
                     <h4>SubCarrie • SQL &amp; Café</h4>
-                    <p class="content-text">Arte dos alunos — queries afiadas, bom humor e café quentinho.</p>
+                    <p class="content-text">Arte dos alunos — consultas, pausas para o café e bom humor.</p>
                   </div>
                 </article>
 
@@ -1571,7 +2205,7 @@
                   </div>
                   <div class="subcarrie-body">
                     <h4>Stage 01 • Data Cleaning</h4>
-                    <p class="content-text">Ideia criativa da turma — limpeza e organização com leveza.</p>
+                    <p class="content-text">Ilustração da turma — limpeza de dados com descontração.</p>
                   </div>
                 </article>
               </div>
@@ -1580,10 +2214,10 @@
                 <!-- Brincadeira da Subquery -->
                 <div class="subquery-box">
                   <div>
-                    <span class="accordion-kicker">Piada Interna de SQL</span>
+                    <span class="accordion-kicker">Brincadeira de SQL</span>
                     <h3 class="topic-heading">A Brincadeira da Subquery</h3>
                     <p class="content-text" style="font-size: 0.9rem; margin-bottom: 10px;">
-                      Clique para sortear uma situação clássica de quem vive entre consultas aninhadas e a vida real:
+                      Clique para alternar entre situações divertidas de quem mexe com subqueries:
                     </p>
                     <pre class="sql-snippet" id="subqueryCode">SELECT * FROM foco_da_professora
 WHERE humor IN (
@@ -1591,7 +2225,7 @@ WHERE humor IN (
 );</pre>
                   </div>
                   <div class="subquery-joke" id="subqueryJokeText">
-                    Quando a subquery roda de primeira: "Calma, não assusta o banco, finge que foi planejado!"
+                    Quando a subquery funciona de primeira: um respiro de alívio antes de seguir para o próximo passo.
                   </div>
                   <div>
                     <button type="button" id="nextSubqueryBtn">Sortear outra brincadeira de Subquery ↻</button>
@@ -1604,7 +2238,7 @@ WHERE humor IN (
                     <span class="accordion-kicker">Brincadeira do Café</span>
                     <h3 class="topic-heading" style="margin-bottom: 4px;">Encher ou Dar um Gole</h3>
                     <p class="content-text" style="font-size: 0.9rem;" id="coffeeMoodDesc">
-                      Café no ponto certo para revisar dados, montar slides e dar aula com energia.
+                      Uma pausa simples para tomar um café e acompanhar o ritmo dos estudos ou do trabalho.
                     </p>
                   </div>
 
@@ -1676,7 +2310,7 @@ WHERE humor IN (
                     <div>
                       <div class="coffee-meter-label" id="coffeeLevelText">Nível do café: 75%</div>
                       <div style="font-size: 0.98rem; font-weight: 700; color: var(--white);" id="coffeeMoodTitle">
-                        Modo Produtividade Quentinha
+                        Xícara Quentinha
                       </div>
                     </div>
                   </div>
@@ -1692,58 +2326,22 @@ WHERE humor IN (
           </div>
         </div>
       </section>
-
-      <!-- 4. Trabalho Voluntário & Soft Skills (começa fechada) -->
-      <section class="themed-section theme-volunteer" id="voluntariado" data-accordion>
-        <button class="accordion-trigger" type="button" aria-expanded="false">
-          <div>
-            <span class="accordion-kicker">04 • Propósito &amp; Formação Humana</span>
-            <h2 class="accordion-heading">Trabalho Voluntário &amp; Soft Skills</h2>
-            <p class="accordion-sub content-text">Como o voluntariado molda minha escuta, empatia, didática e colaboração.</p>
-          </div>
-          <span class="accordion-icon" aria-hidden="true">+</span>
-        </button>
-
-        <div class="accordion-panel">
-          <div class="accordion-content-wrap">
-            <div class="accordion-content">
-              <div class="volunteer-grid">
-                <div class="info-card">
-                  <h3>O Voluntariado na Minha Trajetória</h3>
-                  <p class="content-text">
-                    Atuar de forma voluntária me ensina todos os dias a lidar com pessoas reais, ouvir com atenção e construir soluções simples onde há urgência ou dúvida. É uma vivência que mantém os pés no chão e o olhar humano ativo.
-                  </p>
-                </div>
-
-                <div class="info-card">
-                  <h3>Conexão com Dados, Liderança &amp; Sala de Aula</h3>
-                  <p class="content-text">
-                    Dados e código só fazem sentido quando servem a pessoas. O voluntariado reforça minha paciência para explicar sem complicar, acolher quem está começando e colaborar com empatia em qualquer equipe.
-                  </p>
-                </div>
-              </div>
-
-              <div class="soft-skills-grid">
-                <article class="soft-card">
-                  <h4>Escuta Ativa &amp; Empatia</h4>
-                  <p class="content-text">Compreender o contexto real de quem fala antes de responder — na sala de aula, no voluntariado ou em projetos.</p>
-                </article>
-
-                <article class="soft-card">
-                  <h4>Didática &amp; Clareza</h4>
-                  <p class="content-text">Traduzir conceitos técnicos em passos claros e acessíveis, respeitando o ritmo de cada pessoa.</p>
-                </article>
-
-                <article class="soft-card">
-                  <h4>Colaboração &amp; Resiliência</h4>
-                  <p class="content-text">Manter o equilíbrio nos desafios, apoiar o coletivo e seguir construindo com leveza.</p>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
+
+    <!-- Rodapé de Contato / LinkedIn & GitHub -->
+    <footer class="contact-footer" id="contato">
+      <div>
+        <h2>Vamos Conversar Sobre Dados, BI ou Ensino?</h2>
+        <p class="content-text" style="font-size: 0.92rem;">
+          Conecta-te comigo no LinkedIn ou explora os meus repositórios no GitHub.
+        </p>
+      </div>
+      <div class="hero-actions" style="margin-bottom: 0;">
+        <a href="https://www.linkedin.com/in/jenniffermota" target="_blank" rel="noopener noreferrer" class="cta-link primary-link">LinkedIn ↗</a>
+        <a href="https://github.com/jennimotaa" target="_blank" rel="noopener noreferrer" class="cta-link">GitHub @jennimotaa ↗</a>
+        <a href="#estudos-de-caso" class="cta-link" data-open-target="#estudos-de-caso">Voltar aos Projetos ↑</a>
+      </div>
+    </footer>
   </main>
 
   <script>
@@ -1779,13 +2377,13 @@ WHERE humor IN (
       });
     }
 
-    // 2. Accordions começam fechados e expandem ao clicar no + ou no menu
+    // 2. Accordions: seções principais abertas, extras/lúdicas recolhidas, e abertura via menu/botões
     function initAccordions() {
       document.querySelectorAll('[data-accordion]').forEach((acc) => {
-        acc.classList.remove('open');
         const trigger = acc.querySelector('.accordion-trigger');
+        const isOpen = acc.classList.contains('open');
         if (trigger) {
-          trigger.setAttribute('aria-expanded', 'false');
+          trigger.setAttribute('aria-expanded', String(isOpen));
           trigger.addEventListener('click', () => {
             const expanded = trigger.getAttribute('aria-expanded') === 'true';
             trigger.setAttribute('aria-expanded', String(!expanded));
@@ -1807,46 +2405,157 @@ WHERE humor IN (
       });
     }
 
-    // 3. Slide do SkyCargo na First / Santander
+    // 3. Copiloto de Dados & IA com Modo Raio-X
+    const copilotProfiles = {
+      ia: {
+        badge: 'Tópico • IA, Agentes & Engenharia de Prompts',
+        title: 'Como usa IA, agentes e prompts no dia a dia?',
+        answer: 'Costumo usar IA para rascunhar estruturas, refinar prompts, explorar ideias e automatizar tarefas repetitivas, mantendo sempre a conferência humana sobre os dados. Ao montar um prompt ou fluxo com agente, procuro definir contexto, regras claras, formato de saída e verificação dos resultados antes de usá-los.',
+        critique: 'IA ajuda a ganhar tempo na estrutura e no código, mas não substitui a validação da base e da regra de negócio.',
+        prompt: 'PAPEL: Apoio em Análise de Dados & Automação\nTAREFA: Organizar passos e checar pontos de atenção\nRESTRIÇÃO: Explicitar premissas e não assumir dados ausentes',
+        guardrail: 'Validar filtros, nulos e números diretamente na fonte antes de concluir a análise.'
+      },
+      dados: {
+        badge: 'Tópico • Dados, SQL, Python & Qualidade',
+        title: 'Como trata bases, SQL e nulos antes de apresentar?',
+        answer: 'Antes de montar um gráfico ou apresentar um resultado, costumo revisar origem, filtros, duplicidades e valores nulos (como em NOT IN ou somas com possíveis NULLs tratadas via COALESCE). O foco é garantir clareza e confiabilidade no que está sendo mostrado, como no projeto SkyCargo na First / Santander.',
+        critique: 'Query sem erro de sintaxe não significa dado pronto; conferir contexto e nulos evita distorções.',
+        prompt: 'PAPEL: Apoio em SQL & BI\nCONTEXTO: Base com possíveis nulos e variações de formato\nSAÍDA: Passos de conferência + observações sobre os dados',
+        guardrail: 'Checar contagens, filtros de status e casos de borda antes de compartilhar a visão.'
+      },
+      instrutora: {
+        badge: 'Tópico • Instrução & Trabalho em Equipe',
+        title: 'Como a experiência como instrutora ajuda no trabalho em equipe?',
+        answer: 'Ensinar conceitos de dados ajuda a perceber onde as pessoas costumam ter dúvidas e a explicar escolhas técnicas de forma simples. No dia a dia com um time, isso contribui para documentações mais claras, conversas alinhadas e troca constante entre quem constrói e quem consome a informação.',
+        critique: 'Comunicação clara facilita o alinhamento entre áreas técnicas e de negócio e reduz ruídos na equipe.',
+        prompt: 'PAPEL: Comunicação Técnica & Apoio ao Time\nOBJETIVO: Explicar análise ou fluxo de forma acessível\nFORMATO: Contexto + o que foi feito + pontos de atenção',
+        guardrail: 'Registrar premissas e passos de forma compreensível para o restante da equipe.'
+      },
+      trajetoria: {
+        badge: 'Tópico • Trajetória & Vivência',
+        title: 'Como foi o percurso do e-commerce até dados e Generation?',
+        answer: 'Aos 32 anos, minha trajetória inclui criar sites e projetos de e-commerce — quando o comércio online ainda estava ganhando espaço frente às lojas físicas — e depois direcionar o foco para Análise de Dados, BI e a transição de aluna para instrutora na Generation.',
+        critique: 'Aprender em diferentes fases da web ajudou a manter abertura para novas ferramentas e práticas.',
+        prompt: 'PAPEL: Resumo de Percurso\nFOCO: Web/e-commerce inicial + Dados/BI + Generation\nENTREGA: Visão prática, código acessível e aprendizado contínuo',
+        guardrail: 'Seguir estudando e praticando, incluindo a preparação para a certificação Microsoft DL-900.'
+      }
+    };
+
+    let xrayEnabled = true;
+    const copilotStageEl = document.getElementById('copilotStage');
+    const copilotXrayPanelEl = document.getElementById('copilotXrayPanel');
+    const toggleXrayBtnEl = document.getElementById('toggleXrayBtn');
+
+    function renderCopilotTopic(key, customQuestion = '') {
+      const data = copilotProfiles[key] || copilotProfiles.ia;
+      document.getElementById('copilotBadge').textContent = customQuestion
+        ? `Consulta • ${data.badge.replace(/^Tópico •\s*/, '')}`
+        : data.badge;
+      document.getElementById('copilotQuestionTitle').textContent = customQuestion
+        ? `Pergunta: "${customQuestion}"`
+        : data.title;
+      document.getElementById('copilotAnswerText').textContent = data.answer;
+      document.getElementById('xrayCritique').textContent = data.critique;
+      document.getElementById('xrayPromptSnippet').textContent = data.prompt;
+      document.getElementById('xrayGuardrail').textContent = data.guardrail;
+
+      document.querySelectorAll('.copilot-topic-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.topic === key);
+      });
+    }
+
+    function syncXrayUI() {
+      copilotXrayPanelEl.style.display = xrayEnabled ? 'flex' : 'none';
+      copilotStageEl.classList.toggle('single-col', !xrayEnabled);
+      toggleXrayBtnEl.textContent = xrayEnabled ? 'Modo Raio-X: Ligado' : 'Modo Raio-X: Desligado';
+      toggleXrayBtnEl.setAttribute('aria-pressed', String(xrayEnabled));
+      toggleXrayBtnEl.classList.toggle('primary', xrayEnabled);
+    }
+
+    document.querySelectorAll('.copilot-topic-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderCopilotTopic(btn.dataset.topic);
+      });
+    });
+
+    toggleXrayBtnEl.addEventListener('click', () => {
+      xrayEnabled = !xrayEnabled;
+      syncXrayUI();
+    });
+
+    document.getElementById('copilotForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inputEl = document.getElementById('copilotInput');
+      const q = (inputEl.value || '').trim();
+      if (!q) return;
+
+      const lower = q.toLowerCase();
+      let matchedKey = 'ia';
+      if (lower.includes('sql') || lower.includes('nulo') || lower.includes('null') || lower.includes('skycargo') || lower.includes('santander') || lower.includes('base') || lower.includes('bi')) {
+        matchedKey = 'dados';
+      } else if (lower.includes('equipe') || lower.includes('time') || lower.includes('instrutor') || lower.includes('ensinar') || lower.includes('aula')) {
+        matchedKey = 'instrutora';
+      } else if (lower.includes('32') || lower.includes('idade') || lower.includes('generation') || lower.includes('ecommerce') || lower.includes('e-commerce') || lower.includes('trajet')) {
+        matchedKey = 'trajetoria';
+      }
+
+      renderCopilotTopic(matchedKey, q);
+      inputEl.value = '';
+    });
+
+    renderCopilotTopic('ia');
+    syncXrayUI();
+
+    // 4. Slide automático de 4 imagens do SkyCargo na First / Santander
     const skycargoSlides = [
       {
-        src: './1776132815036.jpg.jpg',
-        alt: 'Carrie Mota durante a apresentação do projeto SkyCargo na First / Santander',
-        tag: 'Slide 1 de 4 • Energia & Realização',
-        title: 'Apresentando o SkyCargo na First / Santander',
-        desc: 'Um dia marcante de presença, troca e orgulho em apresentar o SkyCargo na First / Santander — unindo visão de dados, clareza e conexão com o público.'
+        src: './foto1_skycargo.jpg',
+        alt: 'Registro 1 do projeto SkyCargo na First / Santander',
+        tag: 'Slide 1 de 4 • SkyCargo (First / Santander)',
+        title: 'SkyCargo na First / Santander: Dados, Estrutura & Defesa',
+        desc: 'Contexto & Construção: projeto focado em organização e leitura de informações logísticas/operacionais com clareza visual. Meu papel: estruturar a lógica analítica, apoiar a narrativa dos indicadores e defender a solução em apresentação presencial na First / Santander.'
+      },
+      {
+        src: './1776132818119.jpg',
+        alt: 'Registro 2 da apresentação do projeto SkyCargo na First / Santander',
+        tag: 'Slide 2 de 4 • Apresentação em Equipe',
+        title: 'Na First / Santander com a Equipe',
+        desc: 'Participar da apresentação ao lado da equipe reforçou a troca de ideias, a organização conjunta e a segurança na hora de defender o trabalho.'
+      },
+      {
+        src: './1776132816798.jpg',
+        alt: 'Registro 3 da apresentação do projeto SkyCargo na First / Santander',
+        tag: 'Slide 3 de 4 • Indicadores & Leitura Operacional',
+        title: 'Indicadores Conectados ao Contexto',
+        desc: 'Trabalhar os dados do projeto reforçou o cuidado de ligar os números ao cenário real da operação para que a leitura faça sentido.'
       },
       {
         src: './1776132815036.jpg.jpg',
-        alt: 'Palco e construção coletiva do projeto SkyCargo na First / Santander',
-        tag: 'Slide 2 de 4 • Palco & Construção Coletiva',
-        title: 'No Palco com o Time: Cada Parte no Seu Lugar',
-        desc: 'Estar ali ao lado de pessoas engajadas mostrou como a construção em equipe fortalece a defesa do projeto e transforma o esforço de bastidores em confiança.'
-      },
-      {
-        src: './1776132815036.jpg.jpg',
-        alt: 'Indicadores e apresentação do projeto SkyCargo na First / Santander',
-        tag: 'Slide 3 de 4 • Dashboard SkyCargo em Destaque',
-        title: 'Indicadores Que Fazem Sentido na Prática',
-        desc: 'Transformar dados operacionais em análises claras reforçou a importância de conectar números ao contexto real do negócio e do público.'
-      },
-      {
-        src: './1776132815036.jpg.jpg',
-        alt: 'Voz, didática e impacto da apresentação do SkyCargo na First / Santander',
-        tag: 'Slide 4 de 4 • Voz, Didática & Impacto',
-        title: 'Por Que Esse Momento Foi Tão Importante',
-        desc: 'Apresentar na First / Santander marcou um divisor de águas na minha trajetória: mostrar que técnica, didática e segurança caminhando juntas geram impacto real.'
+        alt: 'Registro 4 da apresentação do projeto SkyCargo na First / Santander',
+        tag: 'Slide 4 de 4 • Vivência & Apresentação',
+        title: 'Um Marco na Minha Jornada Prática',
+        desc: 'Apresentar esse projeto na First / Santander foi uma experiência importante de comunicação, preparo técnico e trabalho coletivo.'
       }
     ];
 
     let skycargoIdx = 0;
+    let skycargoTimer = null;
+    let skycargoPaused = false;
+    const SKYCARGO_INTERVAL_MS = 4500;
 
     function renderSkycargoSlide() {
       const s = skycargoSlides[skycargoIdx];
       const imgEl = document.getElementById('skycargoSlideImg');
       if (imgEl && imgEl.tagName === 'IMG') {
+        imgEl.style.opacity = '0.35';
         imgEl.src = s.src;
         imgEl.alt = s.alt;
+        imgEl.onload = () => {
+          imgEl.style.opacity = '1';
+        };
+        setTimeout(() => {
+          if (imgEl && imgEl.tagName === 'IMG') imgEl.style.opacity = '1';
+        }, 180);
       }
       document.getElementById('skycargoTag').textContent = s.tag;
       document.getElementById('skycargoTitle').textContent = s.title;
@@ -1854,31 +2563,62 @@ WHERE humor IN (
       document.getElementById('skycargoCounter').textContent = `${skycargoIdx + 1} / ${skycargoSlides.length}`;
     }
 
+    function stopSkycargoAutoplay() {
+      if (skycargoTimer) {
+        clearInterval(skycargoTimer);
+        skycargoTimer = null;
+      }
+    }
+
+    function startSkycargoAutoplay() {
+      stopSkycargoAutoplay();
+      if (skycargoPaused) return;
+      skycargoTimer = setInterval(() => {
+        skycargoIdx = (skycargoIdx + 1) % skycargoSlides.length;
+        renderSkycargoSlide();
+      }, SKYCARGO_INTERVAL_MS);
+    }
+
+    const skycargoCarouselEl = document.getElementById('skycargoCarousel');
+    if (skycargoCarouselEl) {
+      skycargoCarouselEl.addEventListener('mouseenter', () => {
+        skycargoPaused = true;
+        stopSkycargoAutoplay();
+      });
+      skycargoCarouselEl.addEventListener('mouseleave', () => {
+        skycargoPaused = false;
+        startSkycargoAutoplay();
+      });
+    }
+
     document.getElementById('prevSkycargoBtn').addEventListener('click', () => {
       skycargoIdx = (skycargoIdx - 1 + skycargoSlides.length) % skycargoSlides.length;
       renderSkycargoSlide();
+      startSkycargoAutoplay();
     });
 
     document.getElementById('nextSkycargoBtn').addEventListener('click', () => {
       skycargoIdx = (skycargoIdx + 1) % skycargoSlides.length;
       renderSkycargoSlide();
+      startSkycargoAutoplay();
     });
 
     renderSkycargoSlide();
+    startSkycargoAutoplay();
 
-    // 4. Brincadeira da Subquery
+    // 5. Brincadeira da Subquery
     const subqueryJokes = [
       {
         sql: `SELECT * FROM foco_da_professora\nWHERE humor IN (\n  SELECT humor FROM sala_de_aula WHERE subquery_funcionou = TRUE\n);`,
-        joke: 'Quando a subquery roda de primeira: "Calma, não assusta o banco, finge que foi planejado!"'
+        joke: 'Quando a subquery roda de primeira: um respiro de alívio antes de seguir para o próximo passo.'
       },
       {
         sql: `SELECT cafe_extra FROM rotina\nWHERE EXISTS (\n  SELECT 1 FROM subquery_aninhada WHERE nivel_profundidade > 3\n);`,
-        joke: 'Subquery dentro de subquery dentro de subquery: o SQL virou uma boneca russa e o café virou obrigatório.'
+        joke: 'Subquery dentro de subquery: hora de organizar bem os parênteses e tomar um café.'
       },
       {
-        sql: `SELECT resultado FROM analise\nWHERE id NOT IN (\n  SELECT id_nulo FROM base_suja -- o clássico esquecimento do NULL!\n);`,
-        joke: 'Clássico da vida: o NOT IN encontrou um NULL no meio da subquery e devolveu o famoso vazio existencial.'
+        sql: `SELECT resultado FROM analise\nWHERE id NOT IN (\n  SELECT id_nulo FROM base_suja -- atenção ao NULL!\n);`,
+        joke: 'Aquele lembrete clássico de SQL: cuidado com NULL dentro de NOT IN!'
       }
     ];
 
@@ -1889,7 +2629,7 @@ WHERE humor IN (
       document.getElementById('subqueryJokeText').textContent = subqueryJokes[jokeIdx].joke;
     });
 
-    // 5. Brincadeira da Xícara de Café (encher e dar um gole)
+    // 6. Brincadeira da Xícara de Café (encher e dar um gole)
     let coffeeLevel = 75;
     const liquidRect = document.getElementById('coffeeLiquidRect');
     const surfaceEllipse = document.getElementById('coffeeSurfaceEllipse');
@@ -1905,17 +2645,17 @@ WHERE humor IN (
       coffeeLevelText.textContent = `Nível do café: ${clamped}%`;
 
       if (clamped === 0) {
-        coffeeMoodTitle.textContent = 'Xícara Vazia — Hora de Encher!';
-        coffeeMoodDesc.textContent = 'Acabou o combustível! Clique em "Encher (+25%)" para recarregar.';
+        coffeeMoodTitle.textContent = 'Xícara Vazia';
+        coffeeMoodDesc.textContent = 'Hora de clicar em "Encher (+25%)" se quiser recarregar.';
       } else if (clamped < 50) {
-        coffeeMoodTitle.textContent = 'Sobrou Só um Golhinho';
-        coffeeMoodDesc.textContent = 'Bom para respirar, mas vale encher antes da próxima revisão de dados.';
+        coffeeMoodTitle.textContent = 'Pouco Café Restante';
+        coffeeMoodDesc.textContent = 'Ainda dá para mais um gole antes de encher de novo.';
       } else if (clamped < 100) {
-        coffeeMoodTitle.textContent = 'Modo Produtividade Quentinha';
-        coffeeMoodDesc.textContent = 'Café no ponto certo para revisar dados, montar slides e dar aula com energia.';
+        coffeeMoodTitle.textContent = 'Xícara Quentinha';
+        coffeeMoodDesc.textContent = 'Uma pausa simples para tomar um café e acompanhar o ritmo dos estudos ou do trabalho.';
       } else {
-        coffeeMoodTitle.textContent = '100% Cheia — Bora Codar & Ensinar!';
-        coffeeMoodDesc.textContent = 'Xícara no topo, ideias fluindo e energia boa para a turma.';
+        coffeeMoodTitle.textContent = 'Xícara Cheia (100%)';
+        coffeeMoodDesc.textContent = 'Café no topo para continuar revisando, codando ou conversando.';
       }
     }
 
@@ -1936,7 +2676,7 @@ WHERE humor IN (
 
     updateCoffeeCup();
 
-    // 6. Playlist com os arquivos do repositório
+    // 7. Playlist com os arquivos do repositório
     const tracks = [
       { name: 'Brisa Calma', url: './brisa-calma.mp3' },
       { name: 'Entardecer Verde-Água', url: './entardecer-vinho.mp3' },
@@ -2018,7 +2758,7 @@ WHERE humor IN (
 
     selectTrack(0, false);
 
-    // 7. Bolhas em verde-água no fundo
+    // 8. Bolhas em verde-água no fundo
     function initBubbles(count = 22) {
       const layer = document.getElementById('particlesLayer');
       if (!layer) return;
