@@ -57,45 +57,112 @@
       position: absolute;
       inset: -25%;
       background:
-        radial-gradient(circle at 20% 25%, rgba(166, 48, 86, 0.26), transparent 45%),
-        radial-gradient(circle at 80% 20%, rgba(114, 24, 54, 0.28), transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(217, 130, 155, 0.12), transparent 52%);
-      animation: gradientDrift 22s ease-in-out infinite alternate;
+        radial-gradient(circle at 20% 25%, rgba(186, 56, 98, 0.32), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(128, 28, 62, 0.34), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(235, 146, 173, 0.16), transparent 52%);
+      animation: gradientDrift 20s ease-in-out infinite alternate;
     }
 
     .ambient-ring {
       position: absolute;
       border-radius: 50%;
-      border: 1px solid rgba(244, 194, 210, 0.12);
-      box-shadow: inset 0 0 35px rgba(217, 130, 155, 0.05);
+      border: 1.5px solid rgba(248, 204, 218, 0.18);
+      box-shadow: inset 0 0 40px rgba(235, 146, 173, 0.08);
     }
 
     .ring-1 {
-      width: 520px;
-      height: 520px;
-      top: -140px;
-      right: -140px;
-      animation: ringSpinSlow 46s linear infinite;
+      width: 540px;
+      height: 540px;
+      top: -150px;
+      right: -150px;
+      animation: ringSpinSlow 42s linear infinite;
     }
 
     .ring-2 {
-      width: 360px;
-      height: 360px;
-      bottom: 8%;
-      left: -120px;
+      width: 380px;
+      height: 380px;
+      bottom: 6%;
+      left: -130px;
       border-style: dashed;
-      animation: ringSpinReverse 38s linear infinite;
+      animation: ringSpinReverse 34s linear infinite;
     }
 
+    /* Linhas em movimento contínuo */
+    .ambient-lines {
+      position: absolute;
+      inset: -30%;
+      background-image:
+        repeating-linear-gradient(
+          -28deg,
+          rgba(247, 198, 213, 0.09) 0px,
+          rgba(247, 198, 213, 0.09) 1.5px,
+          transparent 1.5px,
+          transparent 86px
+        ),
+        repeating-linear-gradient(
+          24deg,
+          rgba(217, 130, 155, 0.07) 0px,
+          rgba(217, 130, 155, 0.07) 1px,
+          transparent 1px,
+          transparent 118px
+        );
+      mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.25) 85%);
+      animation: linesSlide 26s linear infinite;
+    }
+
+    .moving-line {
+      position: absolute;
+      left: -20%;
+      width: 140%;
+      height: 1.5px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(247, 198, 213, 0.08) 20%,
+        rgba(247, 198, 213, 0.34) 50%,
+        rgba(247, 198, 213, 0.08) 80%,
+        transparent 100%
+      );
+      filter: blur(0.4px);
+    }
+
+    .moving-line.line-a {
+      top: 24%;
+      transform: rotate(-8deg);
+      animation: waveLineA 13s ease-in-out infinite alternate;
+    }
+
+    .moving-line.line-b {
+      top: 58%;
+      transform: rotate(7deg);
+      animation: waveLineB 16s ease-in-out infinite alternate;
+    }
+
+    .moving-line.line-c {
+      top: 82%;
+      transform: rotate(-5deg);
+      animation: waveLineC 11s ease-in-out infinite alternate;
+    }
+
+    /* Bolhas maiores, mais destacadas e subindo mais rápido */
     .particle {
       position: absolute;
-      bottom: -24px;
-      width: var(--size, 6px);
-      height: var(--size, 6px);
+      bottom: -60px;
+      width: var(--size, 22px);
+      height: var(--size, 22px);
       left: var(--left, 50%);
       border-radius: 50%;
-      background: rgba(247, 198, 213, var(--opacity, 0.35));
-      animation: floatUp var(--duration, 16s) linear var(--delay, 0s) infinite;
+      background: radial-gradient(
+        circle at 30% 28%,
+        rgba(255, 224, 234, calc(var(--opacity, 0.55) + 0.18)),
+        rgba(217, 130, 155, var(--opacity, 0.55)) 58%,
+        rgba(120, 34, 61, 0.18) 100%
+      );
+      border: 1px solid rgba(255, 216, 228, 0.38);
+      box-shadow:
+        0 0 18px rgba(235, 146, 173, 0.22),
+        inset 0 0 10px rgba(255, 255, 255, 0.16);
+      animation: floatUp var(--duration, 10.5s) linear var(--delay, 0s) infinite;
     }
 
     @keyframes gradientDrift {
@@ -115,19 +182,40 @@
       to { transform: rotate(0deg); }
     }
 
+    @keyframes linesSlide {
+      0% { transform: translate3d(-4%, -3%, 0); }
+      50% { transform: translate3d(3%, 2%, 0); }
+      100% { transform: translate3d(-4%, -3%, 0); }
+    }
+
+    @keyframes waveLineA {
+      0% { transform: translate3d(-4%, -14px, 0) rotate(-8deg); }
+      100% { transform: translate3d(4%, 14px, 0) rotate(-6deg); }
+    }
+
+    @keyframes waveLineB {
+      0% { transform: translate3d(4%, 16px, 0) rotate(7deg); }
+      100% { transform: translate3d(-4%, -16px, 0) rotate(5deg); }
+    }
+
+    @keyframes waveLineC {
+      0% { transform: translate3d(-3%, 10px, 0) rotate(-5deg); }
+      100% { transform: translate3d(3%, -12px, 0) rotate(-7deg); }
+    }
+
     @keyframes floatUp {
       0% {
-        transform: translate3d(0, 0, 0) scale(0.8);
+        transform: translate3d(0, 0, 0) scale(0.85);
         opacity: 0;
       }
-      15% {
-        opacity: var(--opacity, 0.35);
+      12% {
+        opacity: var(--opacity, 0.55);
       }
-      85% {
-        opacity: var(--opacity, 0.35);
+      88% {
+        opacity: var(--opacity, 0.55);
       }
       100% {
-        transform: translate3d(var(--drift, 24px), -110vh, 0) scale(1.15);
+        transform: translate3d(var(--drift, 32px), -115vh, 0) scale(1.12);
         opacity: 0;
       }
     }
