@@ -3,27 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carrie Jenniffer Mota | Analista de Dados &amp; Instrutora</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <title>Carrie Mota — Dados, Analytics &amp; Tecnologia (+15 anos)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #12040c;
-      --bg-wine: #240717;
-      --surface: rgba(45, 10, 29, 0.72);
-      --surface-strong: rgba(58, 12, 37, 0.9);
-      --surface-soft: rgba(255, 182, 213, 0.06);
-      --text: #fff5f9;
-      --muted: #e5b8ca;
-      --rose: #ff5ca8;
-      --rose-bright: #ff8ec7;
-      --wine-accent: #9d174d;
-      --gold-soft: #fbcfe8;
-      --border: rgba(255, 142, 199, 0.2);
-      --border-strong: rgba(255, 92, 168, 0.48);
-      --radius: 22px;
-      --shadow: 0 24px 60px rgba(8, 1, 5, 0.65);
+      --bg-dark: #14080d;
+      --bg-mid: #280d18;
+      --wine: #4b1426;
+      --wine-bright: #78223d;
+      --rose: #d9829b;
+      --cream: #fbf4f6;
+      --muted: #d6bec6;
+      --surface: rgba(36, 11, 21, 0.72);
+      --surface-strong: rgba(52, 16, 30, 0.92);
+      --border: rgba(244, 194, 210, 0.18);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -37,32 +35,16 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 12% 12%, rgba(255, 92, 168, 0.22), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(157, 23, 77, 0.34), transparent 46%),
-        radial-gradient(circle at 50% 85%, rgba(190, 24, 93, 0.18), transparent 50%),
-        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-wine) 52%, #180510 100%);
-      color: var(--text);
-      line-height: 1.68;
-      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 18% 12%, #481325 0%, var(--bg-mid) 42%, var(--bg-dark) 100%);
+      color: var(--cream);
       min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* ================= ORBES DE MOVIMENTO AMBIENTE ================= */
+    /* Fundo em movimento contínuo */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -71,1545 +53,1158 @@
       overflow: hidden;
     }
 
-    .orb {
+    .ambient-gradient {
+      position: absolute;
+      inset: -25%;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(166, 48, 86, 0.26), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(114, 24, 54, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(217, 130, 155, 0.12), transparent 52%);
+      animation: gradientDrift 22s ease-in-out infinite alternate;
+    }
+
+    .ambient-ring {
       position: absolute;
       border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.42;
-      animation: floatOrb 14s ease-in-out infinite alternate;
+      border: 1px solid rgba(244, 194, 210, 0.12);
+      box-shadow: inset 0 0 35px rgba(217, 130, 155, 0.05);
     }
 
-    .orb-1 {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, #ff4d9d, #6b0f3b);
-      top: -80px;
-      left: -90px;
+    .ring-1 {
+      width: 520px;
+      height: 520px;
+      top: -140px;
+      right: -140px;
+      animation: ringSpinSlow 46s linear infinite;
     }
 
-    .orb-2 {
-      width: 440px;
-      height: 440px;
-      background: radial-gradient(circle, #be185d, #3b0722);
-      bottom: -120px;
-      right: -100px;
-      animation-duration: 18s;
-      animation-delay: -5s;
+    .ring-2 {
+      width: 360px;
+      height: 360px;
+      bottom: 8%;
+      left: -120px;
+      border-style: dashed;
+      animation: ringSpinReverse 38s linear infinite;
     }
 
-    .orb-3 {
-      width: 260px;
-      height: 260px;
-      background: radial-gradient(circle, #f472b6, #831843);
-      top: 44%;
-      left: 58%;
-      opacity: 0.24;
-      animation-duration: 21s;
-      animation-delay: -9s;
+    .particle {
+      position: absolute;
+      bottom: -24px;
+      width: var(--size, 6px);
+      height: var(--size, 6px);
+      left: var(--left, 50%);
+      border-radius: 50%;
+      background: rgba(247, 198, 213, var(--opacity, 0.35));
+      animation: floatUp var(--duration, 16s) linear var(--delay, 0s) infinite;
     }
 
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(28px, -24px) scale(1.07); }
-      100% { transform: translate(-22px, 26px) scale(0.96); }
+    @keyframes gradientDrift {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+      50% { transform: translate3d(2%, 1.5%, 0) scale(1.05); }
+      100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
     }
 
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+    @keyframes ringSpinSlow {
+      from { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.04); }
+      to { transform: rotate(360deg) scale(1); }
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 92, 168, 0.35); }
-      50% { box-shadow: 0 0 24px 4px rgba(255, 92, 168, 0.22); }
+    @keyframes ringSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: var(--opacity, 0.35);
+      }
+      85% {
+        opacity: var(--opacity, 0.35);
+      }
+      100% {
+        transform: translate3d(var(--drift, 24px), -110vh, 0) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    @keyframes portraitFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.6deg); }
+    }
+
+    @keyframes subcarriePan {
+      0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.05) translate3d(-1%, -1%, 0); }
     }
 
     .container {
       position: relative;
       z-index: 1;
-      width: 100%;
-      max-width: 1120px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 24px 20px 80px;
     }
 
-    /* ================= REVELAÇÃO NO SCROLL ================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ================= NAVBAR + PLAYER DE MÚSICA TRANQUILA ================= */
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(16px);
-      background: rgba(18, 4, 12, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
+    /* Barra superior da playlist */
+    .audio-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      min-height: 74px;
-      padding: 8px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      letter-spacing: 0.01em;
-    }
-
-    .brand-gem {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--rose-bright), var(--wine-accent));
-      box-shadow: 0 0 14px var(--rose);
-    }
-
-    nav.nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    nav.nav-links a:hover {
-      color: var(--text);
-    }
-
-    .sound-widget {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       background: var(--surface-strong);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 6px 12px 6px 8px;
-      font-size: 0.78rem;
-      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
     }
 
-    .sound-btn {
-      background: linear-gradient(135deg, var(--rose), var(--wine-accent));
-      border: none;
-      color: #fff;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s ease, filter 0.2s ease;
+    .track-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
     }
 
-    .sound-btn:hover {
-      transform: scale(1.03);
-      filter: brightness(1.08);
-    }
-
-    .equalizer {
+    .eq-bars {
       display: inline-flex;
       align-items: flex-end;
-      gap: 2px;
-      height: 12px;
+      gap: 3px;
+      height: 18px;
     }
 
-    .equalizer span {
-      width: 2.5px;
-      height: 4px;
-      border-radius: 2px;
-      background: var(--rose-bright);
-      transition: height 0.2s ease;
+    .eq-bars span {
+      width: 3px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--rose);
+      transition: height 0.25s ease;
     }
 
-    .sound-widget.playing .equalizer span:nth-child(1) { animation: eq 0.9s infinite ease-in-out; }
-    .sound-widget.playing .equalizer span:nth-child(2) { animation: eq 1.15s infinite ease-in-out -0.3s; }
-    .sound-widget.playing .equalizer span:nth-child(3) { animation: eq 0.8s infinite ease-in-out -0.6s; }
+    .audio-bar.playing .eq-bars span:nth-child(1) { animation: eq 0.9s ease-in-out infinite; }
+    .audio-bar.playing .eq-bars span:nth-child(2) { animation: eq 0.7s ease-in-out 0.15s infinite; }
+    .audio-bar.playing .eq-bars span:nth-child(3) { animation: eq 1.05s ease-in-out 0.3s infinite; }
 
     @keyframes eq {
-      0%, 100% { height: 3px; }
-      50% { height: 12px; }
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
     }
 
-    .burger {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      font-size: 1.2rem;
-      cursor: pointer;
+    .track-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rose);
+      font-weight: 600;
     }
 
-    .mobile-menu {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      padding: 14px 22px 22px;
-      background: rgba(22, 5, 15, 0.98);
-      border-bottom: 1px solid var(--border);
+    .track-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--cream);
     }
 
-    .mobile-menu.open {
-      display: flex;
-    }
-
-    .mobile-menu a {
+    .track-status {
+      font-size: 0.78rem;
       color: var(--muted);
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255, 142, 199, 0.1);
     }
 
-    /* ================= HERO EDITORIAL ================= */
-    .hero {
-      padding: 62px 0 46px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+    }
+
+    .track-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-right: 4px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream);
       border-radius: 999px;
-      background: rgba(255, 92, 168, 0.14);
-      border: 1px solid var(--border-strong);
-      color: var(--rose-bright);
-      font-size: 0.8rem;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.22s ease;
+    }
+
+    button:hover {
+      background: rgba(217, 130, 155, 0.18);
+      border-color: rgba(244, 194, 210, 0.42);
+      transform: translateY(-1px);
+    }
+
+    button.active,
+    button.primary {
+      background: linear-gradient(135deg, var(--wine-bright), var(--wine));
+      border-color: rgba(244, 194, 210, 0.5);
+      color: #fff;
       font-weight: 600;
-      margin-bottom: 18px;
     }
 
-    .hero h1 {
-      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 .grad {
-      background: linear-gradient(125deg, #ffffff 0%, #ff9ecd 45%, #ff4d9d 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-lead {
-      color: var(--muted);
-      font-size: 1.04rem;
-      max-width: 610px;
+    /* Hero de autoridade técnica */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      padding: 34px 32px;
+      box-shadow: var(--shadow);
       margin-bottom: 24px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .btn-rose {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ff5ca8, #9d174d);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.92rem;
-      border: 1px solid rgba(255, 182, 213, 0.35);
-      cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      animation: pulseGlow 3.2s infinite;
-    }
-
-    .btn-rose:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(255, 92, 168, 0.35);
-    }
-
-    .btn-glass {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
       font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.55rem);
+      line-height: 1.06;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--cream);
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--cream);
+      margin-bottom: 14px;
+      max-width: 62ch;
+    }
+
+    .hero-sub {
       font-size: 0.92rem;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 64ch;
     }
 
-    .btn-glass:hover {
-      border-color: var(--rose-bright);
-      background: var(--surface-strong);
-    }
-
-    .meta-links {
+    .skill-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
+      gap: 8px;
     }
 
-    .meta-links a:hover {
-      color: var(--rose-bright);
+    .chip {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 194, 210, 0.22);
+      color: var(--cream);
     }
 
-    /* Retrato com movimento sutil */
-    .portrait-stage {
-      position: relative;
-      background: linear-gradient(160deg, rgba(255, 92, 168, 0.16), rgba(58, 12, 37, 0.85));
-      border: 1px solid var(--border-strong);
-      border-radius: 28px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      animation: gentleFloat 6.5s ease-in-out infinite;
+    .portrait-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
 
     .portrait-frame {
-      position: relative;
-      border-radius: 20px;
+      width: 220px;
+      height: 250px;
+      border-radius: 26px;
       overflow: hidden;
-      aspect-ratio: 4 / 4.4;
-      background: #240717;
+      border: 1.5px solid rgba(244, 194, 210, 0.35);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(160deg, #5d1930, #230913);
+      animation: portraitFloat 6.5s ease-in-out infinite;
+      position: relative;
     }
 
     .portrait-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
       display: block;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .portrait-stage:hover .portrait-frame img {
-      transform: scale(1.035);
-    }
-
-    .floating-chip {
-      position: absolute;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      background: rgba(24, 5, 16, 0.86);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .chip-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .chip-sub {
-      font-size: 0.76rem;
-      color: var(--rose-bright);
-    }
-
-    /* ================= SEÇÕES ================= */
-    section {
-      padding: 64px 0;
-    }
-
-    .section-kicker {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--rose-bright);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .section-heading {
-      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      max-width: 680px;
-      font-size: 0.98rem;
-      margin-bottom: 28px;
-    }
-
-    /* ================= STORYTELLING EM ATOS (TABS INTERATIVAS) ================= */
-    .story-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .story-tab {
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .story-tab:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .story-tab.active {
-      background: linear-gradient(135deg, rgba(255, 92, 168, 0.28), rgba(157, 23, 77, 0.55));
-      border-color: var(--rose-bright);
-      color: #fff;
-    }
-
-    .story-panel {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .story-panel h3 {
-      font-size: 1.45rem;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-
-    .story-panel p {
-      color: var(--muted);
-      margin-bottom: 12px;
-      font-size: 0.96rem;
-    }
-
-    .milestone-box {
-      background: rgba(18, 4, 12, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    .asset-fallback {
+      width: 100%;
+      height: 100%;
       padding: 18px;
-    }
-
-    .milestone-label {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--rose-bright);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .milestone-val {
-      font-size: 0.94rem;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .milestone-val:last-child {
-      margin-bottom: 0;
-    }
-
-    /* ================= SUBCARRIE & CULTURA DE SALA DE AULA ================= */
-    .subcarrie-banner {
-      background: linear-gradient(135deg, rgba(157, 23, 77, 0.36), rgba(36, 7, 23, 0.92));
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-
-    .subcarrie-top {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      background: radial-gradient(circle at top, rgba(217, 130, 155, 0.22), rgba(28, 8, 16, 0.95));
+      color: var(--cream);
+      font-size: 0.82rem;
     }
 
-    .gallery-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .asset-fallback strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+
+    .portrait-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
-    .motion-card {
-      background: rgba(18, 4, 12, 0.72);
+    .accordion {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .motion-card:hover {
-      transform: translateY(-6px) scale(1.015);
-      border-color: var(--rose-bright);
-      box-shadow: 0 18px 34px rgba(255, 92, 168, 0.2);
-    }
-
-    .motion-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 11;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.55s ease;
-    }
-
-    .motion-card:hover .motion-thumb {
-      transform: scale(1.06);
-    }
-
-    .motion-caption {
-      padding: 14px;
-    }
-
-    .motion-caption strong {
-      display: block;
-      font-size: 0.94rem;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .motion-caption span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    /* ================= SLIDE DE PROJETOS + ACCORDIONS ================= */
-    .carousel-box {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-lg);
       box-shadow: var(--shadow);
-      margin-bottom: 28px;
-    }
-
-    .carousel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .nav-arrows {
-      display: flex;
-      gap: 8px;
-    }
-
-    .arrow-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: rgba(18, 4, 12, 0.8);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .arrow-btn:hover {
-      border-color: var(--rose-bright);
-      color: var(--rose-bright);
-    }
-
-    .slide-body {
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 24px;
-      align-items: center;
-      animation: fadeSlide 0.32s ease;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0.35; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .cat-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(255, 92, 168, 0.16);
-      border: 1px solid rgba(255, 142, 199, 0.35);
-      color: var(--rose-bright);
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .slide-body h3 {
-      font-size: 1.38rem;
-      margin-bottom: 8px;
-    }
-
-    .slide-body p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 14px;
-    }
-
-    .slide-note {
-      background: rgba(18, 4, 12, 0.76);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .slide-note p {
-      font-size: 0.9rem;
-      margin-bottom: 10px;
-    }
-
-    .slide-note p:last-child {
-      margin-bottom: 0;
-    }
-
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: rgba(255, 182, 213, 0.28);
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .dot.active {
-      width: 26px;
-      background: linear-gradient(90deg, var(--rose), var(--rose-bright));
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      color: #fff;
-      border-color: var(--rose-bright);
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(135deg, var(--rose), var(--wine-accent));
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .bulk-btns {
-      display: flex;
-      gap: 8px;
-    }
-
-    .small-btn {
-      padding: 7px 12px;
-      border-radius: 9px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .small-btn:hover {
-      color: #fff;
-      border-color: var(--rose-bright);
-    }
-
-    .accordion-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .acc-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
       overflow: hidden;
-      transition: border-color 0.2s ease;
     }
 
-    .acc-item:hover {
-      border-color: var(--border-strong);
-    }
-
-    .acc-trigger {
+    .accordion-trigger {
       width: 100%;
-      background: transparent;
       border: none;
-      color: var(--text);
-      padding: 18px 22px;
+      border-radius: 0;
+      background: transparent;
+      padding: 22px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       text-align: left;
-      cursor: pointer;
+      transform: none !important;
     }
 
-    .acc-title {
-      font-size: 1.03rem;
-      font-weight: 700;
+    .accordion-trigger:hover {
+      background: rgba(255, 255, 255, 0.03);
     }
 
-    .acc-sub {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 3px;
+    .accordion-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .acc-chevron {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: rgba(18, 4, 12, 0.75);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      color: var(--rose-bright);
-      flex-shrink: 0;
-      transition: transform 0.25s ease;
-    }
-
-    .acc-item.open .acc-chevron {
-      transform: rotate(180deg);
-    }
-
-    .acc-panel {
-      display: none;
-      padding: 0 22px 22px;
-      border-top: 1px solid rgba(255, 142, 199, 0.1);
-    }
-
-    .acc-item.open .acc-panel {
-      display: block;
-      animation: fadeSlide 0.25s ease;
-    }
-
-    .three-cols {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 16px;
-      margin-bottom: 14px;
-    }
-
-    .col-box {
-      background: rgba(18, 4, 12, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .col-box h4 {
+    .accordion-kicker {
       font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--rose-bright);
+      letter-spacing: 0.09em;
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .accordion-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--cream);
+    }
+
+    .accordion-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 1.2rem;
+      color: var(--rose);
+      transition: transform 0.28s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s ease;
+    }
+
+    .accordion.open .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-content-wrap {
+      overflow: hidden;
+    }
+
+    .accordion-content {
+      padding: 0 26px 26px;
+      border-top: 1px solid rgba(244, 194, 210, 0.1);
+      padding-top: 20px;
+    }
+
+    /* Trajetória & SubCarrie */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .info-card {
+      background: rgba(20, 7, 12, 0.55);
+      border: 1px solid rgba(244, 194, 210, 0.14);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .info-card h3 {
+      font-size: 1.02rem;
+      color: #fff;
       margin-bottom: 6px;
     }
 
-    .col-box p {
-      font-size: 0.9rem;
+    .info-card p {
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
-    .tags {
+    .subcarrie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .subcarrie-card {
+      background: rgba(20, 7, 12, 0.6);
+      border: 1px solid rgba(244, 194, 210, 0.16);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .subcarrie-media {
+      height: 175px;
+      overflow: hidden;
+      background: #230913;
+      position: relative;
+    }
+
+    .subcarrie-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: subcarriePan 14s ease-in-out infinite;
+    }
+
+    .subcarrie-body {
+      padding: 14px 16px;
+    }
+
+    .subcarrie-body h4 {
+      font-size: 0.96rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .subcarrie-body p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Projetos, filtros e slide interativo */
+    .project-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .tag {
-      font-size: 0.76rem;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(18, 4, 12, 0.78);
-      border: 1px solid var(--border);
-      color: var(--gold-soft);
+    .carousel-box {
+      background: rgba(20, 7, 12, 0.65);
+      border: 1px solid rgba(244, 194, 210, 0.18);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 18px;
     }
 
-    .panel-bottom {
+    .slide-top {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .slide-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .slide-counter {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .slide-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .slide-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .slide-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .slide-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    .text-link {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--rose-bright);
-    }
-
-    .text-link:hover {
-      text-decoration: underline;
-    }
-
-    /* ================= FORMAÇÃO, CERTIFICAÇÕES & TRAJETÓRIA ================= */
-    .two-cols {
+    .projects-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
 
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+    .project-mini {
+      background: rgba(20, 7, 12, 0.5);
+      border: 1px solid rgba(244, 194, 210, 0.14);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .panel-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 14px;
+    .project-mini:hover,
+    .project-mini.selected {
+      border-color: rgba(244, 194, 210, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .project-mini h4 {
+      font-size: 1rem;
       color: #fff;
+      margin-bottom: 5px;
     }
 
-    .clean-list {
-      list-style: none;
-      display: grid;
-      gap: 11px;
-    }
-
-    .clean-list li {
-      background: rgba(18, 4, 12, 0.65);
-      border: 1px solid rgba(255, 142, 199, 0.14);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.89rem;
+    .project-mini p {
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    .clean-list strong {
-      color: #fff;
+    /* Formação */
+    .edu-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
 
-    /* ================= RODAPÉ ================= */
-    .footer-cta {
-      background: linear-gradient(135deg, rgba(255, 92, 168, 0.18), rgba(157, 23, 77, 0.35));
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 32px 26px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px 0 38px;
-      color: var(--muted);
-      font-size: 0.84rem;
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 26px 20px;
+      }
+      .hero-lead,
+      .hero-sub {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .skill-chips {
+        justify-content: center;
+      }
+      .subcarrie-grid,
+      .projects-grid,
+      .edu-list {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb, .portrait-stage, .btn-rose {
-        animation: none !important;
-      }
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    }
-
-    @media (max-width: 920px) {
-      .hero,
-      .story-grid,
-      .gallery-strip,
-      .slide-body,
-      .three-cols,
-      .two-cols {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding-top: 40px;
-      }
-    }
-
-    @media (max-width: 780px) {
-      nav.nav-links {
-        display: none;
-      }
-
-      .burger {
-        display: grid;
-        place-items: center;
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- FUNDO EM MOVIMENTO SUAVE -->
   <div class="ambient-layer" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+    <div class="ambient-gradient"></div>
+    <div class="ambient-ring ring-1"></div>
+    <div class="ambient-ring ring-2"></div>
+    <span class="particle" style="--left: 8%; --size: 6px; --duration: 15s; --delay: -2s; --drift: 22px; --opacity: 0.35;"></span>
+    <span class="particle" style="--left: 19%; --size: 4px; --duration: 19s; --delay: -7s; --drift: -18px; --opacity: 0.28;"></span>
+    <span class="particle" style="--left: 33%; --size: 7px; --duration: 17s; --delay: -4s; --drift: 28px; --opacity: 0.3;"></span>
+    <span class="particle" style="--left: 52%; --size: 5px; --duration: 21s; --delay: -11s; --drift: -20px; --opacity: 0.35;"></span>
+    <span class="particle" style="--left: 69%; --size: 6px; --duration: 16s; --delay: -6s; --drift: 16px; --opacity: 0.28;"></span>
+    <span class="particle" style="--left: 84%; --size: 8px; --duration: 22s; --delay: -9s; --drift: -26px; --opacity: 0.32;"></span>
+    <span class="particle" style="--left: 93%; --size: 5px; --duration: 18s; --delay: -3s; --drift: 14px; --opacity: 0.25;"></span>
   </div>
 
-  <!-- MENU SUPERIOR + PLAYER TRANQUILO -->
-  <header class="topbar">
-    <div class="container nav-inner">
-      <a href="#topo" class="brand">
-        <span class="brand-gem"></span>
-        <span>Carrie Jenniffer Mota</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#storytelling">Storytelling</a>
-        <a href="#subcarrie">SubCarrie &amp; Sala</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#formacao">Formação</a>
-      </nav>
-
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div class="sound-widget" id="soundWidget">
-          <div class="equalizer" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <span id="soundLabel">Trilha calma</span>
-          <button type="button" class="sound-btn" id="toggleSoundBtn">Tocar</button>
+  <main class="container">
+    <!-- Playlist no topo -->
+    <section class="audio-bar" id="audioBar" aria-label="Playlist ambiente">
+      <div class="track-meta">
+        <div class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
         </div>
-        <button type="button" class="burger" id="burgerBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div>
+          <div class="track-label">Playlist Ambiente</div>
+          <div class="track-title" id="trackTitle">Brisa Calma</div>
+          <div class="track-status" id="trackStatus">Tentando iniciar automaticamente...</div>
+        </div>
       </div>
-    </div>
 
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#storytelling" class="mobile-link">Storytelling</a>
-      <a href="#subcarrie" class="mobile-link">SubCarrie &amp; Sala</a>
-      <a href="#projetos" class="mobile-link">Projetos</a>
-      <a href="#formacao" class="mobile-link">Formação</a>
-    </div>
-  </header>
+      <div class="audio-controls">
+        <div class="track-pills" role="group" aria-label="Escolher faixa">
+          <button type="button" class="track-btn active" data-index="0">Brisa Calma</button>
+          <button type="button" class="track-btn" data-index="1">Entardecer Vinho</button>
+          <button type="button" class="track-btn" data-index="2">Foco Suave</button>
+        </div>
+        <button type="button" class="primary" id="togglePlayBtn">Pausar</button>
+        <button type="button" id="nextTrackBtn" title="Próxima faixa">Próxima ⏭</button>
+      </div>
+    </section>
 
-  <main id="topo">
-    <!-- HERO -->
-    <section class="hero container">
+    <!-- Hero de autoridade técnica -->
+    <header class="hero">
       <div>
-        <div class="eyebrow">✦ Analista de Dados • Instrutora de Dados • 15+ Anos em Tech &amp; Ensino</div>
-        <h1>
-          De aluna a instrutora: <span class="grad">dados com história, rigor e alma humana.</span>
-        </h1>
+        <span class="eyebrow">Carrie Mota • +15 Anos em Tecnologia</span>
+        <h1>Arquitetura de Dados, SQL, Python &amp; Power BI com Didática Prática</h1>
         <p class="hero-lead">
-          Sou <strong>Carrie Jenniffer Alves Mota</strong> — analista de dados e professora no bootcamp da Generation Brasil, com mais de 15 anos de trajetória em tecnologia, web design e ensino. Uno SQL, Python, modelagem dimensional e Power BI à clareza de comunicação para transformar bases brutas em decisões que fazem sentido no mundo real.
+          Senioridade consolidada em mais de 15 anos atuando com tecnologia, modelagem dimensional, consultas SQL de alta performance, automações em Python, dashboards executivos em Power BI e formação de profissionais como instrutora.
         </p>
-
-        <div class="hero-actions">
-          <a href="#projetos" class="btn-rose">Explorar Projetos ↓</a>
-          <a href="#storytelling" class="btn-glass">Ler Minha História</a>
-        </div>
-
-        <div class="meta-links">
-          <a href="https://www.linkedin.com/in/jenniffermota" target="_blank" rel="noopener">LinkedIn</a>
-          <span>•</span>
-          <a href="https://github.com/jennimotaa" target="_blank" rel="noopener">GitHub</a>
-          <span>•</span>
-          <a href="mailto:carriejennifferalves@gmail.com">carriejennifferalves@gmail.com</a>
+        <p class="hero-sub">
+          Destaque para a apresentação do projeto <strong>SkyCargo</strong> na <strong>FIAP</strong> em parceria com o <strong>Santander</strong>, unindo visão analítica, clareza de negócio e comunicação técnica direta.
+        </p>
+        <div class="skill-chips">
+          <span class="chip">SQL &amp; Tuning</span>
+          <span class="chip">Python</span>
+          <span class="chip">Modelagem de Dados</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">SkyCargo • FIAP / Santander</span>
+          <span class="chip">Instrução Técnica</span>
         </div>
       </div>
 
-      <div class="portrait-stage">
+      <div class="portrait-wrap">
         <div class="portrait-frame">
-          <img src="carrie-perfil.jpg" alt="Retrato de Carrie Jenniffer Mota" />
-          <div class="floating-chip">
-            <div>
-              <div class="chip-title">Carrie Mota • São Paulo</div>
-              <div class="chip-sub">Dados, BI, ETL &amp; Mentoria de Turmas</div>
+          <img
+            id="portraitImg"
+            data-asset="retrato-carrie-mota"
+            src=""
+            alt="Retrato de Carrie Mota"
+          />
+        </div>
+        <span class="portrait-caption">Carrie Mota • Dados, BI &amp; Ensino</span>
+      </div>
+    </header>
+
+    <!-- Seções em Accordions -->
+    <div class="accordion-list">
+      <!-- 1. Trajetória & SubCarrie -->
+      <section class="accordion open" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
+          <span class="accordion-title-group">
+            <span class="accordion-kicker">Senioridade &amp; Universo Visual</span>
+            <span class="accordion-heading">Trajetória &amp; SubCarrie</span>
+          </span>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="story-grid">
+                <div class="info-card">
+                  <h3>+15 Anos em Tecnologia &amp; Atuação como Instrutora</h3>
+                  <p>
+                    Experiência sólida estruturando dados, desenhando modelos confiáveis, escrevendo SQL limpo, automatizando rotinas em Python e traduzindo indicadores complexos em decisões visuais no Power BI — sempre com foco em didática clara e aplicável no dia a dia.
+                  </p>
+                </div>
+                <div class="info-card">
+                  <h3>Apresentação SkyCargo na FIAP (Santander)</h3>
+                  <p>
+                    Defesa e apresentação do projeto <strong>SkyCargo</strong> em ambiente acadêmico e corporativo na <strong>FIAP</strong> com o <strong>Santander</strong>, conectando dados, operação logística/financeira e narrativa executiva.
+                  </p>
+                </div>
+              </div>
+
+              <div class="subcarrie-grid">
+                <article class="subcarrie-card">
+                  <div class="subcarrie-media">
+                    <img
+                      data-asset="subcarrie-teclado"
+                      src=""
+                      alt="SubCarrie no teclado em rotina de desenvolvimento"
+                    />
+                  </div>
+                  <div class="subcarrie-body">
+                    <h4>SubCarrie • Teclado &amp; Código</h4>
+                    <p>Ritmo constante de construção, testes e refinamento técnico.</p>
+                  </div>
+                </article>
+
+                <article class="subcarrie-card">
+                  <div class="subcarrie-media">
+                    <img
+                      data-asset="subcarrie-sql-cafe"
+                      src=""
+                      alt="SubCarrie com SQL e café"
+                    />
+                  </div>
+                  <div class="subcarrie-body">
+                    <h4>SubCarrie • SQL &amp; Café</h4>
+                    <p>Queries bem estruturadas, modelagem precisa e café quentinho.</p>
+                  </div>
+                </article>
+
+                <article class="subcarrie-card">
+                  <div class="subcarrie-media">
+                    <img
+                      data-asset="stage-01-data-cleaning"
+                      src=""
+                      alt="Stage 01 Data Cleaning"
+                    />
+                  </div>
+                  <div class="subcarrie-body">
+                    <h4>Stage 01 • Data Cleaning</h4>
+                    <p>Higienização, padronização e confiabilidade antes da análise.</p>
+                  </div>
+                </article>
+              </div>
             </div>
-            <span class="mono" style="font-size: 0.75rem; color: var(--gold-soft);">SQL • Python • BI</span>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- STORYTELLING EM ATOS -->
-    <section id="storytelling" class="container reveal">
-      <div class="section-kicker">Storytelling em Atos</div>
-      <h2 class="section-heading font-editorial" style="font-size: clamp(2rem, 3.8vw, 2.8rem);">
-        A narrativa por trás de cada linha de código e cada métrica
-      </h2>
-      <p class="section-desc">
-        Dados sem contexto viram ruído. Clique nos atos abaixo para percorrer minha jornada, como encaro os desafios dos dados e por que acredito em equipes unidas.
-      </p>
+      <!-- 2. Projetos + Filtros + Slide Interativo -->
+      <section class="accordion open" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="true">
+          <span class="accordion-title-group">
+            <span class="accordion-kicker">Portfólio Interativo</span>
+            <span class="accordion-heading">Projetos, Filtros &amp; Slide Interativo</span>
+          </span>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="project-toolbar">
+                <div class="filter-group" role="group" aria-label="Filtrar projetos">
+                  <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+                  <button type="button" class="filter-btn" data-filter="dados-bi">SQL, Python &amp; Power BI</button>
+                  <button type="button" class="filter-btn" data-filter="apresentacao">SkyCargo • FIAP / Santander</button>
+                  <button type="button" class="filter-btn" data-filter="ensino">Instrução &amp; Didática</button>
+                </div>
+              </div>
 
-      <div class="story-tabs" role="tablist" aria-label="Atos da história">
-        <button type="button" class="story-tab active" data-act="0">Ato I • Origem &amp; Virada</button>
-        <button type="button" class="story-tab" data-act="1">Ato II • Palco &amp; Impacto</button>
-        <button type="button" class="story-tab" data-act="2">Ato III • Como Analiso</button>
-        <button type="button" class="story-tab" data-act="3">Ato IV • Comunidade &amp; Futuro</button>
-      </div>
+              <div class="carousel-box" aria-live="polite">
+                <div class="slide-top">
+                  <span class="slide-tag" id="slideTag">Destaque</span>
+                  <span class="slide-counter" id="slideCounter">1 / 4</span>
+                </div>
+                <h3 class="slide-title" id="slideTitle">SkyCargo — Apresentação na FIAP (Santander)</h3>
+                <p class="slide-desc" id="slideDesc">
+                  Apresentação do projeto SkyCargo na FIAP em iniciativa ligada ao Santander, estruturando dados, lógica de negócio e comunicação executiva.
+                </p>
+                <div class="slide-highlights" id="slideHighlights"></div>
+                <div class="slide-nav">
+                  <button type="button" id="prevSlideBtn">← Anterior</button>
+                  <button type="button" id="nextSlideBtn">Próximo →</button>
+                </div>
+              </div>
 
-      <div class="story-panel" id="storyPanel"></div>
-    </section>
-
-    <!-- SUBCARRIE & CONEXÃO COM A TURMA -->
-    <section id="subcarrie" class="container reveal">
-      <div class="subcarrie-banner">
-        <div class="subcarrie-top">
-          <div>
-            <div class="section-kicker" style="margin-bottom: 4px;">Cultura de Sala de Aula &amp; Trabalho em Equipe</div>
-            <h2 class="section-heading font-editorial" style="font-size: clamp(1.85rem, 3.3vw, 2.5rem); margin-bottom: 4px;">
-              Quando a turma cria a “SubCarrie” — e o aprendizado vira vínculo
-            </h2>
-            <p style="color: var(--muted); font-size: 0.94rem; max-width: 720px;">
-              A brincadeira das <em>subqueries</em> virou nossa mascote afetiva em sala: mostra dinamismo, escuta ativa, troca genuína e como eu conduzo grupos com energia e parceria.
-            </p>
-          </div>
-          <span class="cat-pill">Equipe • Dinâmica • Didática</span>
-        </div>
-
-        <div class="gallery-strip">
-          <article class="motion-card">
-            <img src="subcarrie-teclado.png" alt="Ilustração divertida da SubCarrie celebrando com teclado e código" class="motion-thumb" />
-            <div class="motion-caption">
-              <strong>Energia &amp; Parceria em Aula</strong>
-              <span>Brincadeiras internas que deixam o ambiente leve sem perder o foco técnico.</span>
+              <div class="projects-grid" id="projectsGrid"></div>
             </div>
-          </article>
-
-          <article class="motion-card">
-            <img src="subcarrie-cafe.jpg" alt="Ilustração temática de SubCarrie com café, livros de SQL e análise" class="motion-thumb" />
-            <div class="motion-caption">
-              <strong>Café, Subqueries &amp; Rigor</strong>
-              <span>Da base relacional às consultas estruturadas com calma, humor e precisão.</span>
-            </div>
-          </article>
-
-          <article class="motion-card">
-            <img src="carrie-data-cleaning.jpg" alt="Cena em estilo jogo retrô intitulada Stage Data Cleaning" class="motion-thumb" />
-            <div class="motion-caption">
-              <strong>Stage 01: Data Cleaning</strong>
-              <span>Limpar nulos, inconsistências e ruídos é a fase mais decisiva de qualquer análise.</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJETOS: SLIDE + ACCORDIONS EXPANSÍVEIS -->
-    <section id="projetos" class="container reveal">
-      <div class="section-kicker">Portfólio Prático</div>
-      <h2 class="section-heading font-editorial" style="font-size: clamp(2rem, 3.8vw, 2.8rem);">
-        Projetos em Slide &amp; Blocos Expansíveis
-      </h2>
-      <p class="section-desc">
-        Passe pelo slide de destaque ou clique na seta de cada projeto para abrir <strong>Problema</strong>, <strong>Processo/Limpeza</strong> e <strong>Resultado</strong> sem sobrecarregar a tela.
-      </p>
-
-      <div class="carousel-box">
-        <div class="carousel-header">
-          <span class="mono" style="font-size: 0.82rem; color: var(--muted);" id="slideCounter">1 / 4</span>
-          <div class="nav-arrows">
-            <button type="button" class="arrow-btn" id="prevSlide" aria-label="Projeto anterior">‹</button>
-            <button type="button" class="arrow-btn" id="nextSlide" aria-label="Próximo projeto">›</button>
           </div>
         </div>
+      </section>
 
-        <div class="slide-body" id="slideBody"></div>
-        <div class="dots" id="slideDots"></div>
-      </div>
-
-      <div class="toolbar">
-        <div class="filters" id="filterGroup" role="group" aria-label="Filtrar projetos">
-          <button type="button" class="filter-btn active" data-filter="Todos">Todos</button>
-          <button type="button" class="filter-btn" data-filter="SQL">SQL</button>
-          <button type="button" class="filter-btn" data-filter="Python & ETL">Python &amp; ETL</button>
-          <button type="button" class="filter-btn" data-filter="Power BI & BI">Power BI &amp; BI</button>
-          <button type="button" class="filter-btn" data-filter="Excel & Dados">Excel &amp; Dados</button>
+      <!-- 3. Formação -->
+      <section class="accordion" data-accordion>
+        <button class="accordion-trigger" type="button" aria-expanded="false">
+          <span class="accordion-title-group">
+            <span class="accordion-kicker">Base Acadêmica &amp; Especialização</span>
+            <span class="accordion-heading">Formação &amp; Fundamentos</span>
+          </span>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-content-wrap">
+            <div class="accordion-content">
+              <div class="edu-list">
+                <div class="info-card">
+                  <h3>FIAP &amp; Ecossistema de Dados</h3>
+                  <p>
+                    Vivência prática em projetos aplicados como o SkyCargo (FIAP / Santander), combinando arquitetura de dados, visão analítica e apresentação de soluções.
+                  </p>
+                </div>
+                <div class="info-card">
+                  <h3>SQL, Python, Modelagem &amp; Power BI</h3>
+                  <p>
+                    Aprofundamento contínuo em manipulação de dados, modelagem dimensional, automação com Python, visualização executiva e ensino técnico para times e alunos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div class="bulk-btns">
-          <button type="button" class="small-btn" id="expandAllProjects">Expandir todos</button>
-          <button type="button" class="small-btn" id="collapseAllProjects">Recolher todos</button>
-        </div>
-      </div>
-
-      <div class="accordion-stack" id="projectsAccordion"></div>
-    </section>
-
-    <!-- FORMAÇÃO, CERTIFICAÇÕES & TRAJETÓRIA -->
-    <section id="formacao" class="container reveal">
-      <div class="section-kicker">Aprendizado Contínuo &amp; Trajetória</div>
-      <h2 class="section-heading font-editorial" style="font-size: clamp(2rem, 3.8vw, 2.8rem);">
-        Formação, Certificações e Evolução Constante
-      </h2>
-      <p class="section-desc">
-        Estudo contínuo, graduação e curso técnico em andamento, preparação para certificação Microsoft e bootcamps autodidatas com grandes parceiros.
-      </p>
-
-      <div class="two-cols">
-        <div class="panel-card">
-          <h3>Formação &amp; Certificações em Foco</h3>
-          <ul class="clean-list">
-            <li><strong>Graduação em Ciência de Dados</strong> — Faculdade Anhanguera (02/2026 – 12/2027).</li>
-            <li><strong>Técnico em Desenvolvimento de Sistemas</strong> — FAT Escola Técnica (11/2026 – 12/2028).</li>
-            <li><strong>Formação para Certificação Microsoft (DL-900 / DP-900)</strong> — aprofundando fundamentos de dados e nuvem.</li>
-            <li><strong>Bootcamps &amp; Trilhas (DIO, Generation, Universia, StartSe, UEPG)</strong> — Python, IA Generativa, Power BI, Excel Inteligente e Banco de Dados com parceiros como Accenture, Bradesco e Santander.</li>
-          </ul>
-        </div>
-
-        <div class="panel-card">
-          <h3>Experiência &amp; Marcos de Carreira</h3>
-          <ul class="clean-list">
-            <li><strong>Professora / Instrutora — Generation Brasil:</strong> ex-aluna, oradora de turma e hoje instrutora conduzindo turmas práticas de SQL, Python, Excel, Power BI e comunicação.</li>
-            <li><strong>Apresentação na FIAP (Santander / GenDay):</strong> destaque com o projeto <em>SkyCargo</em> em evento corporativo, unindo dados, arquitetura e apresentação executiva.</li>
-            <li><strong>Consumilhas (Coproprietária / Analytics):</strong> análise de padrões de consumo, conversão e experiência do cliente com foco em clareza e resultado.</li>
-            <li><strong>15+ Anos em Tecnologia &amp; Ensino:</strong> web design, desenvolvimento, lógica de programação e mais de 20 anos de voluntariado educativo.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <div class="container">
-    <div class="footer-cta reveal">
-      <div>
-        <div class="section-kicker" style="margin-bottom: 4px;">Conexão &amp; Oportunidades</div>
-        <h2 style="font-size: 1.5rem; margin-bottom: 4px;">Vamos conversar sobre dados, BI ou educação tech?</h2>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          Explore meus repositórios no GitHub ou conecte-se pelo LinkedIn.
-        </p>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="https://www.linkedin.com/in/jenniffermota" target="_blank" rel="noopener" class="btn-rose">LinkedIn →</a>
-        <a href="https://github.com/jennimotaa" target="_blank" rel="noopener" class="btn-glass">GitHub →</a>
-      </div>
-    </div>
-
-    <footer>
-      <p>Carrie Jenniffer Alves Mota • Portfólio em GitHub Pages • Feito com propósito, dados e identidade própria</p>
-    </footer>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- ÁREA PARA VOCÊ ATUALIZAR SEUS PROJETOS REAIS DO GITHUB (jennimotaa)  -->
-  <!-- ===================================================================== -->
   <script>
-    const STORY_ACTS = [
-      {
-        title: "Ato I — Comecei como aluna e me tornei quem ajuda outras pessoas a encontrarem o próprio caminho",
-        paragraphs: [
-          "Antes mesmo de atuar diretamente com análise de dados, eu já carregava mais de 15 anos de experiência em tecnologia, web design, desenvolvimento e ensino. Quando entrei no bootcamp da Generation Brasil como aluna — e fui oradora da turma —, vivi na pele a transformação que uma formação bem estruturada provoca.",
-          "Hoje, estar do outro lado como professora no próprio bootcamp me ensinou algo essencial: explicar um conceito complexo de forma simples exige domínio real do assunto e empatia com quem está aprendendo."
-        ],
-        box1Label: "Virada de Chave",
-        box1Value: "Aluna e oradora da Generation Brasil → Instrutora de Análise de Dados.",
-        box2Label: "Base Multidisciplinar",
-        box2Value: "15+ anos entre tecnologia, UX/web, ensino técnico e visão de negócio."
-      },
-      {
-        title: "Ato II — O marco na FIAP com o Santander e a coragem de mostrar o que construí",
-        paragraphs: [
-          "Apresentar o projeto SkyCargo no ambiente da FIAP durante o evento do Santander foi um divisor de águas: mostrou que análise de dados ganha força quando une arquitetura confiável, métricas claras e uma apresentação segura para stakeholders.",
-          "Além da graduação em Ciência de Dados e do curso técnico em Desenvolvimento de Sistemas, sigo estudando de forma autodidata em bootcamps da DIO com parceiros como Accenture, Bradesco e Santander, além da preparação para a certificação Microsoft DL-900."
-        ],
-        box1Label: "Destaque de Palco",
-        box1Value: "Apresentação do projeto SkyCargo na FIAP (evento Santander / GenDay).",
-        box2Label: "Estudo Contínuo",
-        box2Value: "Ciência de Dados, Técnico em Dev de Sistemas, formação DL-900 e bootcamps DIO."
-      },
-      {
-        title: "Ato III — Meu olhar de analista: limpeza séria, perguntas certas e zero achismo",
-        paragraphs: [
-          "Em sala e nos meus projetos — em Excel, SQL, limpeza de banco de dados e pipelines em Python — eu sempre reforço: gráfico bonito em cima de dado sujo ou mal interpretado engana quem decide.",
-          "Por isso, meu processo começa entendendo a regra de negócio, limpando nulos, duplicidades e inconsistências, testando hipóteses com honestidade e traduzindo números em recomendações práticas."
-        ],
-        box1Label: "Foco Técnico",
-        box1Value: "SQL (Joins, CTEs, subqueries), limpeza de dados, Python, modelagem e Power BI.",
-        box2Label: "Postura Analítica",
-        box2Value: "Clareza de premissas, validação de dados e foco na decisão."
-      },
-      {
-        title: "Ato IV — Dinâmica, trabalho em equipe e vínculo verdadeiro com quem aprende",
-        paragraphs: [
-          "Quem trabalha comigo ou passa pelas minhas aulas sabe que eu sou dedicada, determinada, colaborativa e muito comunicativa. A 'SubCarrie' — criada pelos próprios alunos por causa do meu nome e das subqueries — é o retrato dessa troca leve e unida.",
-          "Acredito em ambientes onde as pessoas têm voz, erram sem medo de perguntar e crescem juntas — seja em um time de dados ou em uma sala de aula."
-        ],
-        box1Label: "Marca Pessoal",
-        box1Value: "Comunicação assertiva, colaboração em equipe e liderança didática.",
-        box2Label: "Símbolo da Turma",
-        box2Value: "SubCarrie: união, humor inteligente e paixão por SQL e dados."
-      }
-    ];
+    // 1. Fallback visual automático para imagens ainda sem src embutido
+    function applyImageFallbacks() {
+      const labels = {
+        'retrato-carrie-mota': { title: 'Carrie Mota', sub: 'Retrato embutido (adicione o src Base64)' },
+        'subcarrie-teclado': { title: 'SubCarrie Teclado', sub: 'Arte embutida (adicione o src Base64)' },
+        'subcarrie-sql-cafe': { title: 'SubCarrie SQL & Café', sub: 'Arte embutida (adicione o src Base64)' },
+        'stage-01-data-cleaning': { title: 'Stage 01 Data Cleaning', sub: 'Arte embutida (adicione o src Base64)' }
+      };
 
-    const PROJECTS = [
-      {
-        id: 1,
-        title: "SkyCargo — Torre de Controle Logístico (FIAP / Santander)",
-        category: "Python & ETL",
-        filterGroup: ["Python & ETL", "SQL", "Power BI & BI"],
-        summary: "Pipeline ETL em Python e MySQL integrando telemetria aérea e dados meteorológicos com KPIs operacionais.",
-        problem: "Monitorar operações logísticas e condições climáticas de forma integrada para apoiar decisões rápidas na torre de controle.",
-        process: "Estruturação de ingestão e armazenamento em Python e MySQL, tratamento e cruzamento de dados operacionais e meteorológicos e visualização de KPIs em Power BI.",
-        impact: "Apresentado na FIAP no evento do Santander (GenDay), unindo engenharia de dados, análise e comunicação executiva.",
-        tools: ["Python", "MySQL", "ETL", "Power BI"],
-        repoUrl: "https://github.com/jennimotaa"
-      },
-      {
-        id: 2,
-        title: "Pipeline ETL de Finanças Pessoais (Colab + SQLite)",
-        category: "Python & ETL",
-        filterGroup: ["Python & ETL", "SQL"],
-        summary: "Automação de coleta, limpeza, padronização e categorização de lançamentos financeiros em banco relacional SQLite.",
-        problem: "Eliminar lançamentos manuais repetitivos e inconsistências de categorização que dificultavam o acompanhamento financeiro.",
-        process: "Pipeline em Python no Google Colab integrando formulários/planilhas a banco SQLite com regras de limpeza e padronização.",
-        impact: "Rotina automatizada e confiável pronta para análises recorrentes e consultas estruturadas.",
-        tools: ["Python", "Google Colab", "SQLite", "ETL"],
-        repoUrl: "https://github.com/jennimotaa"
-      },
-      {
-        id: 3,
-        title: "Consultas SQL, Limpeza de Bancos & Subqueries",
-        category: "SQL",
-        filterGroup: ["SQL", "Excel & Dados"],
-        summary: "Laboratórios e análises com Joins, CTEs, subqueries e saneamento de bases relacionais para responder perguntas de negócio.",
-        problem: "Extrair métricas precisas a partir de tabelas relacionais com registros incompletos, duplicados ou fora de padrão.",
-        process: "Auditoria de qualidade de dados, tratamento de nulos/duplicidades, consultas estruturadas em SQL e validação de regras.",
-        impact: "Bases higienizadas e consultas reproduzíveis usadas na prática analítica e na formação de turmas.",
-        tools: ["SQL", "Limpeza de Dados", "MySQL / SQLite"],
-        repoUrl: "https://github.com/jennimotaa"
-      },
-      {
-        id: 4,
-        title: "Análises, Indicadores e Planilhas em Excel",
-        category: "Excel & Dados",
-        filterGroup: ["Excel & Dados", "Power BI & BI"],
-        summary: "Estruturação de indicadores, tabelas dinâmicas, fórmulas analíticas e apoio a decisões operacionais e comerciais.",
-        problem: "Organizar informações dispersas em planilhas para acompanhar desempenho, conversão e prioridades com clareza.",
-        process: "Padronização de colunas, validação de fórmulas, tabelas dinâmicas e construção de visões objetivas para tomada de decisão.",
-        impact: "Leitura mais rápida de métricas e redução de retrabalho na consolidação de dados.",
-        tools: ["Excel", "Tabelas Dinâmicas", "KPIs", "Análise de Dados"],
-        repoUrl: "https://github.com/jennimotaa"
-      }
-    ];
+      document.querySelectorAll('img[data-asset]').forEach((img) => {
+        const key = img.getAttribute('data-asset');
+        const info = labels[key] || { title: 'Imagem', sub: 'Adicione o src da imagem' };
 
-    // ================= STORYTELLING TABS =================
-    const storyPanelEl = document.getElementById("storyPanel");
-    document.querySelectorAll(".story-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".story-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const act = STORY_ACTS[Number(tab.dataset.act)];
-        storyPanelEl.innerHTML = `
-          <div class="story-grid">
-            <div>
-              <h3>${act.title}</h3>
-              ${act.paragraphs.map(p => `<p>${p}</p>`).join("")}
-            </div>
-            <div class="milestone-box">
-              <div class="milestone-label">${act.box1Label}</div>
-              <div class="milestone-val">${act.box1Value}</div>
-              <div class="milestone-label">${act.box2Label}</div>
-              <div class="milestone-val">${act.box2Value}</div>
-            </div>
-          </div>
-        `;
+        const showFallback = () => {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = '1';
+          const box = document.createElement('div');
+          box.className = 'asset-fallback';
+          box.innerHTML = `<strong>${info.title}</strong><span>${info.sub}</span>`;
+          img.replaceWith(box);
+        };
+
+        if (!img.getAttribute('src') || img.getAttribute('src').trim() === '') {
+          showFallback();
+        } else {
+          img.addEventListener('error', showFallback, { once: true });
+        }
       });
-    });
-    document.querySelector(".story-tab").click();
-
-    // ================= SLIDE + ACCORDION DE PROJETOS =================
-    let currentFilter = "Todos";
-    let slideIdx = 0;
-
-    const slideBodyEl = document.getElementById("slideBody");
-    const slideCounterEl = document.getElementById("slideCounter");
-    const slideDotsEl = document.getElementById("slideDots");
-    const projectsAccordionEl = document.getElementById("projectsAccordion");
-
-    function filteredProjects() {
-      if (currentFilter === "Todos") return PROJECTS;
-      return PROJECTS.filter(p => p.filterGroup.includes(currentFilter) || p.category === currentFilter);
     }
 
-    function renderSlide() {
-      const list = filteredProjects();
-      if (!list.length) {
-        slideBodyEl.innerHTML = `<p style="color: var(--muted);">Nenhum projeto nesse filtro.</p>`;
-        slideCounterEl.textContent = "0 / 0";
-        slideDotsEl.innerHTML = "";
-        return;
+    // 2. Accordions
+    function initAccordions() {
+      document.querySelectorAll('[data-accordion]').forEach((acc) => {
+        const trigger = acc.querySelector('.accordion-trigger');
+        const isOpen = acc.classList.contains('open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          acc.classList.toggle('open', !expanded);
+        });
+      });
+    }
+
+    // 3. Projetos, filtros e slide interativo
+    const projects = [
+      {
+        id: 'skycargo',
+        category: 'apresentacao',
+        tag: 'SkyCargo • FIAP / Santander',
+        title: 'SkyCargo — Apresentação na FIAP (Santander)',
+        desc: 'Projeto apresentado na FIAP em contexto vinculado ao Santander, unindo estrutura de dados, análise de cenário e defesa técnica clara.',
+        highlights: ['FIAP', 'Santander', 'SkyCargo', 'Storytelling de Dados']
+      },
+      {
+        id: 'sql-modelagem',
+        category: 'dados-bi',
+        tag: 'SQL & Modelagem',
+        title: 'Modelagem Dimensional & Consultas SQL Otimizadas',
+        desc: 'Estruturação de tabelas fato e dimensão, padronização de regras de negócio e escrita de queries SQL legíveis e performáticas.',
+        highlights: ['SQL', 'Modelagem Dimensional', 'Data Quality']
+      },
+      {
+        id: 'python-cleaning',
+        category: 'dados-bi',
+        tag: 'Python & Data Cleaning',
+        title: 'Stage 01 Data Cleaning & Automação em Python',
+        desc: 'Pipelines em Python para limpeza, validação, tratamento de inconsistências e preparo confiável de bases para consumo analítico.',
+        highlights: ['Python', 'Data Cleaning', 'Automação']
+      },
+      {
+        id: 'powerbi-didatica',
+        category: 'ensino',
+        tag: 'Power BI & Instrução',
+        title: 'Dashboards Executivos em Power BI & Formação de Alunos',
+        desc: 'Construção de painéis estratégicos no Power BI aliada à atuação como instrutora com +15 anos de bagagem em tecnologia.',
+        highlights: ['Power BI', 'KPIs', 'Didática Prática', '+15 Anos Tech']
       }
-      if (slideIdx >= list.length) slideIdx = 0;
-      if (slideIdx < 0) slideIdx = list.length - 1;
+    ];
 
-      const p = list[slideIdx];
-      slideCounterEl.textContent = `${slideIdx + 1} / ${list.length}`;
+    let activeFilter = 'all';
+    let currentSlideIndex = 0;
 
-      slideBodyEl.innerHTML = `
-        <div>
-          <span class="cat-pill">${p.category}</span>
-          <h3>${p.title}</h3>
-          <p>${p.summary}</p>
-          <div class="tags" style="margin-bottom: 16px;">
-            ${p.tools.map(t => `<span class="tag">${t}</span>`).join("")}
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button type="button" class="btn-rose" onclick="focusAccordion(${p.id})">Expandir Detalhes ↓</button>
-            <a href="${p.repoUrl}" target="_blank" rel="noopener" class="btn-glass">GitHub →</a>
-          </div>
-        </div>
-        <div class="slide-note">
-          <p><strong style="color: var(--rose-bright);">Desafio:</strong> ${p.problem}</p>
-          <p><strong style="color: var(--rose-bright);">Impacto:</strong> <span style="color: #fff; font-weight: 600;">${p.impact}</span></p>
-        </div>
-      `;
-
-      slideDotsEl.innerHTML = list.map((_, i) => `
-        <button type="button" class="dot ${i === slideIdx ? "active" : ""}" aria-label="Slide ${i + 1}" onclick="setSlide(${i})"></button>
-      `).join("");
+    function getFilteredProjects() {
+      if (activeFilter === 'all') return projects;
+      return projects.filter((p) => p.category === activeFilter);
     }
 
-    function renderAccordions() {
-      const list = filteredProjects();
-      projectsAccordionEl.innerHTML = list.map((p, idx) => {
-        const openFirst = idx === 0;
-        return `
-          <article class="acc-item ${openFirst ? "open" : ""}" data-id="${p.id}">
-            <button type="button" class="acc-trigger" aria-expanded="${openFirst}" onclick="toggleAcc(this)">
-              <div>
-                <span class="cat-pill" style="margin-right: 8px;">${p.category}</span>
-                <span class="acc-title">${p.title}</span>
-                <div class="acc-sub">${p.summary}</div>
-              </div>
-              <span class="acc-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div class="acc-panel">
-              <div class="three-cols">
-                <div class="col-box">
-                  <h4>Problema</h4>
-                  <p>${p.problem}</p>
-                </div>
-                <div class="col-box">
-                  <h4>Processo &amp; Dados</h4>
-                  <p>${p.process}</p>
-                </div>
-                <div class="col-box">
-                  <h4>Resultado</h4>
-                  <p style="color: var(--gold-soft); font-weight: 600;">${p.impact}</p>
-                </div>
-              </div>
-              <div class="panel-bottom">
-                <div class="tags">
-                  ${p.tools.map(t => `<span class="tag">${t}</span>`).join("")}
-                </div>
-                <a href="${p.repoUrl}" target="_blank" rel="noopener" class="text-link">Abrir no GitHub →</a>
-              </div>
-            </div>
+    function renderProjectsUI() {
+      const list = getFilteredProjects();
+      if (!list.length) return;
+      if (currentSlideIndex >= list.length) currentSlideIndex = 0;
+
+      const current = list[currentSlideIndex];
+      document.getElementById('slideTag').textContent = current.tag;
+      document.getElementById('slideCounter').textContent = `${currentSlideIndex + 1} / ${list.length}`;
+      document.getElementById('slideTitle').textContent = current.title;
+      document.getElementById('slideDesc').textContent = current.desc;
+
+      const highlightsEl = document.getElementById('slideHighlights');
+      highlightsEl.innerHTML = current.highlights
+        .map((h) => `<span class="chip">${h}</span>`)
+        .join('');
+
+      const gridEl = document.getElementById('projectsGrid');
+      gridEl.innerHTML = list
+        .map((proj, idx) => `
+          <article class="project-mini ${idx === currentSlideIndex ? 'selected' : ''}" data-slide-idx="${idx}">
+            <div class="slide-tag" style="margin-bottom:4px;">${proj.tag}</div>
+            <h4>${proj.title}</h4>
+            <p>${proj.desc}</p>
           </article>
-        `;
-      }).join("");
-    }
+        `)
+        .join('');
 
-    function toggleAcc(btn) {
-      const item = btn.closest(".acc-item");
-      const isOpen = item.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(isOpen));
-    }
-
-    function focusAccordion(id) {
-      const item = projectsAccordionEl.querySelector(`.acc-item[data-id="${id}"]`);
-      if (!item) return;
-      item.classList.add("open");
-      const btn = item.querySelector(".acc-trigger");
-      if (btn) btn.setAttribute("aria-expanded", "true");
-      item.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function setSlide(idx) {
-      slideIdx = idx;
-      renderSlide();
-    }
-
-    document.getElementById("prevSlide").addEventListener("click", () => { slideIdx -= 1; renderSlide(); });
-    document.getElementById("nextSlide").addEventListener("click", () => { slideIdx += 1; renderSlide(); });
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        slideIdx = 0;
-        renderSlide();
-        renderAccordions();
+      gridEl.querySelectorAll('.project-mini').forEach((card) => {
+        card.addEventListener('click', () => {
+          currentSlideIndex = Number(card.getAttribute('data-slide-idx'));
+          renderProjectsUI();
+        });
       });
-    });
+    }
 
-    document.getElementById("expandAllProjects").addEventListener("click", () => {
-      projectsAccordionEl.querySelectorAll(".acc-item").forEach(i => {
-        i.classList.add("open");
-        const b = i.querySelector(".acc-trigger");
-        if (b) b.setAttribute("aria-expanded", "true");
+    function initProjects() {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          currentSlideIndex = 0;
+          renderProjectsUI();
+        });
       });
-    });
 
-    document.getElementById("collapseAllProjects").addEventListener("click", () => {
-      projectsAccordionEl.querySelectorAll(".acc-item").forEach(i => {
-        i.classList.remove("open");
-        const b = i.querySelector(".acc-trigger");
-        if (b) b.setAttribute("aria-expanded", "false");
+      document.getElementById('prevSlideBtn').addEventListener('click', () => {
+        const list = getFilteredProjects();
+        currentSlideIndex = (currentSlideIndex - 1 + list.length) % list.length;
+        renderProjectsUI();
       });
-    });
 
-    // ================= MÚSICA TRANQUILA (WEB AUDIO AMBIENT SUAVE) =================
-    // Funciona 100% no GitHub Pages sem depender de arquivo MP3 externo (e você pode
-    // trocar pela URL de um áudio seu se quiser).
-    let audioCtx = null;
-    let ambientTimer = null;
+      document.getElementById('nextSlideBtn').addEventListener('click', () => {
+        const list = getFilteredProjects();
+        currentSlideIndex = (currentSlideIndex + 1) % list.length;
+        renderProjectsUI();
+      });
+
+      renderProjectsUI();
+    }
+
+    // 4. Playlist ambiente com síntese suave (Web Audio API) + tentativa automática + gesto no primeiro clique/toque
+    const tracks = [
+      { name: 'Brisa Calma', freqs: [174.61, 220.0, 261.63, 329.63], tempoMs: 2400 },
+      { name: 'Entardecer Vinho', freqs: [146.83, 220.0, 277.18, 329.63], tempoMs: 2700 },
+      { name: 'Foco Suave', freqs: [196.0, 246.94, 293.66, 392.0], tempoMs: 2200 }
+    ];
+
+    let trackIndex = 0;
     let isPlaying = false;
+    let userPaused = false;
+    let audioCtx = null;
+    let loopTimer = null;
 
-    const soundWidget = document.getElementById("soundWidget");
-    const toggleSoundBtn = document.getElementById("toggleSoundBtn");
-    const soundLabel = document.getElementById("soundLabel");
+    const audioBar = document.getElementById('audioBar');
+    const trackTitleEl = document.getElementById('trackTitle');
+    const trackStatusEl = document.getElementById('trackStatus');
+    const togglePlayBtn = document.getElementById('togglePlayBtn');
+    const nextTrackBtn = document.getElementById('nextTrackBtn');
+
+    function updateTrackButtons() {
+      document.querySelectorAll('.track-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.index) === trackIndex);
+      });
+      trackTitleEl.textContent = tracks[trackIndex].name;
+      togglePlayBtn.textContent = isPlaying ? 'Pausar' : 'Tocar';
+      audioBar.classList.toggle('playing', isPlaying);
+    }
 
     function playSoftChord() {
       if (!audioCtx || !isPlaying) return;
       const now = audioCtx.currentTime;
-      // Acorde suave em Fmaj7 / Dm9 (frequências calmas em Hz)
-      const notes = [220.0, 261.63, 329.63, 392.0];
-      notes.forEach((freq, idx) => {
+      const chord = tracks[trackIndex].freqs;
+
+      chord.forEach((freq, i) => {
         const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
         const gain = audioCtx.createGain();
-        osc.type = idx % 2 === 0 ? "sine" : "triangle";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
 
-        gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
-        gain.gain.exponentialRampToValueAtTime(0.014, now + idx * 0.14 + 0.9);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
 
-        osc.connect(gain);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(680, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.028, now + 0.65);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
+
+        osc.connect(filter);
+        filter.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.14);
-        osc.stop(now + 4.3);
+
+        osc.start(now);
+        osc.stop(now + 2.4);
       });
     }
 
-    toggleSoundBtn.addEventListener("click", async () => {
-      if (!isPlaying) {
+    async function startAudio() {
+      try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") await audioCtx.resume();
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          await audioCtx.resume();
+        }
+
         isPlaying = true;
-        soundWidget.classList.add("playing");
-        toggleSoundBtn.textContent = "Pausar";
-        soundLabel.textContent = "Som ambiente";
+        userPaused = false;
+        clearInterval(loopTimer);
         playSoftChord();
-        ambientTimer = setInterval(playSoftChord, 4200);
-      } else {
+        loopTimer = setInterval(playSoftChord, tracks[trackIndex].tempoMs);
+        trackStatusEl.textContent = 'Tocando agora';
+        updateTrackButtons();
+      } catch (err) {
         isPlaying = false;
-        soundWidget.classList.remove("playing");
-        toggleSoundBtn.textContent = "Tocar";
-        soundLabel.textContent = "Trilha calma";
-        if (ambientTimer) clearInterval(ambientTimer);
+        trackStatusEl.textContent = 'Toque ou clique na página para iniciar o som';
+        updateTrackButtons();
       }
-    });
+    }
 
-    // ================= SCROLL REVEAL & MENU MOBILE =================
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
+    function pauseAudio(byUser = true) {
+      isPlaying = false;
+      if (byUser) userPaused = true;
+      clearInterval(loopTimer);
+      trackStatusEl.textContent = byUser ? 'Pausado' : 'Toque ou clique na página para iniciar o som';
+      updateTrackButtons();
+    }
+
+    function selectTrack(idx) {
+      trackIndex = (idx + tracks.length) % tracks.length;
+      updateTrackButtons();
+      if (!userPaused) {
+        startAudio();
+      }
+    }
+
+    function initAudioPlayer() {
+      updateTrackButtons();
+
+      togglePlayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isPlaying) {
+          pauseAudio(true);
+        } else {
+          startAudio();
+        }
       });
-    }, { threshold: 0.12 });
 
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-    const burgerBtn = document.getElementById("burgerBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    burgerBtn.addEventListener("click", () => {
-      const open = mobileMenu.classList.toggle("open");
-      burgerBtn.setAttribute("aria-expanded", String(open));
-    });
-    document.querySelectorAll(".mobile-link").forEach(link => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.remove("open");
-        burgerBtn.setAttribute("aria-expanded", "false");
+      nextTrackBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectTrack(trackIndex + 1);
       });
-    });
 
-    renderSlide();
-    renderAccordions();
+      document.querySelectorAll('.track-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectTrack(Number(btn.dataset.index));
+        });
+      });
+
+      // Tenta iniciar ao carregar
+      startAudio().then(() => {
+        if (audioCtx && audioCtx.state !== 'running') {
+          pauseAudio(false);
+        }
+      });
+
+      // Se o navegador bloquear antes do primeiro gesto, dispara no primeiro clique ou toque
+      const onFirstGesture = () => {
+        if (!isPlaying && !userPaused) {
+          startAudio();
+        }
+      };
+
+      document.addEventListener('pointerdown', onFirstGesture, { once: true });
+      document.addEventListener('keydown', onFirstGesture, { once: true });
+    }
+
+    applyImageFallbacks();
+    initAccordions();
+    initProjects();
+    initAudioPlayer();
   </script>
 </body>
 </html>
