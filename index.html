@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carrie Mota — Dados, Analytics &amp; Tecnologia (+15 anos)</title>
+  <title>Carrie Mota — Dados, Analytics, Tecnologia &amp; Ensino</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
       --rose: #d9829b;
       --cream: #fbf4f6;
       --muted: #d6bec6;
-      --surface: rgba(36, 11, 21, 0.72);
+      --surface: rgba(36, 11, 21, 0.74);
       --surface-strong: rgba(52, 16, 30, 0.92);
       --border: rgba(244, 194, 210, 0.18);
       --radius-lg: 22px;
@@ -87,7 +87,6 @@
       animation: ringSpinReverse 34s linear infinite;
     }
 
-    /* Linhas em movimento contínuo */
     .ambient-lines {
       position: absolute;
       inset: -30%;
@@ -144,7 +143,6 @@
       animation: waveLineC 11s ease-in-out infinite alternate;
     }
 
-    /* Bolhas maiores, mais destacadas e subindo mais rápido */
     .particle {
       position: absolute;
       bottom: -60px;
@@ -225,17 +223,26 @@
       50% { transform: translateY(-7px) rotate(0.6deg); }
     }
 
-    @keyframes subcarriePan {
-      0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
-      50% { transform: scale(1.05) translate3d(-1%, -1%, 0); }
+    @keyframes steamRise {
+      0% {
+        transform: translateY(4px) scaleX(0.95);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-16px) scaleX(1.12);
+        opacity: 0;
+      }
     }
 
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 24px 20px 80px;
+      padding: 24px 20px 84px;
     }
 
     /* Barra superior da playlist */
@@ -250,7 +257,7 @@
       backdrop-filter: blur(14px);
       border-radius: var(--radius-md);
       padding: 12px 16px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow);
     }
 
@@ -345,7 +352,7 @@
       font-weight: 600;
     }
 
-    /* Hero de autoridade técnica */
+    /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
@@ -372,7 +379,7 @@
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 4.5vw, 3.55rem);
+      font-size: clamp(2.35rem, 4.4vw, 3.5rem);
       line-height: 1.06;
       font-weight: 700;
       margin-bottom: 14px;
@@ -425,7 +432,6 @@
       box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5);
       background: linear-gradient(160deg, #5d1930, #230913);
       animation: portraitFloat 6.5s ease-in-out infinite;
-      position: relative;
     }
 
     .portrait-frame img {
@@ -462,119 +468,173 @@
       text-align: center;
     }
 
-    /* Accordions */
-    .accordion-list {
+    /* Seções principais */
+    .section-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 20px;
     }
 
-    .accordion {
+    .card-section {
       background: var(--surface);
       border: 1px solid var(--border);
       backdrop-filter: blur(14px);
       border-radius: var(--radius-lg);
+      padding: 26px;
       box-shadow: var(--shadow);
-      overflow: hidden;
     }
 
-    .accordion-trigger {
-      width: 100%;
-      border: none;
-      border-radius: 0;
-      background: transparent;
-      padding: 22px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      text-align: left;
-      transform: none !important;
+    .section-head {
+      margin-bottom: 18px;
     }
 
-    .accordion-trigger:hover {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .accordion-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .accordion-kicker {
-      font-size: 0.74rem;
+    .section-kicker {
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.09em;
       color: var(--rose);
       font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
     }
 
-    .accordion-heading {
+    .section-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
       font-weight: 700;
       line-height: 1.15;
+      color: #fff;
+    }
+
+    .section-subtitle {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 68ch;
+    }
+
+    /* Ferramentas */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .tool-box {
+      background: rgba(20, 7, 12, 0.58);
+      border: 1px solid rgba(244, 194, 210, 0.15);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .tool-box h3 {
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-pill {
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(120, 34, 61, 0.25);
+      border: 1px solid rgba(244, 194, 210, 0.24);
       color: var(--cream);
+      font-weight: 500;
     }
 
-    .accordion-icon {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+    /* Brincadeira da xícara de café */
+    .coffee-playground {
       display: grid;
-      place-items: center;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      font-size: 1.2rem;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+      align-items: center;
+      background: rgba(20, 7, 12, 0.62);
+      border: 1px solid rgba(244, 194, 210, 0.18);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .coffee-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .coffee-svg {
+      width: 170px;
+      height: 170px;
+      overflow: visible;
+    }
+
+    .steam-path {
+      fill: none;
+      stroke: rgba(251, 244, 246, 0.55);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      animation: steamRise 2.8s ease-in-out infinite;
+    }
+
+    .steam-path.s2 {
+      animation-delay: 0.9s;
+    }
+
+    .steam-path.s3 {
+      animation-delay: 1.7s;
+    }
+
+    .coffee-meter-label {
+      font-size: 0.84rem;
       color: var(--rose);
-      transition: transform 0.28s ease;
+      font-weight: 600;
     }
 
-    .accordion-trigger[aria-expanded="true"] .accordion-icon {
-      transform: rotate(45deg);
+    .coffee-controls-panel h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      color: #fff;
+      margin-bottom: 6px;
     }
 
-    .accordion-panel {
+    .coffee-controls-panel p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .coffee-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Voluntariado & Soft Skills */
+    .volunteer-grid {
       display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.36s ease;
-    }
-
-    .accordion.open .accordion-panel {
-      grid-template-rows: 1fr;
-    }
-
-    .accordion-content-wrap {
-      overflow: hidden;
-    }
-
-    .accordion-content {
-      padding: 0 26px 26px;
-      border-top: 1px solid rgba(244, 194, 210, 0.1);
-      padding-top: 20px;
-    }
-
-    /* Trajetória & SubCarrie */
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 18px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .info-card {
-      background: rgba(20, 7, 12, 0.55);
-      border: 1px solid rgba(244, 194, 210, 0.14);
+      background: rgba(20, 7, 12, 0.58);
+      border: 1px solid rgba(244, 194, 210, 0.15);
       border-radius: var(--radius-md);
       padding: 18px 20px;
     }
 
     .info-card h3 {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       color: #fff;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .info-card p {
@@ -582,167 +642,39 @@
       color: var(--muted);
     }
 
-    .subcarrie-grid {
+    .soft-skills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .subcarrie-card {
-      background: rgba(20, 7, 12, 0.6);
-      border: 1px solid rgba(244, 194, 210, 0.16);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .subcarrie-media {
-      height: 175px;
-      overflow: hidden;
-      background: #230913;
-      position: relative;
-    }
-
-    .subcarrie-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      animation: subcarriePan 14s ease-in-out infinite;
-    }
-
-    .subcarrie-body {
-      padding: 14px 16px;
-    }
-
-    .subcarrie-body h4 {
-      font-size: 0.96rem;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .subcarrie-body p {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    /* Projetos, filtros e slide interativo */
-    .project-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .carousel-box {
-      background: rgba(20, 7, 12, 0.65);
-      border: 1px solid rgba(244, 194, 210, 0.18);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      margin-bottom: 18px;
-    }
-
-    .slide-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .slide-tag {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--rose);
-      font-weight: 600;
-    }
-
-    .slide-counter {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .slide-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.75rem;
-      color: #fff;
-      margin-bottom: 8px;
-      line-height: 1.15;
-    }
-
-    .slide-desc {
-      font-size: 0.94rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .slide-highlights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .slide-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
 
-    .project-mini {
-      background: rgba(20, 7, 12, 0.5);
-      border: 1px solid rgba(244, 194, 210, 0.14);
+    .soft-card {
+      background: rgba(20, 7, 12, 0.62);
+      border: 1px solid rgba(244, 194, 210, 0.16);
       border-radius: var(--radius-md);
       padding: 16px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .project-mini:hover,
-    .project-mini.selected {
-      border-color: rgba(244, 194, 210, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .project-mini h4 {
-      font-size: 1rem;
+    .soft-card h4 {
+      font-size: 0.96rem;
       color: #fff;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
-    .project-mini p {
-      font-size: 0.86rem;
+    .soft-card p {
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    /* Formação */
-    .edu-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
     @media (max-width: 820px) {
-      .hero {
+      .hero,
+      .tools-grid,
+      .coffee-playground,
+      .volunteer-grid,
+      .soft-skills-grid {
         grid-template-columns: 1fr;
+      }
+      .hero {
         text-align: center;
         padding: 26px 20px;
       }
@@ -753,11 +685,6 @@
       }
       .skill-chips {
         justify-content: center;
-      }
-      .subcarrie-grid,
-      .projects-grid,
-      .edu-list {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -786,7 +713,7 @@
   </div>
 
   <main class="container">
-    <!-- Playlist no topo -->
+    <!-- Playlist -->
     <section class="audio-bar" id="audioBar" aria-label="Playlist ambiente">
       <div class="track-meta">
         <div class="eq-bars" aria-hidden="true">
@@ -795,7 +722,7 @@
         <div>
           <div class="track-label">Playlist Ambiente</div>
           <div class="track-title" id="trackTitle">Brisa Calma</div>
-          <div class="track-status" id="trackStatus">Tentando iniciar automaticamente...</div>
+          <div class="track-status" id="trackStatus">Pronto para tocar</div>
         </div>
       </div>
 
@@ -805,35 +732,33 @@
           <button type="button" class="track-btn" data-index="1">Entardecer Vinho</button>
           <button type="button" class="track-btn" data-index="2">Foco Suave</button>
         </div>
-        <button type="button" class="primary" id="togglePlayBtn">Pausar</button>
+        <button type="button" class="primary" id="togglePlayBtn">Tocar</button>
         <button type="button" id="nextTrackBtn" title="Próxima faixa">Próxima ⏭</button>
       </div>
     </section>
 
-    <!-- Hero de autoridade técnica -->
+    <!-- Hero -->
     <header class="hero">
       <div>
-        <span class="eyebrow">Carrie Mota • +15 Anos em Tecnologia</span>
-        <h1>Arquitetura de Dados, SQL, Python &amp; Power BI com Didática Prática</h1>
+        <span class="eyebrow">Carrie Mota • Dados, BI, Tecnologia &amp; Ensino</span>
+        <h1>Estratégia em Dados, Ferramentas Práticas &amp; Escuta Humana</h1>
         <p class="hero-lead">
-          Senioridade consolidada em mais de 15 anos atuando com tecnologia, modelagem dimensional, consultas SQL de alta performance, automações em Python, dashboards executivos em Power BI e formação de profissionais como instrutora.
+          Atuação unindo análise de dados, organização de informações, visão de negócio e didática acessível — transformando bases complexas em decisões claras e pessoas em profissionais mais confiantes.
         </p>
         <p class="hero-sub">
-          Destaque para a apresentação do projeto <strong>SkyCargo</strong> na <strong>FIRST</strong> em parceria com o <strong>Santander</strong>, unindo visão analítica, clareza de negócio e comunicação técnica direta.
+          Aqui você encontra minhas ferramentas do dia a dia, um cantinho interativo de café para descontrair e como o trabalho voluntário molda minhas soft skills dentro e fora da sala de aula.
         </p>
         <div class="skill-chips">
-          <span class="chip">SQL &amp; Tuning</span>
-          <span class="chip">Python</span>
-          <span class="chip">Modelagem de Dados</span>
-          <span class="chip">Power BI</span>
-          <span class="chip">SkyCargo • FIRST / Santander</span>
-          <span class="chip">Instrução Técnica</span>
+          <span class="chip">Dados &amp; Analytics</span>
+          <span class="chip">Didática &amp; Mentoria</span>
+          <span class="chip">Voluntariado &amp; Impacto</span>
+          <span class="chip">Comunicação Clara</span>
         </div>
       </div>
 
       <div class="portrait-wrap">
         <div class="portrait-frame">
-          <!-- Coloque aqui o caminho da imagem do retrato no repositório, ex: src="./retrato.jpg" -->
+          <!-- Substitua o src pelo caminho da sua foto no repositório, ex: ./carrie-perfil.jpg.jpeg -->
           <img
             id="portraitImg"
             data-asset="retrato-carrie-mota"
@@ -841,459 +766,209 @@
             alt="Retrato de Carrie Mota"
           />
         </div>
-        <span class="portrait-caption">Carrie Mota • Dados, BI &amp; Ensino</span>
+        <span class="portrait-caption">Carrie Mota • Portfólio</span>
       </div>
     </header>
 
-    <!-- Seções em Accordions -->
-    <div class="accordion-list">
-      <!-- 1. Trajetória & SubCarrie -->
-      <section class="accordion open" data-accordion>
-        <button class="accordion-trigger" type="button" aria-expanded="true">
-          <span class="accordion-title-group">
-            <span class="accordion-kicker">Senioridade &amp; Universo Visual</span>
-            <span class="accordion-heading">Trajetória &amp; SubCarrie</span>
-          </span>
-          <span class="accordion-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="accordion-panel">
-          <div class="accordion-content-wrap">
-            <div class="accordion-content">
-              <div class="story-grid">
-                <div class="info-card">
-                  <h3>+15 Anos em Tecnologia &amp; Atuação como Instrutora</h3>
-                  <p>
-                    Experiência sólida estruturando dados, desenhando modelos confiáveis, escrevendo SQL limpo, automatizando rotinas em Python e traduzindo indicadores complexos em decisões visuais no Power BI — sempre com foco em didática clara e aplicável no dia a dia.
-                  </p>
-                </div>
-                <div class="info-card">
-                  <h3>Apresentação SkyCargo na FIRST (Santander)</h3>
-                  <p>
-                    Defesa e apresentação do projeto <strong>SkyCargo</strong> em ambiente acadêmico e corporativo na <strong>FIRST</strong> com o <strong>Santander</strong>, conectando dados, operação logística/financeira e narrativa executiva.
-                  </p>
-                </div>
-              </div>
+    <div class="section-stack">
+      <!-- 1. Ferramentas usadas (ajuste conforme seu currículo) -->
+      <section class="card-section" id="ferramentas">
+        <div class="section-head">
+          <span class="section-kicker">Stack &amp; Dia a Dia</span>
+          <h2 class="section-title">Ferramentas Usadas</h2>
+          <p class="section-subtitle">
+            Ferramentas que utilizo na rotina de análise, tratamento, visualização e ensino (personalize os itens abaixo com base no seu currículo).
+          </p>
+        </div>
 
-              <div class="subcarrie-grid">
-                <article class="subcarrie-card">
-                  <div class="subcarrie-media">
-                    <!-- Coloque aqui o caminho da imagem no repositório, ex: src="./subcarrie-teclado.png" -->
-                    <img
-                      data-asset="subcarrie-teclado"
-                      src="./subcarrie-teclado.png.png"
-                      alt="SubCarrie no teclado em rotina de desenvolvimento"
-                    />
-                  </div>
-                  <div class="subcarrie-body">
-                    <h4>SubCarrie • Teclado &amp; Código</h4>
-                    <p>Ritmo constante de construção, testes e refinamento técnico.</p>
-                  </div>
-                </article>
+        <div class="tools-grid">
+          <div class="tool-box">
+            <h3>Bancos &amp; Consultas</h3>
+            <div class="tool-tags">
+              <span class="tool-pill">SQL</span>
+              <span class="tool-pill">Modelagem de Dados</span>
+              <span class="tool-pill">ETL / Limpeza</span>
+            </div>
+          </div>
 
-                <article class="subcarrie-card">
-                  <div class="subcarrie-media">
-                    <!-- Coloque aqui o caminho da imagem no repositório, ex: src="./subcarrie-sql-cafe.png" -->
-                    <img
-                      data-asset="subcarrie-sql-cafe"
-                      src="./sucarrie-cafe.jpg.png"
-                      alt="SubCarrie com SQL e café"
-                    />
-                  </div>
-                  <div class="subcarrie-body">
-                    <h4>SubCarrie • SQL &amp; Café</h4>
-                    <p>Queries bem estruturadas, modelagem precisa e café quentinho.</p>
-                  </div>
-                </article>
+          <div class="tool-box">
+            <h3>Programação &amp; Automação</h3>
+            <div class="tool-tags">
+              <span class="tool-pill">Python</span>
+              <span class="tool-pill">Git / GitHub</span>
+              <span class="tool-pill">Scripts &amp; Automação</span>
+            </div>
+          </div>
 
-                <article class="subcarrie-card">
-                  <div class="subcarrie-media">
-                    <!-- Coloque aqui o caminho da imagem no repositório, ex: src="./stage-01-data-cleaning.png" -->
-                    <img
-                      data-asset="stage-01-data-cleaning"
-                      src="./carrie-data-cleaning.jpg.gif"
-                      alt="Stage 01 Data Cleaning"
-                    />
-                  </div>
-                  <div class="subcarrie-body">
-                    <h4>Stage 01 • Data Cleaning</h4>
-                    <p>Higienização, padronização e confiabilidade antes da análise.</p>
-                  </div>
-                </article>
-              </div>
+          <div class="tool-box">
+            <h3>BI &amp; Visualização</h3>
+            <div class="tool-tags">
+              <span class="tool-pill">Power BI</span>
+              <span class="tool-pill">Excel / Planilhas</span>
+              <span class="tool-pill">Dashboards &amp; KPIs</span>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3>Ensino &amp; Produtividade</h3>
+            <div class="tool-tags">
+              <span class="tool-pill">Apresentações &amp; Didática</span>
+              <span class="tool-pill">Documentação</span>
+              <span class="tool-pill">Trabalho em Equipe</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. Projetos + Filtros + Slide Interativo -->
-      <section class="accordion open" data-accordion>
-        <button class="accordion-trigger" type="button" aria-expanded="true">
-          <span class="accordion-title-group">
-            <span class="accordion-kicker">Portfólio Interativo</span>
-            <span class="accordion-heading">Projetos, Filtros &amp; Slide Interativo</span>
-          </span>
-          <span class="accordion-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="accordion-panel">
-          <div class="accordion-content-wrap">
-            <div class="accordion-content">
-              <div class="project-toolbar">
-                <div class="filter-group" role="group" aria-label="Filtrar projetos">
-                  <button type="button" class="filter-btn active" data-filter="all">Todos</button>
-                  <button type="button" class="filter-btn" data-filter="dados-bi">SQL, Python &amp; Power BI</button>
-                  <button type="button" class="filter-btn" data-filter="apresentacao">SkyCargo • FIRST / Santander</button>
-                  <button type="button" class="filter-btn" data-filter="ensino">Instrução &amp; Didática</button>
-                </div>
-              </div>
+      <!-- 2. Brincadeira da xícara enchendo de café -->
+      <section class="card-section" id="cafe-interativo">
+        <div class="section-head">
+          <span class="section-kicker">Pausa Criativa</span>
+          <h2 class="section-title">Xícara Enchendo de Café</h2>
+          <p class="section-subtitle">
+            Porque ninguém revisa dados, monta dashboard ou dá aula de barriga vazia — clique para encher a xícara ou dar um gole!
+          </p>
+        </div>
 
-              <div class="carousel-box" aria-live="polite">
-                <div class="slide-top">
-                  <span class="slide-tag" id="slideTag">Destaque</span>
-                  <span class="slide-counter" id="slideCounter">1 / 4</span>
-                </div>
-                <h3 class="slide-title" id="slideTitle">SkyCargo — Apresentação na FIRST (Santander)</h3>
-                <p class="slide-desc" id="slideDesc">
-                  Apresentação do projeto SkyCargo na FIRST em iniciativa ligada ao Santander, estruturando dados, lógica de negócio e comunicação executiva.
-                </p>
-                <div class="slide-highlights" id="slideHighlights"></div>
-                <div class="slide-nav">
-                  <button type="button" id="prevSlideBtn">← Anterior</button>
-                  <button type="button" id="nextSlideBtn">Próximo →</button>
-                </div>
-              </div>
+        <div class="coffee-playground">
+          <div class="coffee-stage">
+            <svg class="coffee-svg" viewBox="0 0 180 180" role="img" aria-label="Xícara interativa enchendo de café">
+              <defs>
+                <clipPath id="cupInteriorClip">
+                  <path d="M 38 68 L 126 68 L 118 134 Q 116 146 102 146 L 62 146 Q 48 146 46 134 Z" />
+                </clipPath>
+              </defs>
 
-              <div class="projects-grid" id="projectsGrid"></div>
+              <!-- Vapor -->
+              <path class="steam-path s1" d="M 60 54 Q 53 42 62 30" />
+              <path class="steam-path s2" d="M 82 52 Q 89 38 80 24" />
+              <path class="steam-path s3" d="M 102 54 Q 95 42 104 30" />
+
+              <!-- Alça da xícara -->
+              <path
+                d="M 126 80 Q 152 80 152 104 Q 152 126 123 126"
+                fill="none"
+                stroke="#f4c2d2"
+                stroke-width="8"
+                stroke-linecap="round"
+              />
+
+              <!-- Fundo interno claro -->
+              <path
+                d="M 38 68 L 126 68 L 118 134 Q 116 146 102 146 L 62 146 Q 48 146 46 134 Z"
+                fill="#260c16"
+              />
+
+              <!-- Café subindo -->
+              <g clip-path="url(#cupInteriorClip)">
+                <rect
+                  id="coffeeLiquidRect"
+                  x="34"
+                  y="146"
+                  width="96"
+                  height="82"
+                  fill="#6e2c1b"
+                  style="transition: y 0.55s ease;"
+                />
+                <ellipse
+                  id="coffeeSurfaceEllipse"
+                  cx="82"
+                  cy="146"
+                  rx="46"
+                  ry="5"
+                  fill="#9b4831"
+                  style="transition: cy 0.55s ease;"
+                />
+              </g>
+
+              <!-- Contorno externo da xícara -->
+              <path
+                d="M 38 68 L 126 68 L 118 134 Q 116 146 102 146 L 62 146 Q 48 146 46 134 Z"
+                fill="none"
+                stroke="#f4c2d2"
+                stroke-width="3.2"
+                stroke-linejoin="round"
+              />
+
+              <!-- Pires -->
+              <ellipse
+                cx="82"
+                cy="154"
+                rx="62"
+                ry="8"
+                fill="rgba(244, 194, 210, 0.14)"
+                stroke="#f4c2d2"
+                stroke-width="2.4"
+              />
+            </svg>
+            <div class="coffee-meter-label" id="coffeeLevelText">Nível do café: 75%</div>
+          </div>
+
+          <div class="coffee-controls-panel">
+            <h3 id="coffeeMoodTitle">Modo Produtividade Quentinha</h3>
+            <p id="coffeeMoodDesc">
+              Café no ponto certo para escrever consultas, organizar ideias e manter o foco leve.
+            </p>
+            <div class="coffee-buttons">
+              <button type="button" class="primary" id="fillCoffeeBtn">Encher xícara (+25%)</button>
+              <button type="button" id="sipCoffeeBtn">Tomar um gole (-25%)</button>
+              <button type="button" id="autoFillBtn">Encher até 100%</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. Formação -->
-      <section class="accordion" data-accordion>
-        <button class="accordion-trigger" type="button" aria-expanded="false">
-          <span class="accordion-title-group">
-            <span class="accordion-kicker">Base Acadêmica &amp; Especialização</span>
-            <span class="accordion-heading">Formação &amp; Fundamentos</span>
-          </span>
-          <span class="accordion-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="accordion-panel">
-          <div class="accordion-content-wrap">
-            <div class="accordion-content">
-              <div class="edu-list">
-                <div class="info-card">
-                  <h3>FIRST &amp; Ecossistema de Dados</h3>
-                  <p>
-                    Vivência prática em projetos aplicados como o SkyCargo (FIRST / Santander), combinando arquitetura de dados, visão analítica e apresentação de soluções.
-                  </p>
-                </div>
-                <div class="info-card">
-                  <h3>SQL, Python, Modelagem &amp; Power BI</h3>
-                  <p>
-                    Aprofundamento contínuo em manipulação de dados, modelagem dimensional, automação com Python, visualização executiva e ensino técnico para times e alunos.
-                  </p>
-                </div>
-              </div>
-            </div>
+      <!-- 3. Trabalho voluntário & Soft Skills -->
+      <section class="card-section" id="voluntariado">
+        <div class="section-head">
+          <span class="section-kicker">Propósito &amp; Desenvolvimento Humano</span>
+          <h2 class="section-title">Trabalho Voluntário &amp; Soft Skills</h2>
+          <p class="section-subtitle">
+            Como o voluntariado me ajuda a desenvolver escuta, empatia e clareza — competências que moldam minha forma de trabalhar em equipe e ensinar.
+          </p>
+        </div>
+
+        <div class="volunteer-grid">
+          <div class="info-card">
+            <h3>O que o Voluntariado me Ensina</h3>
+            <p>
+              Participar de iniciativas voluntárias me coloca em contato com realidades diversas, prazos coletivos e necessidades reais das pessoas. Mais do que doar tempo, é uma escola diária de paciência, adaptação e responsabilidade compartilhada.
+            </p>
           </div>
+
+          <div class="info-card">
+            <h3>Como Isso Reflete no Meu Trabalho</h3>
+            <p>
+              Na tecnologia e na instrução, entender o contexto do outro evita soluções engessadas. O voluntariado fortalece minha capacidade de traduzir conceitos técnicos sem jargões desnecessários e acolher dúvidas com respeito.
+            </p>
+          </div>
+        </div>
+
+        <div class="soft-skills-grid">
+          <article class="soft-card">
+            <h4>Escuta Ativa &amp; Empatia</h4>
+            <p>Ouvir antes de propor soluções — seja para entender uma dor de negócio, uma dúvida de aluno ou uma demanda voluntária.</p>
+          </article>
+
+          <article class="soft-card">
+            <h4>Comunicação Didática</h4>
+            <p>Explicar com clareza, estruturar ideias passo a passo e construir pontes entre o técnico e o cotidiano.</p>
+          </article>
+
+          <article class="soft-card">
+            <h4>Colaboração &amp; Resiliência</h4>
+            <p>Manter a calma diante de imprevistos, trabalhar em rede e somar esforços para que todos avancem juntos.</p>
+          </article>
         </div>
       </section>
     </div>
   </main>
 
   <script>
-    // 1. Fallback visual automático para imagens ainda sem src
+    // 1. Fallback visual caso alguma imagem não carregue
     function applyImageFallbacks() {
-      const labels = {
-        'retrato-carrie-mota': { title: 'Carrie Mota', sub: 'Insira o caminho da imagem no src' },
-        'subcarrie-teclado': { title: 'SubCarrie Teclado', sub: 'Insira o caminho da imagem no src' },
-        'subcarrie-sql-cafe': { title: 'SubCarrie SQL & Café', sub: 'Insira o caminho da imagem no src' },
-        'stage-01-data-cleaning': { title: 'Stage 01 Data Cleaning', sub: 'Insira o caminho da imagem no src' }
-      };
-
       document.querySelectorAll('img[data-asset]').forEach((img) => {
-        const key = img.getAttribute('data-asset');
-        const info = labels[key] || { title: 'Imagem', sub: 'Insira o caminho da imagem no src' };
-
         const showFallback = () => {
           if (img.dataset.fallbackApplied) return;
           img.dataset.fallbackApplied = '1';
-          const box = document.createElement('div');
-          box.className = 'asset-fallback';
-          box.innerHTML = `<strong>${info.title}</strong><span>${info.sub}</span>`;
-          img.replaceWith(box);
-        };
-
-        if (!img.getAttribute('src') || img.getAttribute('src').trim() === '') {
-          showFallback();
-        } else {
-          img.addEventListener('error', showFallback, { once: true });
-        }
-      });
-    }
-
-    // 2. Accordions
-    function initAccordions() {
-      document.querySelectorAll('[data-accordion]').forEach((acc) => {
-        const trigger = acc.querySelector('.accordion-trigger');
-        const isOpen = acc.classList.contains('open');
-        trigger.setAttribute('aria-expanded', String(isOpen));
-
-        trigger.addEventListener('click', () => {
-          const expanded = trigger.getAttribute('aria-expanded') === 'true';
-          trigger.setAttribute('aria-expanded', String(!expanded));
-          acc.classList.toggle('open', !expanded);
-        });
-      });
-    }
-
-    // 3. Projetos, filtros e slide interativo
-    const projects = [
-      {
-        id: 'skycargo',
-        category: 'apresentacao',
-        tag: 'SkyCargo • FIRST / Santander',
-        title: 'SkyCargo — Apresentação na FIRST (Santander)',
-        desc: 'Projeto apresentado na FIRST em contexto vinculado ao Santander, unindo estrutura de dados, análise de cenário e defesa técnica clara.',
-        highlights: ['FIRST', 'Santander', 'SkyCargo', 'Storytelling de Dados']
-      },
-      {
-        id: 'sql-modelagem',
-        category: 'dados-bi',
-        tag: 'SQL & Modelagem',
-        title: 'Modelagem Dimensional & Consultas SQL Otimizadas',
-        desc: 'Estruturação de tabelas fato e dimensão, padronização de regras de negócio e escrita de queries SQL legíveis e performáticas.',
-        highlights: ['SQL', 'Modelagem Dimensional', 'Data Quality']
-      },
-      {
-        id: 'python-cleaning',
-        category: 'dados-bi',
-        tag: 'Python & Data Cleaning',
-        title: 'Stage 01 Data Cleaning & Automação em Python',
-        desc: 'Pipelines em Python para limpeza, validação, tratamento de inconsistências e preparo confiável de bases para consumo analítico.',
-        highlights: ['Python', 'Data Cleaning', 'Automação']
-      },
-      {
-        id: 'powerbi-didatica',
-        category: 'ensino',
-        tag: 'Power BI & Instrução',
-        title: 'Dashboards Executivos em Power BI & Formação de Alunos',
-        desc: 'Construção de painéis estratégicos no Power BI aliada à atuação como instrutora com +15 anos de bagagem em tecnologia.',
-        highlights: ['Power BI', 'KPIs', 'Didática Prática', '+15 Anos Tech']
-      }
-    ];
-
-    let activeFilter = 'all';
-    let currentSlideIndex = 0;
-
-    function getFilteredProjects() {
-      if (activeFilter === 'all') return projects;
-      return projects.filter((p) => p.category === activeFilter);
-    }
-
-    function renderProjectsUI() {
-      const list = getFilteredProjects();
-      if (!list.length) return;
-      if (currentSlideIndex >= list.length) currentSlideIndex = 0;
-
-      const current = list[currentSlideIndex];
-      document.getElementById('slideTag').textContent = current.tag;
-      document.getElementById('slideCounter').textContent = `${currentSlideIndex + 1} / ${list.length}`;
-      document.getElementById('slideTitle').textContent = current.title;
-      document.getElementById('slideDesc').textContent = current.desc;
-
-      const highlightsEl = document.getElementById('slideHighlights');
-      highlightsEl.innerHTML = current.highlights
-        .map((h) => `<span class="chip">${h}</span>`)
-        .join('');
-
-      const gridEl = document.getElementById('projectsGrid');
-      gridEl.innerHTML = list
-        .map((proj, idx) => `
-          <article class="project-mini ${idx === currentSlideIndex ? 'selected' : ''}" data-slide-idx="${idx}">
-            <div class="slide-tag" style="margin-bottom:4px;">${proj.tag}</div>
-            <h4>${proj.title}</h4>
-            <p>${proj.desc}</p>
-          </article>
-        `)
-        .join('');
-
-      gridEl.querySelectorAll('.project-mini').forEach((card) => {
-        card.addEventListener('click', () => {
-          currentSlideIndex = Number(card.getAttribute('data-slide-idx'));
-          renderProjectsUI();
-        });
-      });
-    }
-
-    function initProjects() {
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          activeFilter = btn.getAttribute('data-filter');
-          currentSlideIndex = 0;
-          renderProjectsUI();
-        });
-      });
-
-      document.getElementById('prevSlideBtn').addEventListener('click', () => {
-        const list = getFilteredProjects();
-        currentSlideIndex = (currentSlideIndex - 1 + list.length) % list.length;
-        renderProjectsUI();
-      });
-
-      document.getElementById('nextSlideBtn').addEventListener('click', () => {
-        const list = getFilteredProjects();
-        currentSlideIndex = (currentSlideIndex + 1) % list.length;
-        renderProjectsUI();
-      });
-
-      renderProjectsUI();
-    }
-
-    // 4. Playlist com arquivos de áudio reais (MP3 / OGG / WAV)
-    // Substitua os caminhos em "url" pelos seus arquivos/links de áudio
-    const tracks = [
-      { name: 'Música 1', url: './brisa-calma.mp3' },
-      { name: 'Música 2', url: './entardecer-vinho.mp3' },
-      { name: 'Música 3', url: './foco-suave.mp3' }
-    ];
-
-    let trackIndex = 0;
-    let isPlaying = false;
-    let userPaused = false;
-
-    const audioPlayer = new Audio();
-    audioPlayer.loop = true;
-    audioPlayer.preload = 'auto';
-
-    const audioBar = document.getElementById('audioBar');
-    const trackTitleEl = document.getElementById('trackTitle');
-    const trackStatusEl = document.getElementById('trackStatus');
-    const togglePlayBtn = document.getElementById('togglePlayBtn');
-    const nextTrackBtn = document.getElementById('nextTrackBtn');
-
-    function updateTrackUI() {
-      document.querySelectorAll('.track-btn').forEach((btn) => {
-        btn.classList.toggle('active', Number(btn.dataset.index) === trackIndex);
-      });
-      trackTitleEl.textContent = tracks[trackIndex].name;
-      togglePlayBtn.textContent = isPlaying ? 'Pausar' : 'Tocar';
-      audioBar.classList.toggle('playing', isPlaying);
-    }
-
-    async function loadAndPlayTrack(index, shouldPlay = true) {
-      trackIndex = (index + tracks.length) % tracks.length;
-      const trackUrl = (tracks[trackIndex].url || '').trim();
-      updateTrackUI();
-
-      if (!trackUrl) {
-        isPlaying = false;
-        trackStatusEl.textContent = 'Adicione o link/caminho do áudio no código';
-        updateTrackUI();
-        return;
-      }
-
-      audioPlayer.src = trackUrl;
-      audioPlayer.load();
-
-      if (!shouldPlay) return;
-
-      try {
-        await audioPlayer.play();
-        isPlaying = true;
-        userPaused = false;
-        trackStatusEl.textContent = 'Tocando agora';
-      } catch (err) {
-        isPlaying = false;
-        trackStatusEl.textContent = 'Toque ou clique na página para iniciar o som';
-      }
-      updateTrackUI();
-    }
-
-    function pauseTrack(byUser = true) {
-      audioPlayer.pause();
-      isPlaying = false;
-      if (byUser) userPaused = true;
-      trackStatusEl.textContent = byUser ? 'Pausado' : 'Toque ou clique na página para iniciar o som';
-      updateTrackUI();
-    }
-
-    function initAudioPlayer() {
-      togglePlayBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (isPlaying) {
-          pauseTrack(true);
-        } else {
-          userPaused = false;
-          loadAndPlayTrack(trackIndex, true);
-        }
-      });
-
-      nextTrackBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        loadAndPlayTrack(trackIndex + 1, !userPaused);
-      });
-
-      document.querySelectorAll('.track-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          loadAndPlayTrack(Number(btn.dataset.index), true);
-        });
-      });
-
-      audioPlayer.addEventListener('error', () => {
-        isPlaying = false;
-        trackStatusEl.textContent = 'Erro ao carregar áudio — confira o link/caminho da faixa';
-        updateTrackUI();
-      });
-
-      loadAndPlayTrack(0, true);
-
-      const onFirstGesture = () => {
-        if (!isPlaying && !userPaused) {
-          loadAndPlayTrack(trackIndex, true);
-        }
-      };
-
-      document.addEventListener('pointerdown', onFirstGesture, { once: true });
-      document.addEventListener('keydown', onFirstGesture, { once: true });
-    }
-
-    // 5. Bolhas maiores, mais destacadas e em maior quantidade
-    function initBubbles(count = 22) {
-      const layer = document.getElementById('particlesLayer');
-      if (!layer) return;
-      layer.innerHTML = '';
-
-      for (let i = 0; i < count; i++) {
-        const bubble = document.createElement('span');
-        bubble.className = 'particle';
-
-        const size = Math.round(14 + Math.random() * 24);
-        const left = (2 + Math.random() * 96).toFixed(1);
-        const duration = (7.5 + Math.random() * 6.5).toFixed(1);
-        const delay = (-Math.random() * 14).toFixed(1);
-        const drift = Math.round((Math.random() - 0.5) * 90);
-        const opacity = (0.36 + Math.random() * 0.28).toFixed(2);
-
-        bubble.style.setProperty('--size', `${size}px`);
-        bubble.style.setProperty('--left', `${left}%`);
-        bubble.style.setProperty('--duration', `${duration}s`);
-        bubble.style.setProperty('--delay', `${delay}s`);
-        bubble.style.setProperty('--drift', `${drift}px`);
-        bubble.style.setProperty('--opacity', opacity);
-
-        layer.appendChild(bubble);
-      }
-    }
-
-    applyImageFallbacks();
-    initAccordions();
-    initProjects();
-    initAudioPlayer();
-    initBubbles(22);
-  </script>
-</body>
-</html>
+          const box
