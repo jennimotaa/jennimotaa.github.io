@@ -904,6 +904,10 @@
       gap: 12px;
     }
 
+    .case-card.featured-wide {
+      grid-column: 1 / -1;
+    }
+
     .case-card h3 {
       font-size: 1.15rem;
       font-weight: 700;
@@ -916,8 +920,8 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       display: block;
-      margin-top: 8px;
-      margin-bottom: 2px;
+      margin-top: 10px;
+      margin-bottom: 4px;
     }
 
     .case-list {
@@ -929,13 +933,38 @@
       margin-bottom: 4px;
     }
 
+    .case-questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .case-question-pill {
+      background: rgba(56, 217, 192, 0.08);
+      border: 1px solid rgba(94, 234, 212, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: var(--body-text);
+    }
+
+    .case-question-pill strong {
+      display: block;
+      color: var(--topic-color);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
     .case-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 8px;
+      padding-top: 10px;
       border-top: 1px solid rgba(94, 234, 212, 0.12);
       font-size: 0.82rem;
       color: var(--muted);
@@ -1374,6 +1403,7 @@
       .copilot-stage,
       .trajectory-grid,
       .cases-grid,
+      .case-questions-grid,
       .dev-grid,
       .creative-applied-grid,
       .tools-grid,
@@ -1562,8 +1592,8 @@
         <button class="accordion-trigger" type="button" aria-expanded="true">
           <div>
             <span class="accordion-kicker">01 • Projetos &amp; Vivência Prática</span>
-            <h2 class="accordion-heading">Estudos de Caso: SkyCargo (First / Santander) &amp; Projetos</h2>
-            <p class="accordion-sub content-text">Contexto, construção técnica, meu papel e registros do projeto.</p>
+            <h2 class="accordion-heading">Estudos de Caso: SkyCargo (First / Santander), Dados com Colab &amp; Projetos</h2>
+            <p class="accordion-sub content-text">Contexto, construção técnica, meu papel, perguntas de negócio e registros do projeto.</p>
           </div>
           <span class="accordion-icon" aria-hidden="true">+</span>
         </button>
@@ -1601,6 +1631,46 @@
               </div>
 
               <div class="cases-grid">
+                <article class="case-card featured-wide">
+                  <div>
+                    <span class="accordion-kicker">Repositório em Python &amp; Colab • Evolução Contínua</span>
+                    <h3>Dados_com_Colab — Notebooks em Python, Gráficos, Deciframento de Dados &amp; Aplicações</h3>
+                    <span class="case-meta-label">O Que Reúne &amp; Como Mostra Minha Prática</span>
+                    <p>
+                      Repositório com diversos projetos e notebooks no Google Colab desenvolvidos em Python, cobrindo geração de gráficos, exploração e deciframento de dados brutos, lógica de calculadora e sistemas como gerenciamento de biblioteca — mostrando prática contínua em código e análise além do SkyCargo.
+                    </p>
+                    <span class="case-meta-label">Construção &amp; Meu Papel</span>
+                    <ul class="case-list">
+                      <li>Desenvolvimento de scripts e notebooks em Python para manipulação, transformação e visualização de dados.</li>
+                      <li>Investigação e deciframento de padrões, inconsistências e estruturas em bases variadas.</li>
+                      <li>Construção de aplicações lógicas interativas (como calculadora e gerenciamento de biblioteca) aplicando estruturas de controle, funções e organização de dados.</li>
+                    </ul>
+                    <span class="case-meta-label">Perguntas de Negócio Que Consigo Responder com Essa Base Técnica</span>
+                    <div class="case-questions-grid">
+                      <div class="case-question-pill">
+                        <strong>Qualidade &amp; Confiabilidade</strong>
+                        Onde há ruídos, nulos, formatos inconsistentes ou registros fora do padrão antes de calcular métricas?
+                      </div>
+                      <div class="case-question-pill">
+                        <strong>Comportamento &amp; Distribuição</strong>
+                        Como os valores se distribuem, onde concentram volume e quais gráficos evidenciam melhor variações e outliers?
+                      </div>
+                      <div class="case-question-pill">
+                        <strong>Regras &amp; Fluxos Operacionais</strong>
+                        Como traduzir regras de negócio (cálculos, disponibilidade, status ou movimentações) em lógica reproduzível?
+                      </div>
+                      <div class="case-question-pill">
+                        <strong>Apoio à Decisão Prática</strong>
+                        Quais comparações e agrupamentos respondem de forma direta ao que a operação precisa acompanhar ou ajustar?
+                      </div>
+                    </div>
+                  </div>
+                  <div class="case-footer">
+                    <span>Stack: Python • Google Colab • Análise &amp; Visualização de Dados • Lógica de Programação</span>
+                    <a href="https://github.com/jennimotaa/Dados_com_Colab" target="_blank" rel="noopener noreferrer" class="nav-link">Abrir Dados_com_Colab no GitHub ↗</a>
+                  </div>
+                </article>
+
                 <article class="case-card">
                   <div>
                     <span class="accordion-kicker">Estudo de Caso • Operação &amp; BI</span>
@@ -1917,7 +1987,7 @@
                 <article class="info-card">
                   <h3>02 • Dados, BI &amp; Código</h3>
                   <p class="content-text">
-                    Aprofundamento em SQL, Python, limpeza e modelagem de dados e visualização de indicadores, com vivência prática como no projeto SkyCargo na First / Santander.
+                    Aprofundamento em SQL, Python, limpeza e modelagem de dados e visualização de indicadores, com vivência prática como no projeto SkyCargo na First / Santander e notebooks em Dados_com_Colab.
                   </p>
                 </article>
 
@@ -2083,7 +2153,7 @@ RESTRIÇÃO: Explicitar premissas e não assumir dados ausentes</pre>
                   type="text"
                   class="copilot-input"
                   id="copilotInput"
-                  placeholder="Digite uma palavra ou pergunta sobre IA, prompts, SQL, BI, SkyCargo, Generation ou time..."
+                  placeholder="Digite uma palavra ou pergunta sobre IA, prompts, SQL, BI, SkyCargo, Colab, Generation ou time..."
                   aria-label="Digite uma pergunta para o copiloto"
                 />
                 <button type="submit" class="primary">Consultar Simulador</button>
@@ -2417,11 +2487,11 @@ WHERE humor IN (
       },
       dados: {
         badge: 'Tópico • Dados, SQL, Python & Qualidade',
-        title: 'Como trata bases, SQL e nulos antes de apresentar?',
-        answer: 'Antes de montar um gráfico ou apresentar um resultado, costumo revisar origem, filtros, duplicidades e valores nulos (como em NOT IN ou somas com possíveis NULLs tratadas via COALESCE). O foco é garantir clareza e confiabilidade no que está sendo mostrado, como no projeto SkyCargo na First / Santander.',
-        critique: 'Query sem erro de sintaxe não significa dado pronto; conferir contexto e nulos evita distorções.',
-        prompt: 'PAPEL: Apoio em SQL & BI\nCONTEXTO: Base com possíveis nulos e variações de formato\nSAÍDA: Passos de conferência + observações sobre os dados',
-        guardrail: 'Checar contagens, filtros de status e casos de borda antes de compartilhar a visão.'
+        title: 'Como trata bases, SQL, Python e nulos antes de apresentar?',
+        answer: 'Antes de montar um gráfico ou apresentar um resultado, costumo revisar origem, filtros, duplicidades e valores nulos — tanto em SQL quanto em notebooks em Python (como no repositório Dados_com_Colab, que reúne gráficos, exploração de dados, calculadora e gerenciamento de biblioteca). O foco é garantir clareza e confiabilidade no que está sendo mostrado, assim como no projeto SkyCargo na First / Santander.',
+        critique: 'Query ou script sem erro não significa dado pronto; conferir contexto, gráficos e nulos evita distorções.',
+        prompt: 'PAPEL: Apoio em Python, SQL & BI\nCONTEXTO: Base com possíveis nulos, gráficos e regras de negócio\nSAÍDA: Passos de conferência + perguntas de negócio respondidas',
+        guardrail: 'Checar contagens, filtros, distribuições e casos de borda antes de compartilhar a visão.'
       },
       instrutora: {
         badge: 'Tópico • Instrução & Trabalho em Equipe',
@@ -2434,9 +2504,9 @@ WHERE humor IN (
       trajetoria: {
         badge: 'Tópico • Trajetória & Vivência',
         title: 'Como foi o percurso do e-commerce até dados e Generation?',
-        answer: 'Aos 32 anos, minha trajetória inclui criar sites e projetos de e-commerce — quando o comércio online ainda estava ganhando espaço frente às lojas físicas — e depois direcionar o foco para Análise de Dados, BI e a transição de aluna para instrutora na Generation.',
+        answer: 'Aos 32 anos, minha trajetória inclui criar sites e projetos de e-commerce — quando o comércio online ainda estava ganhando espaço frente às lojas físicas — e depois direcionar o foco para Análise de Dados, BI, projetos em Python/Colab e a transição de aluna para instrutora na Generation.',
         critique: 'Aprender em diferentes fases da web ajudou a manter abertura para novas ferramentas e práticas.',
-        prompt: 'PAPEL: Resumo de Percurso\nFOCO: Web/e-commerce inicial + Dados/BI + Generation\nENTREGA: Visão prática, código acessível e aprendizado contínuo',
+        prompt: 'PAPEL: Resumo de Percurso\nFOCO: Web/e-commerce inicial + Dados/BI/Colab + Generation\nENTREGA: Visão prática, código acessível e aprendizado contínuo',
         guardrail: 'Seguir estudando e praticando, incluindo a preparação para a certificação Microsoft DL-900.'
       }
     };
@@ -2491,7 +2561,7 @@ WHERE humor IN (
 
       const lower = q.toLowerCase();
       let matchedKey = 'ia';
-      if (lower.includes('sql') || lower.includes('nulo') || lower.includes('null') || lower.includes('skycargo') || lower.includes('santander') || lower.includes('base') || lower.includes('bi')) {
+      if (lower.includes('sql') || lower.includes('python') || lower.includes('colab') || lower.includes('grafico') || lower.includes('gráfico') || lower.includes('biblioteca') || lower.includes('calculadora') || lower.includes('nulo') || lower.includes('null') || lower.includes('skycargo') || lower.includes('santander') || lower.includes('base') || lower.includes('bi') || lower.includes('negocio') || lower.includes('negócio')) {
         matchedKey = 'dados';
       } else if (lower.includes('equipe') || lower.includes('time') || lower.includes('instrutor') || lower.includes('ensinar') || lower.includes('aula')) {
         matchedKey = 'instrutora';
